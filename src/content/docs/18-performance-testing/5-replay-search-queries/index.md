@@ -16,9 +16,7 @@ A search box gets a different query every time. Benchmarking one fixed query mea
 
 ## Diagram
 
-![load_catalog.py loads 10,000 movies and idx:perf:movies; valkey-benchmark substitutes each CSV row's word and genre into FT.SEARCH](/static/diagrams/lessons/18-performance-testing/replay-search-queries.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-search-queries).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-search-queries" title="load_catalog.py loads 10,000 movies and idx:perf:movies; valkey-benchmark substitutes each CSV row's word and genre into FT.SEARCH" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-search-queries">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -245,7 +243,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/replay-search-queries.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/replay-search-queries.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/replay-search-queries.mp4). Recorded with rrweb on the workshop instance.
 
@@ -285,7 +283,7 @@ FT._LIST
 1) idx:perf:movies
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/replay-search-queries/01.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/replay-search-queries/01.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/replay-search-queries/01.mp4)
 
@@ -312,7 +310,7 @@ FT.SEARCH idx:perf:movies '@title:rings @genres_tags:{Fantasy}' RETURN 1 title L
    2) "The Lord of the Rings: The War of the Rohirrim"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/replay-search-queries/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/replay-search-queries/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/replay-search-queries/02.mp4)
 
@@ -377,7 +375,7 @@ FT.SEARCH idx:perf:movies '@title:labyrinth @genres_tags:{Adventure}' RETURN 1 t
    2) "Labyrinth"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/replay-search-queries/03.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/replay-search-queries/03.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/replay-search-queries/03.mp4)
 

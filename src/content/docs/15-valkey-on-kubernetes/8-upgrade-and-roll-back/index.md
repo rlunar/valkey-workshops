@@ -16,9 +16,7 @@ A change to a running cache goes through the same values file as the install: re
 
 ## Diagram
 
-![helm upgrade adds a fourth pod as revision 2; helm rollback 1 returns to three pods as revision 3, and the fourth volume stays](/static/diagrams/lessons/15-valkey-on-kubernetes/upgrade-and-roll-back.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/upgrade-and-roll-back).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/upgrade-and-roll-back" title="helm upgrade adds a fourth pod as revision 2; helm rollback 1 returns to three pods as revision 3, and the fourth volume stays" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/upgrade-and-roll-back">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

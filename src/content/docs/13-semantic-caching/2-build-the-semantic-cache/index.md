@@ -16,9 +16,7 @@ The assistant stores every answered question's vector beside the answer. When a 
 
 ## Diagram
 
-![The prompt hash holds the vector; an HNSW index over the hashes returns the nearest prompts, which are checked and promoted](/static/diagrams/lessons/13-semantic-caching/build-the-semantic-cache.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache" title="The prompt hash holds the vector; an HNSW index over the hashes returns the nearest prompts, which are checked and promoted" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -206,7 +204,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache.mp4). Recorded with rrweb on the workshop instance.
 
@@ -246,7 +244,7 @@ FT._LIST
 1) genai_weather_interpreted_prompts_v3
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/01.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/01.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/01.mp4)
 
@@ -269,7 +267,7 @@ HMGET genai-weather:v3:embedding:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a74
 4) "metric"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/02.gif" alt="Valkey Admin sending HMGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/02.mp4" aria-label="Valkey Admin sending HMGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HMGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/02.mp4)
 
@@ -287,7 +285,7 @@ HSTRLEN genai-weather:v3:embedding:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a
 (integer) 1536
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/03.gif" alt="Valkey Admin sending HSTRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/03.mp4" aria-label="Valkey Admin sending HSTRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSTRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/03.mp4)
 
@@ -307,7 +305,7 @@ SCAN 0 MATCH genai-weather:v3:prompt:* COUNT 10000
    2) "genai-weather:v3:prompt:137f06ba5341c464f05c6c52f1670fc1b1b2fd7f8c695f52e4e8a4f73ede0c9b"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/04.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/04.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/04.mp4)
 
@@ -327,7 +325,7 @@ GET genai-weather:v3:prompt:137f06ba5341c464f05c6c52f1670fc1b1b2fd7f8c695f52e4e8
 "genai-weather:v3:interpreted-answer:8e49ef1dd7a4de240d3a5741c3ef723f56f01e836c566bf0d757001ab9b90a36"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/05.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/05.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/build-the-semantic-cache/05.mp4)
 

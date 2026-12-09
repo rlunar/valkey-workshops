@@ -61,7 +61,10 @@ const OPEN = /^(:{3,})([a-z]+)(?:\{(.*)\})?\s*$/;
 const LEAF_ALERT = /^::alert\[(.*)\](?:\{(.*)\})?\s*$/;
 const IMAGE = /^:image\[(.*?)\]\{(.*)\}\s*$/;
 
-export function convertBody(body) {
+// options.exists(urlPath) says whether a /static/… file exists in the source;
+// it lets a GIF recording become its MP4 twin.
+export function convertBody(body, options = {}) {
+  const exists = options.exists || (() => false);
   const out = [];
   const stack = []; // { colons, kind }
   const lines = body.split('\n');
@@ -120,9 +123,35 @@ export function convertBody(body) {
     const image = IMAGE.exec(line);
     if (image) {
       const attrs = parseAttrs(image[2]);
+      const src = rewriteUrls(attrs.src);
       const width = attrs.width ? ` width="${escapeHtml(attrs.width)}"` : '';
+      const mp4 = src.replace(/\.gif$/i, '.mp4');
       blank();
-      out.push(`<img src="${escapeHtml(rewriteUrls(attrs.src))}" alt="${escapeHtml(image[1])}"${width} loading="lazy" decoding="async" />`, '');
+      if (mp4 !== src && exists(mp4)) {
+        // public/vk-embed.js plays it while it is on screen (not with reduced motion).
+        out.push(`<video class="vk-video" src="${escapeHtml(mp4)}" aria-label="${escapeHtml(image[1])}"${width} muted loop playsinline controls preload="none"></video>`, '');
+      } else {
+        out.push(`<img src="${escapeHtml(src)}" alt="${escapeHtml(image[1])}"${width} loading="lazy" decoding="async" />`, '');
+      }
+      continue;
+    }
+
+    // "[Open the animated diagram](…kit/index.html?scene=…)": embed the animation
+    // in place of the still poster drawn from the same scene.
+    const animated = /^\[Open the animated diagram\]\((:param\{key=webAssetsUrl\}diagrams\/kit\/index\.html\?scene=([^)]+))\)(?::\s*(.+?))?\.?\s*$/.exec(line);
+    if (animated) {
+      const src = rewriteUrls(animated[1]);
+      const scene = animated[2];
+      const note = animated[3] ? ` (${escapePlaceholders(animated[3].replace(/\.$/, ''))})` : '';
+      while (out.length && out[out.length - 1] === '') out.pop();
+      const poster = /^!\[(.*)\]\((\/static\/diagrams\/[^)]+\.svg)\)$/.exec(out[out.length - 1] || '');
+      let title = 'Animated diagram';
+      if (poster && poster[2] === `/static/diagrams/${scene}.svg`) { out.pop(); title = poster[1]; }
+      blank();
+      out.push(
+        `<figure class="vk-diagram"><iframe src="${escapeHtml(src)}" title="${escapeHtml(title)}" loading="lazy"></iframe><figcaption><a href="${escapeHtml(src)}">Open the animated diagram on its own page</a>${note}</figcaption></figure>`,
+        '',
+      );
       continue;
     }
 

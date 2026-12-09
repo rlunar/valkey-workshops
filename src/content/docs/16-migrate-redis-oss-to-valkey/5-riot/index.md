@@ -16,9 +16,7 @@ When replication is not possible, or only some keys should move, or they need ne
 
 ## Diagram
 
-![RIOT scans Redis, reads each key with DUMP (or native reads in struct mode) and writes it to Valkey](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/riot.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/riot).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/riot" title="RIOT scans Redis, reads each key with DUMP (or native reads in struct mode) and writes it to Valkey" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/riot">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

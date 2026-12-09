@@ -16,9 +16,7 @@ A semantic cache that is too strict misses rewordings and saves nothing; one tha
 
 ## Diagram
 
-![Rewordings score above 0.90 and are reused; tomorrow, another city and other units are refused by the constraints](/static/diagrams/lessons/13-semantic-caching/choose-a-threshold.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/choose-a-threshold).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/choose-a-threshold" title="Rewordings score above 0.90 and are reused; tomorrow, another city and other units are refused by the constraints" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/choose-a-threshold">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

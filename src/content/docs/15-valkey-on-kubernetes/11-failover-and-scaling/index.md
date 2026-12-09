@@ -16,9 +16,7 @@ Operations wants two things from a cluster platform: survive the loss of a node 
 
 ## Diagram
 
-![Deleting the primary of shard 0 promotes its replica; changing shards to 4 adds a shard and moves slots to it](/static/diagrams/lessons/15-valkey-on-kubernetes/failover-and-scaling.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling" title="Deleting the primary of shard 0 promotes its replica; changing shards to 4 adds a shard and moves slots to it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

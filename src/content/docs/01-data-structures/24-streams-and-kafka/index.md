@@ -16,9 +16,7 @@ Teams that know Kafka ask whether a Valkey stream can replace a topic. Often it 
 
 ## Diagram
 
-![A player service writes to four stream keys chosen by user id; one consumer group reads a key](/static/diagrams/lessons/01-data-structures/streams-and-kafka.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka" title="A player service writes to four stream keys chosen by user id; one consumer group reads a key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -78,7 +76,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka.mp4). Recorded with rrweb on the workshop instance.
 
@@ -120,7 +118,7 @@ CLUSTER KEYSLOT ds:events:plays:{p0}
 (integer) 15882
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/01.gif" alt="Valkey Admin sending CLUSTER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/01.mp4" aria-label="Valkey Admin sending CLUSTER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CLUSTER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/01.mp4)
 
@@ -138,7 +136,7 @@ XADD ds:events:plays:{p2} 1800000200000-0 user 42 movie 603 action play
 "1800000200000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/02.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/02.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/02.mp4)
 
@@ -156,7 +154,7 @@ XADD ds:events:plays:{p3} 1800000200100-0 user 7 movie 27205 action play
 "1800000200100-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/03.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/03.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/03.mp4)
 
@@ -174,7 +172,7 @@ XADD ds:events:plays:{p2} 1800000200200-0 user 42 movie 603 action pause
 "1800000200200-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/04.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/04.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/04.mp4)
 
@@ -194,7 +192,7 @@ XGROUP CREATE ds:events:plays:{p2} analytics 0
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/05.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/05.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/05.mp4)
 
@@ -214,7 +212,7 @@ XREADGROUP GROUP analytics a1 COUNT 10 STREAMS ds:events:plays:{p2} >
       2) 1) "1800000200200-0" …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/06.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/06.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/06.mp4)
 
@@ -240,7 +238,7 @@ XINFO GROUPS ds:events:plays:{p2}
    12) (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/07.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/07.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/07.mp4)
 
@@ -263,7 +261,7 @@ XRANGE ds:events:plays:{p2} 1800000200100 +
       …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/08.gif" alt="Valkey Admin sending XRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/08.mp4" aria-label="Valkey Admin sending XRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/08.mp4)
 
@@ -281,7 +279,7 @@ XTRIM ds:events:plays:{p2} MINID 1800000200100
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/09.gif" alt="Valkey Admin sending XTRIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/09.mp4" aria-label="Valkey Admin sending XTRIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XTRIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/09.mp4)
 
@@ -301,7 +299,7 @@ XLEN ds:events:plays:{p2}
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-and-kafka/10.gif" alt="Valkey Admin sending XLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-and-kafka/10.mp4" aria-label="Valkey Admin sending XLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-and-kafka/10.mp4)
 

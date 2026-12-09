@@ -16,9 +16,7 @@ The movie page needs a title, a year, a rating and the genres of one movie, thou
 
 ## Diagram
 
-![HMGET reads four fields of dm:movie:603 by key; FT.SEARCH finds the same movie through a numeric index field](/static/diagrams/lessons/19-data-modeling/lookup-by-id.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/lookup-by-id).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/lookup-by-id" title="HMGET reads four fields of dm:movie:603 by key; FT.SEARCH finds the same movie through a numeric index field" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/lookup-by-id">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -48,7 +46,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id.mp4). Recorded with rrweb on the workshop instance.
 
@@ -91,7 +89,7 @@ HMGET dm:movie:603 title release_year vote_average genres_tags
 4) "Action,Science Fiction"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/01.gif" alt="Valkey Admin sending HMGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/01.mp4" aria-label="Valkey Admin sending HMGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HMGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/01.mp4)
 
@@ -109,7 +107,7 @@ HGET dm:movie:603 title
 "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/02.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/02.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/02.mp4)
 
@@ -129,7 +127,7 @@ HSTRLEN dm:movie:603 embedding
 (integer) 4096
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/03.gif" alt="Valkey Admin sending HSTRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/03.mp4" aria-label="Valkey Admin sending HSTRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSTRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/03.mp4)
 
@@ -149,7 +147,7 @@ HEXISTS dm:movie:603 title
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/04.gif" alt="Valkey Admin sending HEXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/04.mp4" aria-label="Valkey Admin sending HEXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HEXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/04.mp4)
 
@@ -172,7 +170,7 @@ FT.SEARCH idx:dm:movies '@tmdb_id:[603 603]' RETURN 1 title
    2) "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/05.mp4)
 
@@ -283,7 +281,7 @@ HGET dm:movie:603 release_year
 "1999"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/lookup-by-id/06.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/lookup-by-id/06.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/lookup-by-id/06.mp4)
 

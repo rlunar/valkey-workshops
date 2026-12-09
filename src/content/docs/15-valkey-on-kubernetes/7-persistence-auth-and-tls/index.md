@@ -16,9 +16,7 @@ A production cache needs what the quick try lacks: data that survives a pod repl
 
 ## Diagram
 
-![valkey-prod runs a primary and two replicas with volumes; users and TLS files come from the Secrets valkey-users and valkey-tls](/static/diagrams/lessons/15-valkey-on-kubernetes/persistence-auth-and-tls.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/persistence-auth-and-tls).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/persistence-auth-and-tls" title="valkey-prod runs a primary and two replicas with volumes; users and TLS files come from the Secrets valkey-users and valkey-tls" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/persistence-auth-and-tls">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

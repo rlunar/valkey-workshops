@@ -16,9 +16,7 @@ A homepage widget reads the same weather key thousands of times a minute. Instea
 
 ## Diagram
 
-![XFetch: a reader refreshes when now - delta × beta × log(random()) passes the expiry; refreshes happen shortly before expiry, not after](/static/diagrams/lessons/05-caching/early-refresh-with-xfetch.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch" title="XFetch: a reader refreshes when now - delta × beta × log(random()) passes the expiry; refreshes happen shortly before expiry, not after" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -523,7 +521,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/early-refresh-with-xfetch.mp4). Recorded with rrweb on the workshop instance.
 
@@ -563,7 +561,7 @@ SET baseline:attendee:weather:us:10001 "{\"temp\": 59.3}" EX 30
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/early-refresh-with-xfetch/01.mp4)
 
@@ -583,7 +581,7 @@ TTL baseline:attendee:weather:us:10001
 (integer) 30
 ```
 
-<img src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/02.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/02.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/early-refresh-with-xfetch/02.mp4)
 
@@ -605,7 +603,7 @@ GET baseline:attendee:weather:us:10001
 "{\"temp\": 59.3}"
 ```
 
-<img src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/early-refresh-with-xfetch/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/early-refresh-with-xfetch/03.mp4)
 

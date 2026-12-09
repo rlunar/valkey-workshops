@@ -16,9 +16,7 @@ Every page of a streaming app shows something personal: "continue watching", rec
 
 ## Diagram
 
-![A user's watches are hashes with a user_id field; FT.SEARCH on idx:watch filters on user_id, and a new HSET is indexed at once](/static/diagrams/lessons/03-valkey-search/watch-history-and-single-slot-indexes.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes" title="A user's watches are hashes with a user_id field; FT.SEARCH on idx:watch filters on user_id, and a new HSET is indexed at once" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -77,7 +75,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes.mp4). Recorded with rrweb on the workshop instance.
 
@@ -154,7 +152,7 @@ FT.SEARCH idx:watch "@user_id:[42 42]" RETURN 3 tmdb_id rating watched_at SORTBY
     6) "1787803657"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/01.mp4)
 
@@ -174,7 +172,7 @@ FT.SEARCH idx:watch "@user_id:[42 42] @rating:[4 5]" LIMIT 0 0
 1) (integer) 22
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/02.mp4)
 
@@ -196,7 +194,7 @@ CLUSTER KEYSLOT user:{42}:watch:45
 (integer) 8000
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/03.gif" alt="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/03.mp4" aria-label="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CLUSTER KEYSLOT in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/03.mp4)
 
@@ -216,7 +214,7 @@ CLUSTER KEYSLOT user:{42}:watch:44
 (integer) 8000
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/04.gif" alt="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/04.mp4" aria-label="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CLUSTER KEYSLOT in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/04.mp4)
 
@@ -293,7 +291,7 @@ HSET user:{42}:watch:46 user_id 42 tmdb_id 27205 rating 4.5 watched_at 179570000
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/05.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/05.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/05.mp4)
 
@@ -313,7 +311,7 @@ ZINCRBY movies:watch_count 1 27205
 "812"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/06.gif" alt="Valkey Admin sending ZINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/06.mp4" aria-label="Valkey Admin sending ZINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/06.mp4)
 
@@ -368,7 +366,7 @@ FT.SEARCH idx:watch "@user_id:[42 42]" RETURN 3 tmdb_id rating watched_at SORTBY
     6) "1791830516"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/07.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/07.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/07.mp4)
 
@@ -390,7 +388,7 @@ FT.SEARCH idx:watch "@user_id:[42 42]" LIMIT 0 0
 1) (integer) 47
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/08.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/08.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/watch-history-and-single-slot-indexes/08.mp4)
 

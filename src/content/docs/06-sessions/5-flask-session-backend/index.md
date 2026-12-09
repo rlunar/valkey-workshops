@@ -16,9 +16,7 @@ Web frameworks put the session behind one interface, so moving sessions to Valke
 
 ## Diagram
 
-![The browser holds a signed cookie with the session id; Flask reads and writes the session in valkey-cache under that id](/static/diagrams/lessons/06-sessions/flask-session-backend.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/flask-session-backend).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/flask-session-backend" title="The browser holds a signed cookie with the session id; Flask reads and writes the session in valkey-cache under that id" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/flask-session-backend">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -197,7 +195,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/06-sessions/flask-session-backend.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/flask-session-backend.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/06-sessions/flask-session-backend.mp4). Recorded with rrweb on the workshop instance.
 
@@ -239,7 +237,7 @@ EVAL "local r = server.call('SCAN', '0', 'MATCH', ARGV[1], 'COUNT', 1000) local 
 3) "{\"passenger\":{\"city\":\"Geras\",\"country\":\"United States\",\"firstname\":\"Zubin\",\"lastname\":\"Mehta\",\"passportno\":\"P104010\",\"zip\":3753},\"passenger_id\":1000}"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/flask-session-backend/01.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/flask-session-backend/01.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/flask-session-backend/01.mp4)
 
@@ -263,7 +261,7 @@ EVAL "local r = server.call('SCAN', '0', 'MATCH', ARGV[1], 'COUNT', 1000) local 
 "no session"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/flask-session-backend/02.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/flask-session-backend/02.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/flask-session-backend/02.mp4)
 

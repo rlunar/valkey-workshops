@@ -16,9 +16,7 @@ Players want "best today" and "best this week" as well as the current game. One 
 
 ## Diagram
 
-![Each tick writes this game's board and today's with ZADD GT; ZUNIONSTORE combines the last 7 days with AGGREGATE MAX](/static/diagrams/lessons/07-leaderboards/daily-and-weekly-boards.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/daily-and-weekly-boards).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/daily-and-weekly-boards" title="Each tick writes this game's board and today's with ZADD GT; ZUNIONSTORE combines the last 7 days with AGGREGATE MAX" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/daily-and-weekly-boards">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -49,7 +47,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards.mp4). Recorded with rrweb on the workshop instance.
 
@@ -89,7 +87,7 @@ ZADD game:{h1}:practice GT 20 human:you
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/01.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/01.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/01.mp4)
 
@@ -107,7 +105,7 @@ ZADD game:{h1}:practice GT 60 human:you
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/02.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/02.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/02.mp4)
 
@@ -125,7 +123,7 @@ ZSCORE game:{h1}:practice human:you
 "60"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/03.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/03.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/03.mp4)
 
@@ -224,7 +222,7 @@ SCAN 0 MATCH game:{h1}:board:* COUNT 10000
    7) "game:{h1}:board:2026-11-25"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/04.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/04.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/04.mp4)
 
@@ -314,7 +312,7 @@ SCAN 0 MATCH game:{h1}:week:* COUNT 10000
 2) 1) "game:{h1}:week:2026-11-30"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/05.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/05.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/daily-and-weekly-boards/05.mp4)
 

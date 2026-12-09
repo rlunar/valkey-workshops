@@ -16,9 +16,7 @@ A streaming service stores 10,000 movies and 344,162 watches. Engineers can mode
 
 ## Diagram
 
-![Six questions are answered two ways from one dataset: plain structures kept next to the hashes, and Valkey Search indexes over them](/static/diagrams/lessons/19-data-modeling/start-from-the-questions.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/start-from-the-questions).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/start-from-the-questions" title="Six questions are answered two ways from one dataset: plain structures kept next to the hashes, and Valkey Search indexes over them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/start-from-the-questions">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -387,7 +385,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions.mp4). Recorded with rrweb on the workshop instance.
 
@@ -427,7 +425,7 @@ TYPE dm:movie:603
 hash
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/01.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/01.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions/01.mp4)
 
@@ -445,7 +443,7 @@ SCARD dm:genre:Action
 (integer) 2315
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/02.gif" alt="Valkey Admin sending SCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/02.mp4" aria-label="Valkey Admin sending SCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions/02.mp4)
 
@@ -463,7 +461,7 @@ ZCARD dm:views
 (integer) 9996
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/03.gif" alt="Valkey Admin sending ZCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/03.mp4" aria-label="Valkey Admin sending ZCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions/03.mp4)
 
@@ -482,7 +480,7 @@ FT._LIST
 2) idx:dm:watch
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/04.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/04.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions/04.mp4)
 
@@ -502,7 +500,7 @@ DBSIZE
 (integer) 374033
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/05.gif" alt="Valkey Admin sending DBSIZE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/start-from-the-questions/05.mp4" aria-label="Valkey Admin sending DBSIZE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DBSIZE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/start-from-the-questions/05.mp4)
 

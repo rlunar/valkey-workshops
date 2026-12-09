@@ -16,9 +16,7 @@ A new feature brings new questions. The team needs a rule of thumb, tried on a f
 
 ## Diagram
 
-![A decision guide: a question that names a record, a member or a rank uses a key, a set or a sorted set; filters, words and meaning use Search](/static/diagrams/lessons/19-data-modeling/decide-and-clean-up.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/decide-and-clean-up).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/decide-and-clean-up" title="A decision guide: a question that names a record, a member or a rank uses a key, a set or a sorted set; filters, words and meaning use Search" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/decide-and-clean-up">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -63,7 +61,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up.mp4). Recorded with rrweb on the workshop instance.
 
@@ -103,7 +101,7 @@ ZCOUNT dm:years 1999 1999
 (integer) 126
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/01.gif" alt="Valkey Admin sending ZCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/01.mp4" aria-label="Valkey Admin sending ZCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/01.mp4)
 
@@ -121,7 +119,7 @@ ZCOUNT dm:ratings 8.5 +inf
 (integer) 26
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/02.gif" alt="Valkey Admin sending ZCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/02.mp4" aria-label="Valkey Admin sending ZCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/02.mp4)
 
@@ -139,7 +137,7 @@ ZREVRANK dm:views 603
 (integer) 215
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/03.gif" alt="Valkey Admin sending ZREVRANK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/03.mp4" aria-label="Valkey Admin sending ZREVRANK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREVRANK in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/03.mp4)
 
@@ -157,7 +155,7 @@ SISMEMBER dm:genre:Drama 603
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/04.gif" alt="Valkey Admin sending SISMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/04.mp4" aria-label="Valkey Admin sending SISMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SISMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/04.mp4)
 
@@ -175,7 +173,7 @@ FT.SEARCH idx:dm:movies '@overview:zombie @genres_tags:{Horror}' LIMIT 0 0
 1) (integer) 56
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/05.mp4)
 
@@ -273,7 +271,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up.mp4). Recorded with rrweb on the workshop instance.
 
@@ -316,7 +314,7 @@ SCAN 0 MATCH dm:* COUNT 10000
 2) (empty array)
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/06.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/decide-and-clean-up/06.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/decide-and-clean-up/06.mp4)
 

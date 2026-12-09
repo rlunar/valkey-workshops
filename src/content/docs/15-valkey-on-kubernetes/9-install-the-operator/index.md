@@ -16,9 +16,7 @@ A chart installs objects once; an operator keeps watching. It turns a short decl
 
 ## Diagram
 
-![Helm installs the operator in valkey-operator-system; it adds the ValkeyCluster and ValkeyNode resource types](/static/diagrams/lessons/15-valkey-on-kubernetes/install-the-operator.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-operator).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-operator" title="Helm installs the operator in valkey-operator-system; it adds the ValkeyCluster and ValkeyNode resource types" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-operator">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

@@ -16,9 +16,7 @@ You can create your own lab package and resolve the city in a question to a loca
 
 ## Diagram
 
-![The resolver matches a known alias to a Location with an id, coordinates and an IANA time zone, or asks a geocoder](/static/diagrams/lessons/12-prompt-caching/model-the-question.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/model-the-question).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/model-the-question" title="The resolver matches a known alias to a Location with an id, coordinates and an IANA time zone, or asks a geocoder" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/model-the-question">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

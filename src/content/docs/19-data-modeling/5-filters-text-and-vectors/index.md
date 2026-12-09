@@ -16,9 +16,7 @@ Marketing asks for dramas of the 1990s rated 7.5 or more, best first. Next week 
 
 ## Diagram
 
-![Plain structures need a set intersection, a range read and a filter in the program; Search answers filters, words and vectors in one query](/static/diagrams/lessons/19-data-modeling/filters-text-and-vectors.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/filters-text-and-vectors).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/filters-text-and-vectors" title="Plain structures need a set intersection, a range read and a filter in the program; Search answers filters, words and vectors in one query" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/filters-text-and-vectors">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -47,7 +45,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors.mp4). Recorded with rrweb on the workshop instance.
 
@@ -122,7 +120,7 @@ FT.SEARCH idx:dm:movies '@genres_tags:{Drama} @release_year:[1990 1999] @vote_av
     6) "8.161"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/01.mp4)
 
@@ -142,7 +140,7 @@ ZINTERSTORE dm:tmp:drama-years 2 dm:genre:Drama dm:years WEIGHTS 0 1
 (integer) 4327
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/02.gif" alt="Valkey Admin sending ZINTERSTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/02.mp4" aria-label="Valkey Admin sending ZINTERSTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINTERSTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/02.mp4)
 
@@ -164,7 +162,7 @@ ZRANGEBYSCORE dm:tmp:drama-years 1990 1999 LIMIT 0 5
 5) "11060"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/03.gif" alt="Valkey Admin sending ZRANGEBYSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/03.mp4" aria-label="Valkey Admin sending ZRANGEBYSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGEBYSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/03.mp4)
 
@@ -182,7 +180,7 @@ UNLINK dm:tmp:drama-years
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/04.gif" alt="Valkey Admin sending UNLINK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/04.mp4" aria-label="Valkey Admin sending UNLINK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch UNLINK in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/04.mp4)
 
@@ -291,7 +289,7 @@ FT.SEARCH idx:dm:movies '@title:godfather' RETURN 2 title release_year LIMIT 0 5
    4) "2003"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/05.mp4)
 
@@ -433,7 +431,7 @@ FT.SEARCH idx:dm:movies '@genres_tags:{Horror} @release_year:[1980 1989] @vote_a
 1) (integer) 27
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/06.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/06.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/filters-text-and-vectors/06.mp4)
 

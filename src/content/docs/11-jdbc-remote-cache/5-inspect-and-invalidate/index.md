@@ -16,9 +16,7 @@ When an airline changes its schedule, the cached catalog is wrong until its TTL 
 
 ## Diagram
 
-![The plugin's keys are binary hashes with a TTL; deleting them makes the next cached run a miss](/static/diagrams/lessons/11-jdbc-remote-cache/inspect-and-invalidate.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/inspect-and-invalidate): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/inspect-and-invalidate" title="The plugin's keys are binary hashes with a TTL; deleting them makes the next cached run a miss" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/inspect-and-invalidate">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -45,7 +43,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate.mp4). Recorded with rrweb on the workshop instance.
 
@@ -92,7 +90,7 @@ EVAL "local out = {} local c = '0' repeat local r = server.call('SCAN', c, 'COUN
    4) (integer) 9249
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/01.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/01.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/01.mp4)
 
@@ -137,7 +135,7 @@ EVAL "local out = {} local c = '0' repeat local r = server.call('SCAN', c, 'COUN
    4) (integer) 9249
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/02.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/02.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/02.mp4)
 
@@ -159,7 +157,7 @@ EVAL "local n, c = 0, '0' repeat local r = server.call('SCAN', c, 'COUNT', 1000)
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/03.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/03.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/03.mp4)
 
@@ -200,7 +198,7 @@ EVAL "local out = {} local c = '0' repeat local r = server.call('SCAN', c, 'COUN
    4) (integer) 9249
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/04.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/inspect-and-invalidate/04.mp4)
 

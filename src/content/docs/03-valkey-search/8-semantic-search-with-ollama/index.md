@@ -16,9 +16,7 @@ Users describe what they want to watch: "a story about traveling back in time". 
 
 ## Diagram
 
-![The phrase goes to Ollama, which returns a 1024-dimension vector; the vector goes to a hybrid KNN query on idx:movies](/static/diagrams/lessons/03-valkey-search/semantic-search-with-ollama.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/semantic-search-with-ollama).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/semantic-search-with-ollama" title="The phrase goes to Ollama, which returns a 1024-dimension vector; the vector goes to a hybrid KNN query on idx:movies" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/semantic-search-with-ollama">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

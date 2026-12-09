@@ -16,9 +16,7 @@ The assistant's chat front end calls one HTTP endpoint. The API builds the objec
 
 ## Diagram
 
-![create_service_from_environment wires the caches, the Open-Meteo clients and the model into the service behind Flask](/static/diagrams/lessons/13-semantic-caching/expose-the-api.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/expose-the-api).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/expose-the-api" title="create_service_from_environment wires the caches, the Open-Meteo clients and the model into the service behind Flask" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/expose-the-api">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

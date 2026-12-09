@@ -16,9 +16,7 @@ Product teams track daily and weekly active users, and retention ("active yester
 
 ## Diagram
 
-![Two daily bitmaps with the user ids as bit offsets](/static/diagrams/lessons/01-data-structures/bitmaps.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/bitmaps): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/bitmaps" title="Two daily bitmaps with the user ids as bit offsets" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/bitmaps">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -73,7 +71,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps.mp4). Recorded with rrweb on the workshop instance.
 
@@ -115,7 +113,7 @@ SETBIT ds:active:2026-11-26 42 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/01.gif" alt="Valkey Admin sending SETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/01.mp4" aria-label="Valkey Admin sending SETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/01.mp4)
 
@@ -135,7 +133,7 @@ SETBIT ds:active:2026-11-26 7 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/02.gif" alt="Valkey Admin sending SETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/02.mp4" aria-label="Valkey Admin sending SETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/02.mp4)
 
@@ -155,7 +153,7 @@ SETBIT ds:active:2026-11-26 1000000 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/03.gif" alt="Valkey Admin sending SETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/03.mp4" aria-label="Valkey Admin sending SETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/03.mp4)
 
@@ -175,7 +173,7 @@ SETBIT ds:active:2026-11-27 42 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/04.gif" alt="Valkey Admin sending SETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/04.mp4" aria-label="Valkey Admin sending SETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/04.mp4)
 
@@ -195,7 +193,7 @@ SETBIT ds:active:2026-11-27 99 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/05.gif" alt="Valkey Admin sending SETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/05.mp4" aria-label="Valkey Admin sending SETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/05.mp4)
 
@@ -217,7 +215,7 @@ GETBIT ds:active:2026-11-27 42
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/06.gif" alt="Valkey Admin sending GETBIT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/06.mp4" aria-label="Valkey Admin sending GETBIT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETBIT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/06.mp4)
 
@@ -237,7 +235,7 @@ BITCOUNT ds:active:2026-11-26
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/07.gif" alt="Valkey Admin sending BITCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/07.mp4" aria-label="Valkey Admin sending BITCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/07.mp4)
 
@@ -259,7 +257,7 @@ BITOP AND ds:active:both ds:active:2026-11-26 ds:active:2026-11-27
 (integer) 125001
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/08.gif" alt="Valkey Admin sending BITOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/08.mp4" aria-label="Valkey Admin sending BITOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/08.mp4)
 
@@ -279,7 +277,7 @@ BITCOUNT ds:active:both
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/09.gif" alt="Valkey Admin sending BITCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/09.mp4" aria-label="Valkey Admin sending BITCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/09.mp4)
 
@@ -299,7 +297,7 @@ BITOP OR ds:active:any ds:active:2026-11-26 ds:active:2026-11-27
 (integer) 125001
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/10.gif" alt="Valkey Admin sending BITOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/10.mp4" aria-label="Valkey Admin sending BITOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/10.mp4)
 
@@ -319,7 +317,7 @@ BITCOUNT ds:active:any
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/11.gif" alt="Valkey Admin sending BITCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/11.mp4" aria-label="Valkey Admin sending BITCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/11.mp4)
 
@@ -341,7 +339,7 @@ BITCOUNT ds:active:2026-11-26 40 50 BIT
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/12.gif" alt="Valkey Admin sending BITCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/12.mp4" aria-label="Valkey Admin sending BITCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/12.mp4)
 
@@ -361,7 +359,7 @@ BITOP XOR ds:active:changed ds:active:2026-11-26 ds:active:2026-11-27
 (integer) 125001
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/13.gif" alt="Valkey Admin sending BITOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/13.mp4" aria-label="Valkey Admin sending BITOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/13.mp4)
 
@@ -381,7 +379,7 @@ BITCOUNT ds:active:changed
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/14.gif" alt="Valkey Admin sending BITCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/14.mp4" aria-label="Valkey Admin sending BITCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/14.mp4)
 
@@ -401,7 +399,7 @@ BITPOS ds:active:2026-11-27 1 50 -1 BIT
 (integer) 99
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/15.gif" alt="Valkey Admin sending BITPOS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/15.mp4" aria-label="Valkey Admin sending BITPOS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITPOS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/15.mp4)
 
@@ -424,7 +422,7 @@ BITFIELD ds:user:42:stars SET u4 #603 5 SET u4 #604 3
 2) (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/16.gif" alt="Valkey Admin sending BITFIELD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/16.mp4" aria-label="Valkey Admin sending BITFIELD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITFIELD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/16.mp4)
 
@@ -446,7 +444,7 @@ BITFIELD ds:user:42:stars GET u4 #603 GET u4 #604 INCRBY u4 #604 1
 3) (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/17.gif" alt="Valkey Admin sending BITFIELD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/17.mp4" aria-label="Valkey Admin sending BITFIELD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BITFIELD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/17.mp4)
 
@@ -468,7 +466,7 @@ STRLEN ds:active:2026-11-26
 (integer) 125001
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/bitmaps/18.gif" alt="Valkey Admin sending STRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/bitmaps/18.mp4" aria-label="Valkey Admin sending STRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch STRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/bitmaps/18.mp4)
 

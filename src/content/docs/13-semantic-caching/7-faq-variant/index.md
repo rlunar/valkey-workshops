@@ -16,9 +16,7 @@ A support assistant answers questions about five managed Valkey services from cu
 
 ## Diagram
 
-![The FAQ service checks the exact pointer, then similar cached questions in the same scope and corpus version, then the FAQ itself](/static/diagrams/lessons/13-semantic-caching/faq-variant.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/faq-variant).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/faq-variant" title="The FAQ service checks the exact pointer, then similar cached questions in the same scope and corpus version, then the FAQ itself" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/faq-variant">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -641,7 +639,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/13-semantic-caching/faq-variant.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/faq-variant.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/13-semantic-caching/faq-variant.mp4). Recorded with rrweb on the workshop instance.
 
@@ -683,7 +681,7 @@ SCAN 0 MATCH semantic-faq-cache:v1:embedding:* COUNT 10000
    2) "semantic-faq-cache:v1:embedding:aac982759b1dfb0f74c43018194e6dcde454e0476e534f482de9d2ba8c272890"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/faq-variant/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/faq-variant/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/faq-variant/01.mp4)
 
@@ -718,7 +716,7 @@ FT.DROPINDEX semantic_faq_cache_v1
 OK
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/faq-variant/02.gif" alt="Valkey Admin sending FT.DROPINDEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/faq-variant/02.mp4" aria-label="Valkey Admin sending FT.DROPINDEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.DROPINDEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/faq-variant/02.mp4)
 

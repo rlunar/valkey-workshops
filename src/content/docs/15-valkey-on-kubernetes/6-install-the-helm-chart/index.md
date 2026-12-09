@@ -16,9 +16,7 @@ Writing and maintaining manifests for every environment is work. The official ch
 
 ## Diagram
 
-![helm install renders the chart's templates with values-dev.yaml into a Deployment and a Service in the namespace valkey-helm](/static/diagrams/lessons/15-valkey-on-kubernetes/install-the-helm-chart.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-helm-chart).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-helm-chart" title="helm install renders the chart's templates with values-dev.yaml into a Deployment and a Service in the namespace valkey-helm" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/install-the-helm-chart">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

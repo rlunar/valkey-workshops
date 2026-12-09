@@ -16,9 +16,7 @@ A flight-operations screen updates hundreds of flights a minute. Write-behind (w
 
 ## Diagram
 
-![Write-behind: SET the cache and RPUSH a task in one round trip; a worker moves the task to a processing list, updates MariaDB and removes it](/static/diagrams/lessons/05-caching/write-behind.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind" title="Write-behind: SET the cache and RPUSH a task in one round trip; a worker moves the task to a processing list, updates MariaDB and removes it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -567,7 +565,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/write-behind.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/write-behind.mp4). Recorded with rrweb on the workshop instance.
 
@@ -609,7 +607,7 @@ LLEN baseline:attendee:flight_updates_queue
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/05-caching/write-behind/01.gif" alt="Valkey Admin sending LLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind/01.mp4" aria-label="Valkey Admin sending LLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/write-behind/01.mp4)
 
@@ -629,7 +627,7 @@ LLEN baseline:attendee:flight_updates_processing
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/05-caching/write-behind/02.gif" alt="Valkey Admin sending LLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind/02.mp4" aria-label="Valkey Admin sending LLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/write-behind/02.mp4)
 
@@ -649,7 +647,7 @@ GET baseline:attendee:flight:115
 "{\"flight_id\": 115, \"flightno\": \"AM5136\", \"departure\": \"2026-04-01T11:19:00\", \"arrival\": \"2026-04-01T15:03:00\", \"airline_id\": 3, \"airplane_id\": 5314, \"from_airport\": \"YPC\", \"to_airport\": \"XGR\", \"airlinename\": \"American Samoa Airli\"}"
 ```
 
-<img src="/static/recordings/lessons/05-caching/write-behind/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/write-behind/03.mp4)
 
@@ -671,7 +669,7 @@ EXISTS baseline:attendee:flight_updates_queue
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/05-caching/write-behind/04.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind/04.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/write-behind/04.mp4)
 

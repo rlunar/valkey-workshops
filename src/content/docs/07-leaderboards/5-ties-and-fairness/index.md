@@ -16,9 +16,7 @@ Hundreds of settlements share a population at any moment. Ordering them alphabet
 
 ## Diagram
 
-![Equal scores sort by member name; adding a fraction that shrinks with time puts the earlier player first](/static/diagrams/lessons/07-leaderboards/ties-and-fairness.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/ties-and-fairness).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/ties-and-fairness" title="Equal scores sort by member name; adding a fraction that shrinks with time puts the earlier player first" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/ties-and-fairness">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -45,7 +43,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness.mp4). Recorded with rrweb on the workshop instance.
 
@@ -85,7 +83,7 @@ ZADD game:{h1}:ties 120 ana 120 zoe 120 max
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/01.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/01.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/01.mp4)
 
@@ -105,7 +103,7 @@ ZRANGE game:{h1}:ties 0 -1 REV
 3) "ana"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/02.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/02.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/02.mp4)
 
@@ -139,7 +137,7 @@ ZADD game:{h1}:ties 120.999995 max 120.99997 ana 120.99991 zoe
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/03.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/03.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/03.mp4)
 
@@ -159,7 +157,7 @@ ZRANGE game:{h1}:ties 0 -1 REV
 3) "zoe"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/04.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/04.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/04.mp4)
 
@@ -177,7 +175,7 @@ ZCOUNT game:{h1}:ties 120 (121
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/05.gif" alt="Valkey Admin sending ZCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/05.mp4" aria-label="Valkey Admin sending ZCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/05.mp4)
 
@@ -197,7 +195,7 @@ ZSCORE game:{h1}:board bot:0001
 "25.99999765"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/06.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/06.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/06.mp4)
 
@@ -219,7 +217,7 @@ ZRANGE game:{h1}:ties 0 0 REV
 1) "max"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/07.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/ties-and-fairness/07.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/ties-and-fairness/07.mp4)
 

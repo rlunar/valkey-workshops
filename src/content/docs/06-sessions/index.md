@@ -12,9 +12,7 @@ A signed-in user keeps a laptop, a phone and a tablet open at once, and the app 
 
 ## Architecture
 
-![Laptop and phone reach different web servers, which share session hashes and a per-user set in valkey-cache](/static/diagrams/lessons/06-sessions/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/architecture" title="Laptop and phone reach different web servers, which share session hashes and a per-user set in valkey-cache" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

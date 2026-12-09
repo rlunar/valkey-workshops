@@ -16,9 +16,7 @@ You can restrict a vector search to movies that match a filter, and raise EF_RUN
 
 ## Diagram
 
-![A filter before => selects candidates; KNN ranks them by distance; EF_RUNTIME widens the search through the HNSW graph](/static/diagrams/lessons/03-valkey-search/hybrid-search-and-ef-runtime.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/hybrid-search-and-ef-runtime).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/hybrid-search-and-ef-runtime" title="A filter before =&gt; selects candidates; KNN ranks them by distance; EF_RUNTIME widens the search through the HNSW graph" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/hybrid-search-and-ef-runtime">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -158,7 +156,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime.mp4). Recorded with rrweb on the workshop instance.
 
@@ -199,7 +197,7 @@ CONFIG GET search.prefiltering-threshold-ratio
 2) "0.001"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime/01.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime/01.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/hybrid-search-and-ef-runtime/01.mp4)
 

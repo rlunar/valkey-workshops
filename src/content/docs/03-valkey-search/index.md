@@ -12,9 +12,7 @@ A streaming service needs four things from its catalog at once: a search box tha
 
 ## Architecture
 
-![Search box, filter panel and home page query idx:movies and idx:watch in Valkey Bundle; phrases are embedded by Ollama first](/static/diagrams/lessons/03-valkey-search/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/architecture" title="Search box, filter panel and home page query idx:movies and idx:watch in Valkey Bundle; phrases are embedded by Ollama first" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

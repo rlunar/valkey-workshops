@@ -16,9 +16,7 @@ Before launch, a team checks that the board will not be the bottleneck when the 
 
 ## Diagram
 
-![bench_board.py fills a board with 100,000 players and times ZADD, ZRANGE, ZREVRANK and ZCARD](/static/diagrams/lessons/07-leaderboards/scale-it.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scale-it).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scale-it" title="bench_board.py fills a board with 100,000 players and times ZADD, ZRANGE, ZREVRANK and ZCARD" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scale-it">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -170,7 +168,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/scale-it.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scale-it.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/scale-it.mp4). Recorded with rrweb on the workshop instance.
 
@@ -210,7 +208,7 @@ EVAL "local n, c = 0, '0' repeat local r = server.call('SCAN', c, 'MATCH', ARGV[
 (integer) 1013
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scale-it/01.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scale-it/01.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scale-it/01.mp4)
 
@@ -233,7 +231,7 @@ SCAN 0 MATCH game:{h1}:* COUNT 10000
 2) (empty array)
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scale-it/02.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scale-it/02.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scale-it/02.mp4)
 

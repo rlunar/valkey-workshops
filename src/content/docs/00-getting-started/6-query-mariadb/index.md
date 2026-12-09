@@ -16,9 +16,7 @@ Most caches sit in front of a relational database. Before you cache a query you 
 
 ## Diagram
 
-![Adminer in the browser and mycli in the terminal query the same FlughafenDB database in MariaDB on 127.0.0.1:3306](/static/diagrams/lessons/00-getting-started/query-mariadb.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/query-mariadb)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/query-mariadb" title="Adminer in the browser and mycli in the terminal query the same FlughafenDB database in MariaDB on 127.0.0.1:3306" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/query-mariadb">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

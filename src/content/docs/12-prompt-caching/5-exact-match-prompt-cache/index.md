@@ -16,9 +16,7 @@ Most repeated questions are repeated word for word: the app's suggested question
 
 ## Diagram
 
-![A prompt pointer keyed by the digest of the normalized prompt points to a content-addressed answer; both expire](/static/diagrams/lessons/12-prompt-caching/exact-match-prompt-cache.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache" title="A prompt pointer keyed by the digest of the normalized prompt points to a content-addressed answer; both expire" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -545,7 +543,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache.mp4). Recorded with rrweb on the workshop instance.
 
@@ -588,7 +586,7 @@ SCAN 0 MATCH genai-weather:v3:* COUNT 10000
    3) "genai-weather:v3:embedding:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a7469d60b1cd7ebd23e6"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/01.mp4)
 
@@ -608,7 +606,7 @@ GET genai-weather:v3:prompt:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a7469d60
 "genai-weather:v3:interpreted-answer:ec8de5e8481521ed3458fb9bb5be05e537e28544ee8b0383e26fa99f46948989"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/02.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/02.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/02.mp4)
 
@@ -626,7 +624,7 @@ GET genai-weather:v3:interpreted-answer:ec8de5e8481521ed3458fb9bb5be05e537e28544
 "{\"prose\":\"Workshop exact-cache answer\"}"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/03.mp4)
 
@@ -644,7 +642,7 @@ TTL genai-weather:v3:prompt:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a7469d60
 (integer) 900
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/04.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/04.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/04.mp4)
 
@@ -667,7 +665,7 @@ HMGET genai-weather:v3:embedding:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a74
 4) "metric"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/05.gif" alt="Valkey Admin sending HMGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/05.mp4" aria-label="Valkey Admin sending HMGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HMGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/05.mp4)
 
@@ -689,7 +687,7 @@ EXISTS genai-weather:v3:prompt:bf947a10a49b0508daf6e8fb29a7663cb5d17e6f4387a7469
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/06.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/06.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/exact-match-prompt-cache/06.mp4)
 

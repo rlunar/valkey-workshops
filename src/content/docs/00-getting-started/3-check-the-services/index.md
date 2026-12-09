@@ -16,9 +16,7 @@ When an app misbehaves, the first question on call is "is everything it depends 
 
 ## Diagram
 
-![Docker runs three Valkey servers, MariaDB, and the browser tools on 127.0.0.1; Ollama serves the AI models](/static/diagrams/lessons/00-getting-started/check-the-services.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/check-the-services)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/check-the-services" title="Docker runs three Valkey servers, MariaDB, and the browser tools on 127.0.0.1; Ollama serves the AI models" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/check-the-services">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

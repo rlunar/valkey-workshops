@@ -16,9 +16,7 @@ Ten times a second, a few hundred settlements grow. One command per player would
 
 ## Diagram
 
-![Each tick, one ZADD writes every population that changed; ZSCORE, ZMSCORE and ZCOUNT read them](/static/diagrams/lessons/07-leaderboards/scores-in-a-sorted-set.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set" title="Each tick, one ZADD writes every population that changed; ZSCORE, ZMSCORE and ZCOUNT read them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -236,7 +234,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set.mp4). Recorded with rrweb on the workshop instance.
 
@@ -276,7 +274,7 @@ ZADD game:{h1}:practice 40 bot:0001 55 bot:0002 30 human:you
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/01.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/01.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/01.mp4)
 
@@ -294,7 +292,7 @@ ZADD game:{h1}:practice 42 bot:0001 35 human:you
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/02.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/02.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/02.mp4)
 
@@ -314,7 +312,7 @@ ZINCRBY game:{h1}:practice 3 human:you
 "38"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/03.gif" alt="Valkey Admin sending ZINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/03.mp4" aria-label="Valkey Admin sending ZINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/03.mp4)
 
@@ -336,7 +334,7 @@ ZMSCORE game:{h1}:board bot:0001 bot:0002 human:you
 3) "72.99999783"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/04.gif" alt="Valkey Admin sending ZMSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/04.mp4" aria-label="Valkey Admin sending ZMSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZMSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/04.mp4)
 
@@ -356,7 +354,7 @@ ZCOUNT game:{h1}:board 100 +inf
 (integer) 90
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/05.gif" alt="Valkey Admin sending ZCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/05.mp4" aria-label="Valkey Admin sending ZCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/05.mp4)
 
@@ -376,7 +374,7 @@ ZSCORE game:{h1}:practice human:you
 "38"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/06.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/06.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/scores-in-a-sorted-set/06.mp4)
 

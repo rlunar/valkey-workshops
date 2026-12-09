@@ -16,9 +16,7 @@ A player wants two lists: the leaders, and the people they can actually catch. B
 
 ## Diagram
 
-![ZRANGE 0 9 REV reads the top 10; ZREVRANK gives your rank; ZRANGE around that rank gives your neighbours](/static/diagrams/lessons/07-leaderboards/top-10-and-around-me.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/top-10-and-around-me).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/top-10-and-around-me" title="ZRANGE 0 9 REV reads the top 10; ZREVRANK gives your rank; ZRANGE around that rank gives your neighbours" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/top-10-and-around-me">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -56,7 +54,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me.mp4). Recorded with rrweb on the workshop instance.
 
@@ -105,7 +103,7 @@ ZRANGE game:{h1}:board 0 9 REV
 10) "bot:0113"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/01.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/01.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/01.mp4)
 
@@ -125,7 +123,7 @@ ZREVRANK game:{h1}:board human:you
 (integer) 509
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/02.gif" alt="Valkey Admin sending ZREVRANK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/02.mp4" aria-label="Valkey Admin sending ZREVRANK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREVRANK in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/02.mp4)
 
@@ -146,7 +144,7 @@ ZREVRANK game:{h1}:board human:you WITHSCORE
 2) "72.99999783"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/03.gif" alt="Valkey Admin sending ZREVRANK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/03.mp4" aria-label="Valkey Admin sending ZREVRANK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREVRANK in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/03.mp4)
 
@@ -170,7 +168,7 @@ EVAL "local r = server.call('ZREVRANK', KEYS[1], ARGV[1]) if not r then return {
 5) "bot:0417"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/04.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/04.mp4)
 
@@ -192,7 +190,7 @@ ZRANGE game:{h1}:board (200 -inf BYSCORE REV LIMIT 0 5
 5) "bot:0236"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/05.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/05.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/05.mp4)
 
@@ -214,7 +212,7 @@ ZREVRANK game:{h1}:board bot:0001
 (integer) 960
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/06.gif" alt="Valkey Admin sending ZREVRANK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/top-10-and-around-me/06.mp4" aria-label="Valkey Admin sending ZREVRANK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREVRANK in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/top-10-and-around-me/06.mp4)
 

@@ -16,9 +16,7 @@ An airline's flight-status pages run the same SQL thousands of times an hour: on
 
 ## Diagram
 
-![The airport app sends SQL to MariaDB and keeps answers in valkey-cache; a cache miss costs a database query, a hit costs a memory read](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries" title="The airport app sends SQL to MariaDB and keeps answers in valkey-cache; a cache miss costs a database query, a hit costs a memory read" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -47,7 +45,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), choose **
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries.mp4). Recorded with rrweb on the workshop instance.
 
@@ -87,7 +85,7 @@ PING
 PONG
 ```
 
-<img src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/01.gif" alt="Valkey Admin sending PING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/01.mp4" aria-label="Valkey Admin sending PING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PING in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/01.mp4)
 
@@ -105,7 +103,7 @@ DBSIZE
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/02.gif" alt="Valkey Admin sending DBSIZE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/02.mp4" aria-label="Valkey Admin sending DBSIZE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DBSIZE in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/02.mp4)
 
@@ -338,7 +336,7 @@ CONFIG GET maxmemory-policy
 2) "noeviction"
 ```
 
-<img src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/03.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/03.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/the-airline-app-and-its-slow-queries/03.mp4)
 

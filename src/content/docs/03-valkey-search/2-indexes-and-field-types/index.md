@@ -16,9 +16,7 @@ A catalog team decides which fields users can search by words, filter by exact v
 
 ## Diagram
 
-![FT.CREATE idx:movies declares TEXT, TAG, NUMERIC and VECTOR fields over every movie: hash](/static/diagrams/lessons/03-valkey-search/indexes-and-field-types.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/indexes-and-field-types): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/indexes-and-field-types" title="FT.CREATE idx:movies declares TEXT, TAG, NUMERIC and VECTOR fields over every movie: hash" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/indexes-and-field-types">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -49,7 +47,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types.mp4). Recorded with rrweb on the workshop instance.
 
@@ -100,7 +98,7 @@ FT.CREATE idx:movies ON HASH PREFIX 1 movie: SCHEMA title TEXT overview TEXT tag
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/01.gif" alt="Valkey Admin sending FT.CREATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/01.mp4" aria-label="Valkey Admin sending FT.CREATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.CREATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types/01.mp4)
 
@@ -122,7 +120,7 @@ FT.CREATE idx:watch ON HASH PREFIX 1 user: SCHEMA user_id NUMERIC tmdb_id TAG im
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/02.gif" alt="Valkey Admin sending FT.CREATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/02.mp4" aria-label="Valkey Admin sending FT.CREATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.CREATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types/02.mp4)
 
@@ -143,7 +141,7 @@ FT._LIST
 2) idx:watch
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/03.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/03.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types/03.mp4)
 
@@ -349,7 +347,7 @@ FT.INFO idx:movies
 …
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/04.gif" alt="Valkey Admin sending FT.INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/04.mp4" aria-label="Valkey Admin sending FT.INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types/04.mp4)
 
@@ -373,7 +371,7 @@ FT.SEARCH idx:movies "@homepage:{x}" LIMIT 0 0
 (error) Invalid filter expression: `@homepage:{x}`. `homepage` is not indexed as a tag field
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/indexes-and-field-types/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/indexes-and-field-types/05.mp4)
 

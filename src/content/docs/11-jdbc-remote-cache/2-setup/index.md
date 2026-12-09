@@ -16,9 +16,7 @@ Before changing a service's data access, a team confirms the runtime and the exa
 
 ## Diagram
 
-![The Maven project depends on aws-advanced-jdbc-wrapper 4.7.0, which brings Valkey GLIDE as the cache client](/static/diagrams/lessons/11-jdbc-remote-cache/setup.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/setup).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/setup" title="The Maven project depends on aws-advanced-jdbc-wrapper 4.7.0, which brings Valkey GLIDE as the cache client" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/setup">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

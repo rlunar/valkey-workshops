@@ -16,9 +16,7 @@ Catalog migrations rename keys (`title` becomes `title:old`), backups copy them,
 
 ## Diagram
 
-![Two string keys after COPY and RENAME; the old one has an absolute expiry time](/static/diagrams/lessons/01-data-structures/key-operations.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations" title="Two string keys after COPY and RENAME; the old one has an absolute expiry time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -95,7 +93,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations.mp4). Recorded with rrweb on the workshop instance.
 
@@ -137,7 +135,7 @@ SET ds:movie:603:title "The Matrix"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/01.mp4)
 
@@ -157,7 +155,7 @@ COPY ds:movie:603:title ds:movie:603:title:backup
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/02.gif" alt="Valkey Admin sending COPY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/02.mp4" aria-label="Valkey Admin sending COPY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COPY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/02.mp4)
 
@@ -179,7 +177,7 @@ RENAME ds:movie:603:title:backup ds:movie:603:title:old
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/03.gif" alt="Valkey Admin sending RENAME and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/03.mp4" aria-label="Valkey Admin sending RENAME and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch RENAME in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/03.mp4)
 
@@ -199,7 +197,7 @@ RENAMENX ds:movie:603:title:old ds:movie:603:title
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/04.gif" alt="Valkey Admin sending RENAMENX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/04.mp4" aria-label="Valkey Admin sending RENAMENX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch RENAMENX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/04.mp4)
 
@@ -221,7 +219,7 @@ EXPIREAT ds:movie:603:title:old 1893456000
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/05.gif" alt="Valkey Admin sending EXPIREAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/05.mp4" aria-label="Valkey Admin sending EXPIREAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIREAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/05.mp4)
 
@@ -241,7 +239,7 @@ EXPIRETIME ds:movie:603:title:old
 (integer) 1893456000
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/06.gif" alt="Valkey Admin sending EXPIRETIME and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/06.mp4" aria-label="Valkey Admin sending EXPIRETIME and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRETIME in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/06.mp4)
 
@@ -263,7 +261,7 @@ TOUCH ds:movie:603:title ds:movie:603:title:old ds:movie:999:title
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/07.gif" alt="Valkey Admin sending TOUCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/07.mp4" aria-label="Valkey Admin sending TOUCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TOUCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/07.mp4)
 
@@ -283,7 +281,7 @@ OBJECT IDLETIME ds:movie:603:title
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/08.gif" alt="Valkey Admin sending OBJECT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/08.mp4" aria-label="Valkey Admin sending OBJECT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/08.mp4)
 
@@ -305,7 +303,7 @@ HSET ds:movie:603 title "The Matrix"
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/09.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/09.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/09.mp4)
 
@@ -327,7 +325,7 @@ SCAN 0 MATCH ds:movie:603* TYPE string COUNT 1000
    2) "ds:movie:603:title:old"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/10.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/10.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/10.mp4)
 
@@ -348,7 +346,7 @@ SCAN 0 MATCH ds:movie:603* TYPE hash COUNT 1000
 2) 1) "ds:movie:603"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/11.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/11.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/11.mp4)
 
@@ -370,7 +368,7 @@ DEL ds:movie:603:title:old ds:movie:603
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-operations/12.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-operations/12.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-operations/12.mp4)
 

@@ -16,9 +16,7 @@ You can measure a cache's hit rate from Valkey's own counters, and see one delet
 
 ## Diagram
 
-![INFO stats counts keyspace_hits and keyspace_misses; hit rate = hits / (hits + misses)](/static/diagrams/lessons/05-caching/prove-the-hit-rate.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/prove-the-hit-rate): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/prove-the-hit-rate" title="INFO stats counts keyspace_hits and keyspace_misses; hit rate = hits / (hits + misses)" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/prove-the-hit-rate">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -49,7 +47,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/prove-the-hit-rate.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/prove-the-hit-rate.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/prove-the-hit-rate.mp4). Recorded with rrweb on the workshop instance.
 
@@ -91,7 +89,7 @@ CONFIG RESETSTAT
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/prove-the-hit-rate/01.gif" alt="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/prove-the-hit-rate/01.mp4" aria-label="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG RESETSTAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/prove-the-hit-rate/01.mp4)
 
@@ -353,7 +351,7 @@ keyspace_misses:8
 …
 ```
 
-<img src="/static/recordings/lessons/05-caching/prove-the-hit-rate/02.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/prove-the-hit-rate/02.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/prove-the-hit-rate/02.mp4)
 
@@ -377,7 +375,7 @@ UNLINK baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d9
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/05-caching/prove-the-hit-rate/03.gif" alt="Valkey Admin sending UNLINK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/prove-the-hit-rate/03.mp4" aria-label="Valkey Admin sending UNLINK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch UNLINK in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/prove-the-hit-rate/03.mp4)
 
@@ -464,7 +462,7 @@ keyspace_misses:17
 …
 ```
 
-<img src="/static/recordings/lessons/05-caching/prove-the-hit-rate/04.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/prove-the-hit-rate/04.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/prove-the-hit-rate/04.mp4)
 

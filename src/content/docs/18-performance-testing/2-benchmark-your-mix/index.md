@@ -16,9 +16,7 @@ Lesson 1 gave the mix and the sizes. To know how much of that one server can tak
 
 ## Diagram
 
-![bench.sh runs valkey-benchmark in the valkey-bundle container with your commands, placeholders for keys and values, and a key range](/static/diagrams/lessons/18-performance-testing/benchmark-your-mix.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/benchmark-your-mix).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/benchmark-your-mix" title="bench.sh runs valkey-benchmark in the valkey-bundle container with your commands, placeholders for keys and values, and a key range" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/benchmark-your-mix">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -138,7 +136,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/benchmark-your-mix.mp4). Recorded with rrweb on the workshop instance.
 
@@ -178,7 +176,7 @@ STRLEN perf:bm:product:000000000042
 (integer) 861
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/01.gif" alt="Valkey Admin sending STRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/01.mp4" aria-label="Valkey Admin sending STRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch STRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/benchmark-your-mix/01.mp4)
 
@@ -196,7 +194,7 @@ CONFIG RESETSTAT
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/02.gif" alt="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/02.mp4" aria-label="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG RESETSTAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/benchmark-your-mix/02.mp4)
 
@@ -256,7 +254,7 @@ cmdstat_hgetall:calls=928785,usec=289104,usec_per_call=0.31,rejected_calls=0,fai
 cmdstat_hset:calls=928785,usec=521070,usec_per_call=0.56,rejected_calls=0,failed_calls=0
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/03.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/03.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/benchmark-your-mix/03.mp4)
 
@@ -328,7 +326,7 @@ MEMORY USAGE perf:bm:product:000000000042
 (integer) 944
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/04.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/benchmark-your-mix/04.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/benchmark-your-mix/04.mp4)
 

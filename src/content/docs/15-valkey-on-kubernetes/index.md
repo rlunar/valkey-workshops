@@ -12,9 +12,7 @@ You run Valkey on a local Kubernetes cluster three ways and compare what each on
 
 ## Architecture
 
-![kubectl, helm and Headlamp talk to one kind cluster, which runs Valkey from a StatefulSet, from Helm releases and from the operator](/static/diagrams/lessons/15-valkey-on-kubernetes/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/architecture" title="kubectl, helm and Headlamp talk to one kind cluster, which runs Valkey from a StatefulSet, from Helm releases and from the operator" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

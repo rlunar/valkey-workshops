@@ -12,9 +12,7 @@ A streaming service needs more than a key-value lookup: cached pages, view count
 
 ## Architecture
 
-![The home page, the player and the workers of a streaming service all use one Valkey server, each with the data structure that fits](/static/diagrams/lessons/01-data-structures/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture" title="The home page, the player and the workers of a streaming service all use one Valkey server, each with the data structure that fits" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

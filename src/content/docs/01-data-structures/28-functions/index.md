@@ -16,9 +16,7 @@ Scripts live in the client: every service that wants the "start a stream" rule s
 
 ## Diagram
 
-![The ds library with two functions; FCALL starts streams until none is left](/static/diagrams/lessons/01-data-structures/functions.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions" title="The ds library with two functions; FCALL starts streams until none is left" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -92,7 +90,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/functions.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/functions.mp4). Recorded with rrweb on the workshop instance.
 
@@ -190,7 +188,7 @@ FUNCTION LIST LIBRARYNAME ds
          6) 1) no-writes
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/01.gif" alt="Valkey Admin sending FUNCTION and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/01.mp4" aria-label="Valkey Admin sending FUNCTION and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FUNCTION in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/01.mp4)
 
@@ -212,7 +210,7 @@ SET ds:account:42:streams-left 2
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/02.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/02.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/02.mp4)
 
@@ -232,7 +230,7 @@ DEL ds:account:42:devices
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/03.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/03.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/03.mp4)
 
@@ -252,7 +250,7 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices tv
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/04.gif" alt="Valkey Admin sending FCALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/04.mp4" aria-label="Valkey Admin sending FCALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/04.mp4)
 
@@ -272,7 +270,7 @@ FCALL_RO ds_streams_left 1 ds:account:42:streams-left
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/05.gif" alt="Valkey Admin sending FCALL_RO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/05.mp4" aria-label="Valkey Admin sending FCALL_RO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL_RO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/05.mp4)
 
@@ -292,7 +290,7 @@ FCALL_RO ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phon
 (error) ERR Can not execute a script with write flag using *_ro command.
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/06.gif" alt="Valkey Admin sending FCALL_RO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/06.mp4" aria-label="Valkey Admin sending FCALL_RO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL_RO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/06.mp4)
 
@@ -312,7 +310,7 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phone
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/07.gif" alt="Valkey Admin sending FCALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/07.mp4" aria-label="Valkey Admin sending FCALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/07.mp4)
 
@@ -332,7 +330,7 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices laptop
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/08.gif" alt="Valkey Admin sending FCALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/08.mp4" aria-label="Valkey Admin sending FCALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/08.mp4)
 
@@ -354,7 +352,7 @@ FUNCTION DELETE ds
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/09.gif" alt="Valkey Admin sending FUNCTION and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/09.mp4" aria-label="Valkey Admin sending FUNCTION and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FUNCTION in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/09.mp4)
 
@@ -376,7 +374,7 @@ FCALL ds_streams_left 1 ds:account:42:streams-left
 (error) ERR Function not found
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/functions/10.gif" alt="Valkey Admin sending FCALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/functions/10.mp4" aria-label="Valkey Admin sending FCALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FCALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/functions/10.mp4)
 

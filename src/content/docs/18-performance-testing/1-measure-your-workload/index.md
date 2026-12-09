@@ -16,9 +16,7 @@ A shop plans for its Black Friday traffic. Benchmarking SET and GET with 3-byte 
 
 ## Diagram
 
-![workload.py sends a shop's traffic to the Valkey Bundle; INFO commandstats, INFO latencystats and COMMANDLOG show what arrived](/static/diagrams/lessons/18-performance-testing/measure-your-workload.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/measure-your-workload).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/measure-your-workload" title="workload.py sends a shop's traffic to the Valkey Bundle; INFO commandstats, INFO latencystats and COMMANDLOG show what arrived" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/measure-your-workload">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -283,7 +281,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload.mp4). Recorded with rrweb on the workshop instance.
 
@@ -323,7 +321,7 @@ CONFIG RESETSTAT
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/01.gif" alt="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/01.mp4" aria-label="Valkey Admin sending CONFIG RESETSTAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG RESETSTAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/01.mp4)
 
@@ -343,7 +341,7 @@ COMMANDLOG RESET slow
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/02.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/02.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/02.mp4)
 
@@ -361,7 +359,7 @@ COMMANDLOG RESET large-reply
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/03.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/03.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/03.mp4)
 
@@ -381,7 +379,7 @@ CONFIG SET commandlog-execution-slower-than 1000
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/04.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/04.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/04.mp4)
 
@@ -399,7 +397,7 @@ CONFIG SET commandlog-reply-larger-than 65536
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/05.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/05.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/05.mp4)
 
@@ -469,7 +467,7 @@ cmdstat_hset:calls=204658,usec=167736,usec_per_call=0.82,rejected_calls=0,failed
 cmdstat_set:calls=9939,usec=18356,usec_per_call=1.85,rejected_calls=0,failed_calls=0
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/06.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/06.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/06.mp4)
 
@@ -495,7 +493,7 @@ latency_percentiles_usec_hset:p50=1.003,p99=3.007,p99.9=6.015
 latency_percentiles_usec_set:p50=1.003,p99=6.015,p99.9=11.007
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/07.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/07.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/07.mp4)
 
@@ -515,7 +513,7 @@ COMMANDLOG LEN slow
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/08.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/08.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/08.mp4)
 
@@ -535,7 +533,7 @@ COMMANDLOG LEN large-reply
 (integer) 38
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/09.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/09.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/09.mp4)
 
@@ -562,7 +560,7 @@ COMMANDLOG GET 1 large-reply
    6) "perf-workload"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/10.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/10.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/10.mp4)
 
@@ -584,7 +582,7 @@ STRLEN perf:product:0
 (integer) 861
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/11.gif" alt="Valkey Admin sending STRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/11.mp4" aria-label="Valkey Admin sending STRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch STRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/11.mp4)
 
@@ -602,7 +600,7 @@ MEMORY USAGE perf:product:0
 (integer) 944
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/12.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/12.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/12.mp4)
 
@@ -620,7 +618,7 @@ MEMORY USAGE perf:session:0
 (integer) 96
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/13.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/13.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/13.mp4)
 
@@ -638,7 +636,7 @@ ZCARD perf:top-products
 (integer) 9930
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/14.gif" alt="Valkey Admin sending ZCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/14.mp4" aria-label="Valkey Admin sending ZCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/14.mp4)
 
@@ -663,7 +661,7 @@ ZRANGE perf:top-products 0 2 REV WITHSCORES
 6) "3428"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/measure-your-workload/15.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/measure-your-workload/15.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/measure-your-workload/15.mp4)
 

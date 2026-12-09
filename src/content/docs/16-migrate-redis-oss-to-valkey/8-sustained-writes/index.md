@@ -16,9 +16,7 @@ A live migration happens while the application writes. A method that follows the
 
 ## Diagram
 
-![Under 5,000 writes per second, native replication matches every key; RIOT live mode misses keys written during the copy](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/sustained-writes.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes" title="Under 5,000 writes per second, native replication matches every key; RIOT live mode misses keys written during the copy" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

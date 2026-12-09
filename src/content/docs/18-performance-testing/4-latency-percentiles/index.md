@@ -16,9 +16,7 @@ A page that calls Valkey 20 times is as slow as the slowest of the 20. A good av
 
 ## Diagram
 
-![At a fixed 20,000 GETs per second, p99 stays below 0.1 ms until one client runs KEYS; then every GET queued behind it waits about 8 ms](/static/diagrams/lessons/18-performance-testing/latency-percentiles.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles" title="At a fixed 20,000 GETs per second, p99 stays below 0.1 ms until one client runs KEYS; then every GET queued behind it waits about 8 ms" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -140,7 +138,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/latency-percentiles.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/latency-percentiles.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/latency-percentiles.mp4). Recorded with rrweb on the workshop instance.
 
@@ -180,7 +178,7 @@ COMMANDLOG RESET slow
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/latency-percentiles/01.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/latency-percentiles/01.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/latency-percentiles/01.mp4)
 
@@ -254,7 +252,7 @@ COMMANDLOG LEN slow
 (integer) 128
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/latency-percentiles/02.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/latency-percentiles/02.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/latency-percentiles/02.mp4)
 
@@ -280,7 +278,7 @@ COMMANDLOG GET 1 slow
    6) ""
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/latency-percentiles/03.gif" alt="Valkey Admin sending COMMANDLOG and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/latency-percentiles/03.mp4" aria-label="Valkey Admin sending COMMANDLOG and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/latency-percentiles/03.mp4)
 
@@ -299,7 +297,7 @@ latency_percentiles_usec_get:p50=0.001,p99=1.003,p99.9=2.007
 latency_percentiles_usec_keys:p50=8454.143,p99=8585.215,p99.9=8781.823
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/latency-percentiles/04.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/latency-percentiles/04.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/latency-percentiles/04.mp4)
 

@@ -16,9 +16,7 @@ The filter panel of a streaming app (genre, language, rating, year) narrows 250,
 
 ## Diagram
 
-![TAG clauses match exact values and NUMERIC clauses match ranges; clauses separated by spaces must all match](/static/diagrams/lessons/03-valkey-search/tag-and-numeric-filters.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/tag-and-numeric-filters): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/tag-and-numeric-filters" title="TAG clauses match exact values and NUMERIC clauses match ranges; clauses separated by spaces must all match" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/tag-and-numeric-filters">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -57,7 +55,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters.mp4). Recorded with rrweb on the workshop instance.
 
@@ -124,7 +122,7 @@ FT.SEARCH idx:movies "@genres_tags:{Thriller} @original_language:{ko} @vote_coun
     4) "2016"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/01.mp4)
 
@@ -146,7 +144,7 @@ FT.SEARCH idx:movies "@genres_tags:{Science Fiction}" LIMIT 0 0
 1) (integer) 11055
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/02.mp4)
 
@@ -166,7 +164,7 @@ FT.SEARCH idx:movies "@genres_tags:{Science\ Fiction}" LIMIT 0 0
 1) (integer) 11055
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/03.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/03.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/03.mp4)
 
@@ -199,7 +197,7 @@ FT.SEARCH idx:movies "@genres_tags:{Animation | Family} @vote_count:[10000 +inf]
    2) "Coco"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/04.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/04.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/04.mp4)
 
@@ -228,7 +226,7 @@ FT.SEARCH idx:movies "@genres_tags:{Horror} -@genres_tags:{Comedy} @vote_count:[
    2) "Get Out"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/05.mp4)
 
@@ -250,7 +248,7 @@ FT.SEARCH idx:movies "@vote_average:[8 +inf] @vote_count:[10000 +inf]" LIMIT 0 0
 1) (integer) 83
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/06.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/06.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/06.mp4)
 
@@ -270,7 +268,7 @@ FT.SEARCH idx:movies "@vote_average:[(8 +inf] @vote_count:[10000 +inf]" LIMIT 0 
 1) (integer) 79
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/07.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/07.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/07.mp4)
 
@@ -317,7 +315,7 @@ FT.SEARCH idx:movies "@genres_tags:{Science Fiction} @release_year:[2010 2019] @
     4) "2017"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/08.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/08.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/08.mp4)
 
@@ -364,7 +362,7 @@ FT.SEARCH idx:movies "@cast_tags:{Keanu Reeves}" RETURN 2 title release_year SOR
     4) "2019"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/09.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/09.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/09.mp4)
 
@@ -411,7 +409,7 @@ FT.SEARCH idx:movies "@director_tags:{Christopher Nolan} @runtime:[60 +inf]" RET
     4) "8.175"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/10.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/10.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/tag-and-numeric-filters/10.mp4)
 

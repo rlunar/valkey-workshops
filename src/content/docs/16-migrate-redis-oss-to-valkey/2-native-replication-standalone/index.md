@@ -16,9 +16,7 @@ Most production migrations use the protocol both servers already speak: Valkey r
 
 ## Diagram
 
-![valkey-1 replicates from redis-1; after verification, writes pause on Redis, the last writes drain, and Valkey is promoted](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/native-replication-standalone.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-standalone).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-standalone" title="valkey-1 replicates from redis-1; after verification, writes pause on Redis, the last writes drain, and Valkey is promoted" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-standalone">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

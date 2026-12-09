@@ -16,9 +16,7 @@ Every streaming home page has a "Continue watching" row. A list per user gets th
 
 ## Diagram
 
-![The recently watched list from head to tail after LPUSH and LTRIM](/static/diagrams/lessons/01-data-structures/lists.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists" title="The recently watched list from head to tail after LPUSH and LTRIM" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -101,7 +99,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/lists.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/lists.mp4). Recorded with rrweb on the workshop instance.
 
@@ -143,7 +141,7 @@ LPUSH ds:user:42:recent 603 604 605
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/01.gif" alt="Valkey Admin sending LPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/01.mp4" aria-label="Valkey Admin sending LPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/01.mp4)
 
@@ -163,7 +161,7 @@ LPUSH ds:user:42:recent 27205
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/02.gif" alt="Valkey Admin sending LPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/02.mp4" aria-label="Valkey Admin sending LPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/02.mp4)
 
@@ -186,7 +184,7 @@ LRANGE ds:user:42:recent 0 -1
 4) "603"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/03.gif" alt="Valkey Admin sending LRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/03.mp4" aria-label="Valkey Admin sending LRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/03.mp4)
 
@@ -208,7 +206,7 @@ LREM ds:user:42:recent 0 603
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/04.gif" alt="Valkey Admin sending LREM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/04.mp4" aria-label="Valkey Admin sending LREM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LREM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/04.mp4)
 
@@ -228,7 +226,7 @@ LPUSH ds:user:42:recent 603
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/05.gif" alt="Valkey Admin sending LPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/05.mp4" aria-label="Valkey Admin sending LPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/05.mp4)
 
@@ -248,7 +246,7 @@ LTRIM ds:user:42:recent 0 2
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/06.gif" alt="Valkey Admin sending LTRIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/06.mp4" aria-label="Valkey Admin sending LTRIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LTRIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/06.mp4)
 
@@ -270,7 +268,7 @@ LRANGE ds:user:42:recent 0 -1
 3) "605"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/07.gif" alt="Valkey Admin sending LRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/07.mp4" aria-label="Valkey Admin sending LRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/07.mp4)
 
@@ -292,7 +290,7 @@ RPUSH ds:user:42:queue 157336 155
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/08.gif" alt="Valkey Admin sending RPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/08.mp4" aria-label="Valkey Admin sending RPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch RPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/08.mp4)
 
@@ -312,7 +310,7 @@ LPUSH ds:user:42:queue 603
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/09.gif" alt="Valkey Admin sending LPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/09.mp4" aria-label="Valkey Admin sending LPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/09.mp4)
 
@@ -332,7 +330,7 @@ LINSERT ds:user:42:queue BEFORE 155 27205
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/10.gif" alt="Valkey Admin sending LINSERT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/10.mp4" aria-label="Valkey Admin sending LINSERT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LINSERT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/10.mp4)
 
@@ -352,7 +350,7 @@ LSET ds:user:42:queue 0 604
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/11.gif" alt="Valkey Admin sending LSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/11.mp4" aria-label="Valkey Admin sending LSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/11.mp4)
 
@@ -372,7 +370,7 @@ LMOVE ds:user:42:queue ds:user:42:recent LEFT LEFT
 "604"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/12.gif" alt="Valkey Admin sending LMOVE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/12.mp4" aria-label="Valkey Admin sending LMOVE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LMOVE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/12.mp4)
 
@@ -393,7 +391,7 @@ LPOP ds:user:42:queue 2
 2) "27205"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/13.gif" alt="Valkey Admin sending LPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/13.mp4" aria-label="Valkey Admin sending LPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/13.mp4)
 
@@ -415,7 +413,7 @@ LINDEX ds:user:42:recent 0
 "604"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/14.gif" alt="Valkey Admin sending LINDEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/14.mp4" aria-label="Valkey Admin sending LINDEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LINDEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/14.mp4)
 
@@ -435,7 +433,7 @@ LPOS ds:user:42:recent 27205
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/15.gif" alt="Valkey Admin sending LPOS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/15.mp4" aria-label="Valkey Admin sending LPOS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LPOS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/15.mp4)
 
@@ -455,7 +453,7 @@ RPOP ds:user:42:recent
 "605"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/16.gif" alt="Valkey Admin sending RPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/16.mp4" aria-label="Valkey Admin sending RPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch RPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/16.mp4)
 
@@ -479,7 +477,7 @@ LRANGE ds:user:42:recent 0 -1
 3) "27205"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists/17.gif" alt="Valkey Admin sending LRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists/17.mp4" aria-label="Valkey Admin sending LRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists/17.mp4)
 

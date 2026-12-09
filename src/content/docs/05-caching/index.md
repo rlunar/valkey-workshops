@@ -12,9 +12,7 @@ An airline's flight-status pages run the same SQL all day: one flight, its manif
 
 ## Architecture
 
-![Flight status pages and operations go through the airline app to valkey-cache and MariaDB; a worker applies queued writes](/static/diagrams/lessons/05-caching/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture" title="Flight status pages and operations go through the airline app to valkey-cache and MariaDB; a worker applies queued writes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

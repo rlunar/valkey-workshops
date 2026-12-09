@@ -16,9 +16,7 @@ After a password change, a bank or a streaming service signs the user out on eve
 
 ## Diagram
 
-![A set per user lists the session ids; signing out one device removes one id, signing out everywhere deletes every session and the set](/static/diagrams/lessons/06-sessions/sign-out-everywhere.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere" title="A set per user lists the session ids; signing out one device removes one id, signing out everywhere deletes every session and the set" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -87,7 +85,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere.mp4). Recorded with rrweb on the workshop instance.
 
@@ -129,7 +127,7 @@ HSET web:sess:{42}:b912 user_id 42 device phone
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/01.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/01.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/01.mp4)
 
@@ -149,7 +147,7 @@ EXPIRE web:sess:{42}:b912 1800
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/02.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/02.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/02.mp4)
 
@@ -169,7 +167,7 @@ HSET web:sess:{42}:c4d0 user_id 42 device tablet
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/03.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/03.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/03.mp4)
 
@@ -189,7 +187,7 @@ EXPIRE web:sess:{42}:c4d0 1800
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/04.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/04.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/04.mp4)
 
@@ -211,7 +209,7 @@ SADD web:user:{42}:sessions a7f3 b912 c4d0
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/05.gif" alt="Valkey Admin sending SADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/05.mp4" aria-label="Valkey Admin sending SADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/05.mp4)
 
@@ -233,7 +231,7 @@ SMEMBERS web:user:{42}:sessions
 3) "c4d0"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/06.gif" alt="Valkey Admin sending SMEMBERS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/06.mp4" aria-label="Valkey Admin sending SMEMBERS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SMEMBERS in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/06.mp4)
 
@@ -255,7 +253,7 @@ UNLINK web:sess:{42}:b912
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/07.gif" alt="Valkey Admin sending UNLINK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/07.mp4" aria-label="Valkey Admin sending UNLINK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch UNLINK in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/07.mp4)
 
@@ -275,7 +273,7 @@ SREM web:user:{42}:sessions b912
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/08.gif" alt="Valkey Admin sending SREM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/08.mp4" aria-label="Valkey Admin sending SREM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SREM in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/08.mp4)
 
@@ -297,7 +295,7 @@ EVAL "local ids = server.call('SMEMBERS', KEYS[1]) for _, id in ipairs(ids) do s
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/09.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/09.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/09.mp4)
 
@@ -317,7 +315,7 @@ EXISTS web:sess:{42}:a7f3 web:sess:{42}:c4d0 web:user:{42}:sessions
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/10.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/10.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/10.mp4)
 
@@ -337,7 +335,7 @@ UNLINK web:sess:{42}:json
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/11.gif" alt="Valkey Admin sending UNLINK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/11.mp4" aria-label="Valkey Admin sending UNLINK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch UNLINK in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/11.mp4)
 
@@ -359,7 +357,7 @@ CLUSTER KEYSLOT web:user:{42}:sessions
 (integer) 8000
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/12.gif" alt="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/12.mp4" aria-label="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CLUSTER KEYSLOT in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/12.mp4)
 
@@ -379,7 +377,7 @@ CLUSTER KEYSLOT web:sess:{42}:a7f3
 (integer) 8000
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/13.gif" alt="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/13.mp4" aria-label="Valkey Admin sending CLUSTER KEYSLOT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CLUSTER KEYSLOT in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/13.mp4)
 
@@ -401,7 +399,7 @@ SCARD web:user:{42}:sessions
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sign-out-everywhere/14.gif" alt="Valkey Admin sending SCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sign-out-everywhere/14.mp4" aria-label="Valkey Admin sending SCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sign-out-everywhere/14.mp4)
 

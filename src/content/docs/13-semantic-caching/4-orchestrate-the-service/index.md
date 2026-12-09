@@ -16,9 +16,7 @@ The order of the lookups decides the cost of every answer: the cheapest check fi
 
 ## Diagram
 
-![The service checks the exact pointer, then embeds and searches, then fetches and interprets, storing the answer on a miss](/static/diagrams/lessons/13-semantic-caching/orchestrate-the-service.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/orchestrate-the-service).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/orchestrate-the-service" title="The service checks the exact pointer, then embeds and searches, then fetches and interprets, storing the answer on a miss" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/orchestrate-the-service">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

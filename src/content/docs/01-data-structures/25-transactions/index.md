@@ -16,9 +16,7 @@ A play has to update three places at once: the view counter, the movie's hash an
 
 ## Diagram
 
-![A transaction queue of three commands and their three results after EXEC](/static/diagrams/lessons/01-data-structures/transactions.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions" title="A transaction queue of three commands and their three results after EXEC" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

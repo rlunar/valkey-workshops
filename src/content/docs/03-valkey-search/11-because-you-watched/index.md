@@ -16,9 +16,7 @@ The personal rows of a streaming home page combine everything in this module: th
 
 ## Diagram
 
-![recommend.py reads the seeds from idx:watch, each seed's vector from its hash, and runs one hybrid KNN query per seed on idx:movies](/static/diagrams/lessons/03-valkey-search/because-you-watched.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched" title="recommend.py reads the seeds from idx:watch, each seed's vector from its hash, and runs one hybrid KNN query per seed on idx:movies" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -71,7 +69,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/because-you-watched.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/because-you-watched.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/because-you-watched.mp4). Recorded with rrweb on the workshop instance.
 
@@ -128,7 +126,7 @@ FT.SEARCH idx:watch "@user_id:[42 42] @rating:[4 5]" RETURN 2 tmdb_id primary_ge
    4) "Animation"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/because-you-watched/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/because-you-watched/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/because-you-watched/01.mp4)
 
@@ -148,7 +146,7 @@ HGET movie:27205 genres_tags
 "Action,Science Fiction,Crime"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/because-you-watched/02.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/because-you-watched/02.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/because-you-watched/02.mp4)
 

@@ -12,9 +12,7 @@ A benchmark is only as good as its resemblance to your traffic. In 7 lessons (ab
 
 ## Architecture
 
-![workload.py, valkey-benchmark and replay_knn.py send traffic to the Valkey Bundle; INFO and COMMANDLOG show what arrived, and size.py projects the memory](/static/diagrams/lessons/18-performance-testing/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/architecture" title="workload.py, valkey-benchmark and replay_knn.py send traffic to the Valkey Bundle; INFO and COMMANDLOG show what arrived, and size.py projects the memory" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

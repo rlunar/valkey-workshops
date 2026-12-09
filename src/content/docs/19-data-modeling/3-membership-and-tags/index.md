@@ -16,9 +16,7 @@ Every movie page asks whether this user has watched the movie, and every browse 
 
 ## Diagram
 
-![SISMEMBER asks one set; FT.SEARCH asks the watch index for a user and a movie; SINTERCARD and a TAG query both count two genres](/static/diagrams/lessons/19-data-modeling/membership-and-tags.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/membership-and-tags).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/membership-and-tags" title="SISMEMBER asks one set; FT.SEARCH asks the watch index for a user and a movie; SINTERCARD and a TAG query both count two genres" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/membership-and-tags">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -47,7 +45,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags.mp4). Recorded with rrweb on the workshop instance.
 
@@ -87,7 +85,7 @@ SISMEMBER dm:seen:42 9598
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/01.gif" alt="Valkey Admin sending SISMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/01.mp4" aria-label="Valkey Admin sending SISMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SISMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/01.mp4)
 
@@ -107,7 +105,7 @@ SMISMEMBER dm:seen:42 9598 603 129
 3) (integer) 0
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/02.gif" alt="Valkey Admin sending SMISMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/02.mp4" aria-label="Valkey Admin sending SMISMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SMISMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/02.mp4)
 
@@ -125,7 +123,7 @@ SCARD dm:seen:42
 (integer) 13
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/03.gif" alt="Valkey Admin sending SCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/03.mp4" aria-label="Valkey Admin sending SCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/03.mp4)
 
@@ -145,7 +143,7 @@ FT.SEARCH idx:dm:watch '@user_id:[42 42] @tmdb_id:[9598 9598]' LIMIT 0 0
 1) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/04.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/04.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/04.mp4)
 
@@ -225,7 +223,7 @@ SINTERCARD 2 dm:genre:Action dm:genre:Crime
 (integer) 602
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/05.gif" alt="Valkey Admin sending SINTERCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/05.mp4" aria-label="Valkey Admin sending SINTERCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SINTERCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/05.mp4)
 
@@ -243,7 +241,7 @@ FT.SEARCH idx:dm:movies '@genres_tags:{Action} @genres_tags:{Crime}' LIMIT 0 0
 1) (integer) 602
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/06.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/06.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/06.mp4)
 
@@ -261,7 +259,7 @@ FT.SEARCH idx:dm:movies '@genres_tags:{Action|Crime} -@genres_tags:{Drama}' LIMI
 1) (integer) 2200
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/07.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/07.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/07.mp4)
 
@@ -321,7 +319,7 @@ SINTERCARD 2 dm:genre:Drama dm:genre:Romance
 (integer) 1000
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/membership-and-tags/08.gif" alt="Valkey Admin sending SINTERCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/membership-and-tags/08.mp4" aria-label="Valkey Admin sending SINTERCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SINTERCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/membership-and-tags/08.mp4)
 

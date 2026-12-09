@@ -16,9 +16,7 @@ Each exercise is a question a product team asks about a catalog. Try it first; e
 
 ## Diagram
 
-![Four exercises reuse the TEXT, TAG, NUMERIC, vector and aggregation queries; clean up drops both indexes and deletes the keys](/static/diagrams/lessons/03-valkey-search/exercises-and-clean-up.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/exercises-and-clean-up): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/exercises-and-clean-up" title="Four exercises reuse the TEXT, TAG, NUMERIC, vector and aggregation queries; clean up drops both indexes and deletes the keys" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/exercises-and-clean-up">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -45,7 +43,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/exercises-and-clean-up.mp4). Recorded with rrweb on the workshop instance.
 
@@ -104,7 +102,7 @@ FT.SEARCH idx:movies "@genres_tags:{Animation} @original_language:{ja} @release_
    4) "1997"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/01.mp4)
 
@@ -139,7 +137,7 @@ FT.SEARCH idx:movies "@overview:\"serial killer\"" RETURN 1 title SORTBY vote_co
    2) "Zodiac"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/02.mp4)
 
@@ -183,7 +181,7 @@ FT.AGGREGATE idx:watch "@user_id:[42 42]" GROUPBY 1 @primary_genre REDUCE COUNT 
    6) "3.64285714286"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/03.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/03.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/03.mp4)
 
@@ -283,7 +281,7 @@ FT._LIST
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/04.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/04.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/exercises-and-clean-up/04.mp4)
 

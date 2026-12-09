@@ -16,9 +16,7 @@ Billing and "continue watching" both need every playback event, and each runs se
 
 ## Diagram
 
-![Four view events; worker-1 got one and acknowledged it, worker-2 holds two pending](/static/diagrams/lessons/01-data-structures/streams-groups.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups" title="Four view events; worker-1 got one and acknowledged it, worker-2 holds two pending" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -95,7 +93,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups.mp4). Recorded with rrweb on the workshop instance.
 
@@ -137,7 +135,7 @@ XGROUP CREATE ds:events:views resume $ MKSTREAM
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/01.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/01.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/01.mp4)
 
@@ -159,7 +157,7 @@ XADD ds:events:views 1800000100000-0 user 42 movie 603 action play
 "1800000100000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/02.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/02.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/02.mp4)
 
@@ -179,7 +177,7 @@ XADD ds:events:views 1800000101000-0 user 7 movie 27205 action play
 "1800000101000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/03.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/03.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/03.mp4)
 
@@ -199,7 +197,7 @@ XADD ds:events:views 1800000102000-0 user 9 movie 155 action play
 "1800000102000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/04.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/04.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/04.mp4)
 
@@ -219,7 +217,7 @@ XADD ds:events:views 1800000103000-0 user 42 movie 604 action play
 "1800000103000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/05.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/05.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/05.mp4)
 
@@ -246,7 +244,7 @@ XINFO GROUPS ds:events:views
    12) (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/06.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/06.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/06.mp4)
 
@@ -272,7 +270,7 @@ XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
             …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/07.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/07.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/07.mp4)
 
@@ -294,7 +292,7 @@ XREADGROUP GROUP resume worker-2 COUNT 2 STREAMS ds:events:views >
       2) 1) "1800000102000-0" …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/08.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/08.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/08.mp4)
 
@@ -316,7 +314,7 @@ XACK ds:events:views resume 1800000100000-0
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/09.gif" alt="Valkey Admin sending XACK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/09.mp4" aria-label="Valkey Admin sending XACK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XACK in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/09.mp4)
 
@@ -340,7 +338,7 @@ XPENDING ds:events:views resume
       2) "2"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/10.gif" alt="Valkey Admin sending XPENDING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/10.mp4" aria-label="Valkey Admin sending XPENDING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XPENDING in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/10.mp4)
 
@@ -367,7 +365,7 @@ XPENDING ds:events:views resume - + 10
    4) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/11.gif" alt="Valkey Admin sending XPENDING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/11.mp4" aria-label="Valkey Admin sending XPENDING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XPENDING in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/11.mp4)
 
@@ -396,7 +394,7 @@ XINFO CONSUMERS ds:events:views resume
    …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/12.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/12.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/12.mp4)
 
@@ -418,7 +416,7 @@ XGROUP CREATE ds:events:views billing 0
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/13.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/13.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/13.mp4)
 
@@ -442,7 +440,7 @@ XREADGROUP GROUP billing biller-1 COUNT 10 STREAMS ds:events:views >
       4) 1) "1800000103000-0" …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/14.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/14.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/14.mp4)
 
@@ -478,7 +476,7 @@ XINFO GROUPS ds:events:views
    12) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-groups/15.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-groups/15.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-groups/15.mp4)
 

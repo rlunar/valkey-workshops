@@ -10,9 +10,7 @@ In six short lessons (about 40 minutes) you join the event, open the browser-bas
 
 ## Architecture
 
-![Your browser reaches code-server through CloudFront; Docker on the instance runs Valkey Bundle, MariaDB, Ollama and the browser tools on loopback](/static/diagrams/lessons/00-getting-started/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture" title="Your browser reaches code-server through CloudFront; Docker on the instance runs Valkey Bundle, MariaDB, Ollama and the browser tools on loopback" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

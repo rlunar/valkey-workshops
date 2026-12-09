@@ -16,9 +16,7 @@ A Valkey Cluster node needs the same configuration on every pod, and its peers a
 
 ## Diagram
 
-![The ConfigMap valkey-config holds valkey.conf; the headless Service valkey-cluster has no virtual IP and names each pod](/static/diagrams/lessons/15-valkey-on-kubernetes/configmap-and-service.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/configmap-and-service).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/configmap-and-service" title="The ConfigMap valkey-config holds valkey.conf; the headless Service valkey-cluster has no virtual IP and names each pod" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/configmap-and-service">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

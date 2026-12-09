@@ -16,9 +16,7 @@ Playback events (play, pause, seek, stop) feed "continue watching", billing and 
 
 ## Diagram
 
-![A playback stream of five entries ordered by ID; XRANGE reads three of them by time](/static/diagrams/lessons/01-data-structures/streams-append.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append" title="A playback stream of five entries ordered by ID; XRANGE reads three of them by time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -102,7 +100,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append.mp4). Recorded with rrweb on the workshop instance.
 
@@ -144,7 +142,7 @@ XADD ds:events:demo * hello world
 "1795822053330-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/01.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/01.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/01.mp4)
 
@@ -164,7 +162,7 @@ XADD ds:events:demo 1-0 hello again
 (error) ERR The ID specified in XADD is equal or smaller than the target stream top item
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/02.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/02.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/02.mp4)
 
@@ -186,7 +184,7 @@ XADD ds:events:playback 1800000000000-0 user 42 movie 603 action play position 0
 "1800000000000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/03.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/03.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/03.mp4)
 
@@ -206,7 +204,7 @@ XADD ds:events:playback 1800000005000-0 user 42 movie 603 action pause position 
 "1800000005000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/04.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/04.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/04.mp4)
 
@@ -226,7 +224,7 @@ XADD ds:events:playback 1800000009000-0 user 7 movie 27205 action play position 
 "1800000009000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/05.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/05.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/05.mp4)
 
@@ -246,7 +244,7 @@ XADD ds:events:playback 1800000012000-0 user 42 movie 603 action play position 1
 "1800000012000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/06.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/06.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/06.mp4)
 
@@ -266,7 +264,7 @@ XADD ds:events:playback 1800000020000-0 user 7 movie 27205 action stop position 
 "1800000020000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/07.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/07.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/07.mp4)
 
@@ -286,7 +284,7 @@ XLEN ds:events:playback
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/08.gif" alt="Valkey Admin sending XLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/08.mp4" aria-label="Valkey Admin sending XLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/08.mp4)
 
@@ -319,7 +317,7 @@ XRANGE ds:events:playback 1800000005000 1800000012000
       …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/09.gif" alt="Valkey Admin sending XRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/09.mp4" aria-label="Valkey Admin sending XRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/09.mp4)
 
@@ -346,7 +344,7 @@ XRANGE ds:events:playback (1800000005000-0 + COUNT 2
       …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/10.gif" alt="Valkey Admin sending XRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/10.mp4" aria-label="Valkey Admin sending XRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/10.mp4)
 
@@ -369,7 +367,7 @@ XREVRANGE ds:events:playback + - COUNT 1
       …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/11.gif" alt="Valkey Admin sending XREVRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/11.mp4" aria-label="Valkey Admin sending XREVRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREVRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/11.mp4)
 
@@ -391,7 +389,7 @@ XDEL ds:events:playback 1800000009000-0
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/12.gif" alt="Valkey Admin sending XDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/12.mp4" aria-label="Valkey Admin sending XDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/12.mp4)
 
@@ -411,7 +409,7 @@ XTRIM ds:events:playback MAXLEN 3
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/13.gif" alt="Valkey Admin sending XTRIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/13.mp4" aria-label="Valkey Admin sending XTRIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XTRIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/13.mp4)
 
@@ -431,7 +429,7 @@ XADD ds:events:playback MAXLEN ~ 1000 1800000030000-0 user 42 movie 603 action s
 "1800000030000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/14.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/14.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/14.mp4)
 
@@ -453,7 +451,7 @@ XTRIM ds:events:playback MINID 1800000012000
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/15.gif" alt="Valkey Admin sending XTRIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/15.mp4" aria-label="Valkey Admin sending XTRIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XTRIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/15.mp4)
 
@@ -473,7 +471,7 @@ XADD ds:events:none NOMKSTREAM * a b
 (nil)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/16.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/16.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/16.mp4)
 
@@ -506,7 +504,7 @@ XINFO STREAM ds:events:playback
  …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-append/17.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-append/17.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-append/17.mp4)
 

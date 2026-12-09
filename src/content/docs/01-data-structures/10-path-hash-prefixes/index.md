@@ -16,9 +16,7 @@ Settings are inherited: a 4K premium movie gets the 4K tier's HDR setting, the p
 
 ## Diagram
 
-![The four ancestors of /movies/premium/4k/603, deepest first, each with its fields](/static/diagrams/lessons/01-data-structures/path-hash-prefixes.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-prefixes): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-prefixes" title="The four ancestors of /movies/premium/4k/603, deepest first, each with its fields" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-prefixes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -51,7 +49,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes.mp4). Recorded with rrweb on the workshop instance.
 
@@ -93,7 +91,7 @@ PHMSET ds:playback /movies FIELDS 3 quality HD subtitles off autoplay on /movies
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/01.gif" alt="Valkey Admin sending PHMSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/01.mp4" aria-label="Valkey Admin sending PHMSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHMSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/01.mp4)
 
@@ -118,7 +116,7 @@ PHPREFIXES ds:playback /movies/premium/4k/603
 4) "/movies"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/02.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/02.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/02.mp4)
 
@@ -142,7 +140,7 @@ PHPREFIXES ds:playback /movies/premium/4k/603 WITHVALUES
    …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/03.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/03.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/03.mp4)
 
@@ -179,7 +177,7 @@ PHPREFIXES ds:playback /movies/premium/4k/603 FIELDS 2 quality subtitles
       2) "off"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/04.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/04.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/04.mp4)
 
@@ -203,7 +201,7 @@ PHPREFIXES ds:playback /movies/premium/4k/27205 COUNT 1 WITHVALUES
       2) "dolby-vision"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/05.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/05.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/05.mp4)
 
@@ -223,7 +221,7 @@ PHPREFIXES ds:playback /shows/1399
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/06.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/06.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/06.mp4)
 
@@ -247,7 +245,7 @@ PHPREFIXES ds:playback /movies/premium/4k/603 EXCLUDESELF
 3) "/movies"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/07.gif" alt="Valkey Admin sending PHPREFIXES and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-prefixes/07.mp4" aria-label="Valkey Admin sending PHPREFIXES and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPREFIXES in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-prefixes/07.mp4)
 

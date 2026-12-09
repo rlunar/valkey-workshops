@@ -16,9 +16,7 @@ Media services store thumbnails, protobuf messages and compressed payloads next 
 
 ## Diagram
 
-![The tagline string as byte cells: APPEND adds bytes at the end and SETRANGE overwrites four of them](/static/diagrams/lessons/01-data-structures/string-encodings.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/string-encodings): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/string-encodings" title="The tagline string as byte cells: APPEND adds bytes at the end and SETRANGE overwrites four of them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/string-encodings">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -69,7 +67,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings.mp4). Recorded with rrweb on the workshop instance.
 
@@ -111,7 +109,7 @@ SET ds:views:movie:27205 12345
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/01.mp4)
 
@@ -131,7 +129,7 @@ OBJECT ENCODING ds:views:movie:27205
 "int"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/02.gif" alt="Valkey Admin sending OBJECT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/02.mp4" aria-label="Valkey Admin sending OBJECT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/02.mp4)
 
@@ -151,7 +149,7 @@ SET ds:tagline:603 "Welcome to the Real World"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/03.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/03.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/03.mp4)
 
@@ -171,7 +169,7 @@ OBJECT ENCODING ds:tagline:603
 "embstr"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/04.gif" alt="Valkey Admin sending OBJECT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/04.mp4" aria-label="Valkey Admin sending OBJECT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/04.mp4)
 
@@ -193,7 +191,7 @@ APPEND ds:tagline:603 ". Free your mind and the rest will follow."
 (integer) 67
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/05.gif" alt="Valkey Admin sending APPEND and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/05.mp4" aria-label="Valkey Admin sending APPEND and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch APPEND in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/05.mp4)
 
@@ -213,7 +211,7 @@ OBJECT ENCODING ds:tagline:603
 "raw"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/06.gif" alt="Valkey Admin sending OBJECT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/06.mp4" aria-label="Valkey Admin sending OBJECT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/06.mp4)
 
@@ -233,7 +231,7 @@ STRLEN ds:tagline:603
 (integer) 67
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/07.gif" alt="Valkey Admin sending STRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/07.mp4" aria-label="Valkey Admin sending STRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch STRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/07.mp4)
 
@@ -255,7 +253,7 @@ GETRANGE ds:tagline:603 0 13
 "Welcome to the"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/08.gif" alt="Valkey Admin sending GETRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/08.mp4" aria-label="Valkey Admin sending GETRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/08.mp4)
 
@@ -275,7 +273,7 @@ SETRANGE ds:tagline:603 15 "real"
 (integer) 67
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/09.gif" alt="Valkey Admin sending SETRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/09.mp4" aria-label="Valkey Admin sending SETRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SETRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/09.mp4)
 
@@ -295,7 +293,7 @@ GETRANGE ds:tagline:603 0 24
 "Welcome to the real World"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/10.gif" alt="Valkey Admin sending GETRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/10.mp4" aria-label="Valkey Admin sending GETRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/10.mp4)
 
@@ -367,7 +365,7 @@ SET ds:tagline:604 "Welcome to the Desert of the Real"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/11.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/11.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/11.mp4)
 
@@ -387,7 +385,7 @@ LCS ds:tagline:603 ds:tagline:604
 "Welcome to the eer  the el"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/12.gif" alt="Valkey Admin sending LCS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/12.mp4" aria-label="Valkey Admin sending LCS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LCS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/12.mp4)
 
@@ -407,7 +405,7 @@ LCS ds:tagline:603 ds:tagline:604 LEN
 (integer) 26
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/13.gif" alt="Valkey Admin sending LCS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/13.mp4" aria-label="Valkey Admin sending LCS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LCS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/13.mp4)
 
@@ -429,7 +427,7 @@ GETRANGE ds:tagline:603 15 18
 "real"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/string-encodings/14.gif" alt="Valkey Admin sending GETRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/string-encodings/14.mp4" aria-label="Valkey Admin sending GETRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/string-encodings/14.mp4)
 

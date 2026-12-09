@@ -16,9 +16,7 @@ One sorted set of a million members is enough to break a migration plan. A key-b
 
 ## Diagram
 
-![RIOT skips five 1,000,000-element keys by default; without the limit it copies them, and DUMP and RESTORE block each side](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/large-collections.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/large-collections).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/large-collections" title="RIOT skips five 1,000,000-element keys by default; without the limit it copies them, and DUMP and RESTORE block each side" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/large-collections">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

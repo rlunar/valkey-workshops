@@ -16,9 +16,7 @@ A Valkey node is not interchangeable: it has a node ID, slots, and data on disk.
 
 ## Diagram
 
-![The StatefulSet valkey creates valkey-0 to valkey-5, each with its PersistentVolumeClaim data-valkey-N](/static/diagrams/lessons/15-valkey-on-kubernetes/statefulset.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/statefulset).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/statefulset" title="The StatefulSet valkey creates valkey-0 to valkey-5, each with its PersistentVolumeClaim data-valkey-N" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/statefulset">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

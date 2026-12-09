@@ -12,9 +12,7 @@ The exact cache of [Prompt caching](../12-prompt-caching/) misses every rewordin
 
 ## Architecture
 
-![A question goes to the weather service, which answers from an exact pointer, from the nearest stored question found by vector, or from Open-Meteo](/static/diagrams/lessons/13-semantic-caching/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/architecture" title="A question goes to the weather service, which answers from an exact pointer, from the nearest stored question found by vector, or from Open-Meteo" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

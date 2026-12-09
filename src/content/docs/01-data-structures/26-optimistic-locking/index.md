@@ -16,9 +16,7 @@ A plan allows two streams at once. When a phone and a TV start at the same momen
 
 ## Diagram
 
-![The streams-left counter: another client's DECR between WATCH and EXEC makes this connection's EXEC return nil](/static/diagrams/lessons/01-data-structures/optimistic-locking.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking" title="The streams-left counter: another client's DECR between WATCH and EXEC makes this connection's EXEC return nil" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

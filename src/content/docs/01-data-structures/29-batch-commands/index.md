@@ -16,9 +16,7 @@ A page that makes 50 Valkey calls one after another waits for 50 network round t
 
 ## Diagram
 
-![Round trips for 500 INCR commands sent one by one and in batches of 50](/static/diagrams/lessons/01-data-structures/batch-commands.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands" title="Round trips for 500 INCR commands sent one by one and in batches of 50" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -78,7 +76,7 @@ sequenceDiagram
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/batch-commands.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/batch-commands.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/batch-commands.mp4). Recorded with rrweb on the workshop instance.
 
@@ -355,7 +353,7 @@ EVAL "local cursor, n = '0', 0 repeat local r = server.call('SCAN', cursor, 'MAT
 (integer) 49
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/batch-commands/01.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/batch-commands/01.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/batch-commands/01.mp4)
 
@@ -378,7 +376,7 @@ SCAN 0 MATCH ds:* COUNT 1000
 2) (empty array)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/batch-commands/02.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/batch-commands/02.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/batch-commands/02.mp4)
 

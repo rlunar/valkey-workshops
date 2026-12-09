@@ -16,9 +16,7 @@ Before choosing, a team adds up the bill: the memory the answers sit in, and wha
 
 ## Diagram
 
-![cost.py measures the memory of the hashes, the plain structures and the Search indexes, then the writes per second of a watch three ways](/static/diagrams/lessons/19-data-modeling/the-price-of-each-way.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/the-price-of-each-way).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/the-price-of-each-way" title="cost.py measures the memory of the hashes, the plain structures and the Search indexes, then the writes per second of a watch three ways" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/the-price-of-each-way">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -48,7 +46,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/the-price-of-each-way.mp4). Recorded with rrweb on the workshop instance.
 
@@ -88,7 +86,7 @@ MEMORY USAGE dm:movie:603
 (integer) 486
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/01.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/01.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/the-price-of-each-way/01.mp4)
 
@@ -106,7 +104,7 @@ MEMORY USAGE dm:genre:Action
 (integer) 58120
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/02.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/02.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/the-price-of-each-way/02.mp4)
 
@@ -124,7 +122,7 @@ MEMORY USAGE dm:views
 (integer) 436064
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/03.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/03.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/the-price-of-each-way/03.mp4)
 
@@ -347,7 +345,7 @@ DBSIZE
 (integer) 374033
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/04.gif" alt="Valkey Admin sending DBSIZE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/the-price-of-each-way/04.mp4" aria-label="Valkey Admin sending DBSIZE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DBSIZE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/the-price-of-each-way/04.mp4)
 

@@ -16,9 +16,7 @@ Workers crash, restart and get redeployed. The entries they took but never confi
 
 ## Diagram
 
-![The resume group's pending list: worker-1 claims worker-2's two entries, and their delivery count rises to 2](/static/diagrams/lessons/01-data-structures/streams-recovery.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery" title="The resume group's pending list: worker-1 claims worker-2's two entries, and their delivery count rises to 2" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -98,7 +96,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery.mp4). Recorded with rrweb on the workshop instance.
 
@@ -147,7 +145,7 @@ XPENDING ds:events:views resume - + 10
    4) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/01.gif" alt="Valkey Admin sending XPENDING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/01.mp4" aria-label="Valkey Admin sending XPENDING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XPENDING in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/01.mp4)
 
@@ -172,7 +170,7 @@ XCLAIM ds:events:views resume worker-1 1000 1800000101000-0
       …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/02.gif" alt="Valkey Admin sending XCLAIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/02.mp4" aria-label="Valkey Admin sending XCLAIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XCLAIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/02.mp4)
 
@@ -197,7 +195,7 @@ XAUTOCLAIM ds:events:views resume worker-1 1000 0-0 COUNT 10
 3) (empty array)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/03.gif" alt="Valkey Admin sending XAUTOCLAIM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/03.mp4" aria-label="Valkey Admin sending XAUTOCLAIM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XAUTOCLAIM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/03.mp4)
 
@@ -224,7 +222,7 @@ XPENDING ds:events:views resume - + 10
    4) (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/04.gif" alt="Valkey Admin sending XPENDING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/04.mp4" aria-label="Valkey Admin sending XPENDING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XPENDING in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/04.mp4)
 
@@ -246,7 +244,7 @@ XADD ds:events:views:dead 1800000101000-0 user 7 movie 27205 action play reason 
 "1800000101000-0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/05.gif" alt="Valkey Admin sending XADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/05.mp4" aria-label="Valkey Admin sending XADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/05.mp4)
 
@@ -266,7 +264,7 @@ XACK ds:events:views resume 1800000101000-0
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/06.gif" alt="Valkey Admin sending XACK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/06.mp4" aria-label="Valkey Admin sending XACK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XACK in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/06.mp4)
 
@@ -292,7 +290,7 @@ XREADGROUP GROUP resume worker-1 COUNT 10 STREAMS ds:events:views >
             …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/07.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/07.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/07.mp4)
 
@@ -312,7 +310,7 @@ XACK ds:events:views resume 1800000102000-0 1800000103000-0
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/08.gif" alt="Valkey Admin sending XACK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/08.mp4" aria-label="Valkey Admin sending XACK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XACK in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/08.mp4)
 
@@ -334,7 +332,7 @@ XGROUP SETID ds:events:views resume 0 ENTRIESREAD 0
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/09.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/09.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/09.mp4)
 
@@ -355,7 +353,7 @@ XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
    2) 1) 1) "1800000100000-0" …
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/10.gif" alt="Valkey Admin sending XREADGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/10.mp4" aria-label="Valkey Admin sending XREADGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XREADGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/10.mp4)
 
@@ -375,7 +373,7 @@ XGROUP DELCONSUMER ds:events:views resume worker-2
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/11.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/11.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/11.mp4)
 
@@ -395,7 +393,7 @@ XGROUP DESTROY ds:events:views billing
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/12.gif" alt="Valkey Admin sending XGROUP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/12.mp4" aria-label="Valkey Admin sending XGROUP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XGROUP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/12.mp4)
 
@@ -427,7 +425,7 @@ XINFO GROUPS ds:events:views
    12) (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/streams-recovery/13.gif" alt="Valkey Admin sending XINFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/streams-recovery/13.mp4" aria-label="Valkey Admin sending XINFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch XINFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/streams-recovery/13.mp4)
 

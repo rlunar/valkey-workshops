@@ -16,9 +16,7 @@ A multiplayer game shows every player where they stand, and the standings change
 
 ## Diagram
 
-![The browser plays over a WebSocket; the game server runs 1,000 bots and writes every population to a sorted set](/static/diagrams/lessons/07-leaderboards/play.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/play).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/play" title="The browser plays over a WebSocket; the game server runs 1,000 bots and writes every population to a sorted set" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/play">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -173,7 +171,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/play.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/play.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/play.mp4). Recorded with rrweb on the workshop instance.
 
@@ -213,7 +211,7 @@ ZCARD game:{h1}:board
 (integer) 1001
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/play/01.gif" alt="Valkey Admin sending ZCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/play/01.mp4" aria-label="Valkey Admin sending ZCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/play/01.mp4)
 
@@ -233,7 +231,7 @@ ZRANGE game:{h1}:board 0 2 REV
 3) "bot:0242"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/play/02.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/play/02.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/play/02.mp4)
 
@@ -253,7 +251,7 @@ ZSCORE game:{h1}:board human:you
 "72.99999783"
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/play/03.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/play/03.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/play/03.mp4)
 
@@ -273,7 +271,7 @@ TYPE game:{h1}:board
 zset
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/play/04.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/play/04.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/play/04.mp4)
 

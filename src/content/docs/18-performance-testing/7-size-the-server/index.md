@@ -16,9 +16,7 @@ The shop plans for a million products, half a million sessions and a 250,000-mov
 
 ## Diagram
 
-![size.py multiplies the measured bytes per key by the planned key counts, adds the search index and a 25% reserve](/static/diagrams/lessons/18-performance-testing/size-the-server.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/size-the-server).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/size-the-server" title="size.py multiplies the measured bytes per key by the planned key counts, adds the search index and a 25% reserve" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/size-the-server">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -292,7 +290,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/size-the-server.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/size-the-server.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/size-the-server.mp4). Recorded with rrweb on the workshop instance.
 
@@ -335,7 +333,7 @@ SCAN 0 MATCH perf:* COUNT 10000
 2) (empty array)
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/size-the-server/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/size-the-server/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/size-the-server/01.mp4)
 

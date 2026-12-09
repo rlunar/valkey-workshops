@@ -66,7 +66,8 @@
 .sl-markdown-content .vk-tablist button:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
 
 /* Home page module cards */
-.vk-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.vk-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+@media (max-width: 720px) { .vk-modules { grid-template-columns: minmax(0, 1fr); } }
 .vk-module {
   display: flex;
   flex-direction: column;
@@ -80,10 +81,19 @@
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .vk-module:hover { transform: translateY(-2px); border-color: var(--purple); }
-.vk-module img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: 0 !important; margin: 0 !important; }
+/* Module banners are 1200 x 300: show them whole. */
+.vk-module img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; border-radius: 0 !important; margin: 0 !important; }
 .vk-module-body { padding: 0.9rem 1rem 1rem; }
 .vk-module-body strong { display: block; font: 700 1.05rem var(--heading); color: var(--ink); }
 .vk-module-meta { margin: 0.35rem 0 0 !important; font-size: 0.8rem; color: var(--muted); }
-.vk-module-summary { margin: 0.5rem 0 0 !important; font-size: 0.9rem; color: var(--ink-2); line-height: 1.5; }
+.vk-module-summary { margin: 0.5rem 0 0 !important; font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .vk-module { transition: none; } .vk-module:hover { transform: none; } }
+
+/* Embedded animated diagram (kit page in an iframe; public/vk-embed.js sizes it) */
+.sl-markdown-content figure.vk-diagram { margin-block: 1rem; }
+.sl-markdown-content figure.vk-diagram iframe { display: block; width: 100%; height: 420px; border: 0; border-radius: var(--radius); background: transparent; }
+.sl-markdown-content figure.vk-diagram figcaption { margin-top: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+
+/* Recordings (MP4) */
+.sl-markdown-content video.vk-video { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #1a2026; }

@@ -16,9 +16,7 @@ When a new season drops, every connected app instance should refresh its home pa
 
 ## Diagram
 
-![The subscriber table: one SUBSCRIBE and one PSUBSCRIBE connection receive the release message](/static/diagrams/lessons/01-data-structures/pubsub.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/pubsub): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/pubsub" title="The subscriber table: one SUBSCRIBE and one PSUBSCRIBE connection receive the release message" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/pubsub">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -84,7 +82,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub.mp4). Recorded with rrweb on the workshop instance.
 
@@ -126,7 +124,7 @@ PUBLISH ds:events:new-release "603 is back"
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/01.gif" alt="Valkey Admin sending PUBLISH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/01.mp4" aria-label="Valkey Admin sending PUBLISH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBLISH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/01.mp4)
 
@@ -179,7 +177,7 @@ PUBSUB NUMSUB ds:events:new-release
 2) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/02.gif" alt="Valkey Admin sending PUBSUB and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/02.mp4" aria-label="Valkey Admin sending PUBSUB and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBSUB in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/02.mp4)
 
@@ -199,7 +197,7 @@ PUBLISH ds:events:new-release "157336 Interstellar is now in 4K"
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/03.gif" alt="Valkey Admin sending PUBLISH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/03.mp4" aria-label="Valkey Admin sending PUBLISH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBLISH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/03.mp4)
 
@@ -219,7 +217,7 @@ PUBLISH ds:events:price "premium plan 12.99"
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/04.gif" alt="Valkey Admin sending PUBLISH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/04.mp4" aria-label="Valkey Admin sending PUBLISH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBLISH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/04.mp4)
 
@@ -243,7 +241,7 @@ SPUBLISH ds:events:{movie:603} "subtitles added"
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/05.gif" alt="Valkey Admin sending SPUBLISH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/05.mp4" aria-label="Valkey Admin sending SPUBLISH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SPUBLISH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/05.mp4)
 
@@ -263,7 +261,7 @@ PUBSUB SHARDCHANNELS ds:*
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/06.gif" alt="Valkey Admin sending PUBSUB and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/06.mp4" aria-label="Valkey Admin sending PUBSUB and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBSUB in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/06.mp4)
 
@@ -285,7 +283,7 @@ PUBSUB NUMPAT
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/pubsub/07.gif" alt="Valkey Admin sending PUBSUB and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/pubsub/07.mp4" aria-label="Valkey Admin sending PUBSUB and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBSUB in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/pubsub/07.mp4)
 

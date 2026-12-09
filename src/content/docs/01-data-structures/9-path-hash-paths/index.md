@@ -16,9 +16,7 @@ A streaming service configures playback per catalog branch: all movies, the prem
 
 ## Diagram
 
-![The playback key as a path tree with fields per path](/static/diagrams/lessons/01-data-structures/path-hash-paths.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-paths): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-paths" title="The playback key as a path tree with fields per path" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-paths">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -61,7 +59,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths.mp4). Recorded with rrweb on the workshop instance.
 
@@ -103,7 +101,7 @@ PHSET ds:playback /movies FIELDS 3 quality HD subtitles off autoplay on
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/01.gif" alt="Valkey Admin sending PHSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/01.mp4" aria-label="Valkey Admin sending PHSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/01.mp4)
 
@@ -123,7 +121,7 @@ PHSET ds:playback /movies/premium FIELDS 1 quality 4K
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/02.gif" alt="Valkey Admin sending PHSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/02.mp4" aria-label="Valkey Admin sending PHSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/02.mp4)
 
@@ -143,7 +141,7 @@ PHMSET ds:playback /movies/premium/4k FIELDS 1 hdr dolby-vision /movies/premium/
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/03.gif" alt="Valkey Admin sending PHMSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/03.mp4" aria-label="Valkey Admin sending PHMSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHMSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/03.mp4)
 
@@ -163,7 +161,7 @@ TYPE ds:playback
 pathhash
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/04.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/04.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/04.mp4)
 
@@ -186,7 +184,7 @@ PHGET ds:playback /movies quality subtitles
 2) "off"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/05.gif" alt="Valkey Admin sending PHGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/05.mp4" aria-label="Valkey Admin sending PHGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/05.mp4)
 
@@ -206,7 +204,7 @@ PHDEL ds:playback /movies/kids maxrating
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/06.gif" alt="Valkey Admin sending PHDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/06.mp4" aria-label="Valkey Admin sending PHDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/06.mp4)
 
@@ -228,7 +226,7 @@ PHPATHCOUNT ds:playback
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/07.gif" alt="Valkey Admin sending PHPATHCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/07.mp4" aria-label="Valkey Admin sending PHPATHCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/07.mp4)
 
@@ -253,7 +251,7 @@ PHPATHSCAN ds:playback 0
    5) "/movies/premium/4k/603"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/08.gif" alt="Valkey Admin sending PHPATHSCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/08.mp4" aria-label="Valkey Admin sending PHPATHSCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHSCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/08.mp4)
 
@@ -273,7 +271,7 @@ PHPATHCOUNT ds:playback PREFIX /movies/premium
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/09.gif" alt="Valkey Admin sending PHPATHCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/09.mp4" aria-label="Valkey Admin sending PHPATHCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/09.mp4)
 
@@ -293,7 +291,7 @@ PHPATHEXISTS ds:playback /movies/premium/hd
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/10.gif" alt="Valkey Admin sending PHPATHEXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/10.mp4" aria-label="Valkey Admin sending PHPATHEXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHEXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/10.mp4)
 
@@ -315,7 +313,7 @@ PHPATHDEL ds:playback /movies/premium WITHSUBPATHS
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/11.gif" alt="Valkey Admin sending PHPATHDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/11.mp4" aria-label="Valkey Admin sending PHPATHDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/11.mp4)
 
@@ -339,7 +337,7 @@ PHPATHSCAN ds:playback 0
    2) "/movies/kids"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/path-hash-paths/12.gif" alt="Valkey Admin sending PHPATHSCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/path-hash-paths/12.mp4" aria-label="Valkey Admin sending PHPATHSCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PHPATHSCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/path-hash-paths/12.mp4)
 

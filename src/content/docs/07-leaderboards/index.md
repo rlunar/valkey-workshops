@@ -12,9 +12,7 @@ Harvest is a small browser game made for this workshop: every player is a settle
 
 ## Architecture
 
-![Browsers play over WebSockets with the game server, which writes the boards to Valkey sorted sets and publishes the top 10 on a channel](/static/diagrams/lessons/07-leaderboards/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/architecture" title="Browsers play over WebSockets with the game server, which writes the boards to Valkey sorted sets and publishes the top 10 on a channel" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

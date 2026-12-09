@@ -16,9 +16,7 @@ Several services often share one Valkey cluster: the catalog, the player and the
 
 ## Diagram
 
-![Three keys in one flat keyspace; SCAN MATCH ds:movie:* reads the two movie keys](/static/diagrams/lessons/01-data-structures/key-naming.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming" title="Three keys in one flat keyspace; SCAN MATCH ds:movie:* reads the two movie keys" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -55,7 +53,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming.mp4). Recorded with rrweb on the workshop instance.
 
@@ -97,7 +95,7 @@ SET ds:movie:603:title "The Matrix"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/01.mp4)
 
@@ -117,7 +115,7 @@ SET ds:movie:604:title "The Matrix Reloaded"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/02.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/02.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/02.mp4)
 
@@ -137,7 +135,7 @@ SET ds:user:42:plan premium
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/03.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/03.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/03.mp4)
 
@@ -161,7 +159,7 @@ SCAN 0 MATCH ds:movie:* COUNT 1000
    2) "ds:movie:604:title"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/04.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/04.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/04.mp4)
 
@@ -187,7 +185,7 @@ MEMORY USAGE ds:user:42:plan
 (integer) 40
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/05.gif" alt="Valkey Admin sending MEMORY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/05.mp4" aria-label="Valkey Admin sending MEMORY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/05.mp4)
 
@@ -207,7 +205,7 @@ SET ds:u42p premium
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/06.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/06.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/06.mp4)
 
@@ -227,7 +225,7 @@ MEMORY USAGE ds:u42p
 (integer) 32
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/07.gif" alt="Valkey Admin sending MEMORY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/07.mp4" aria-label="Valkey Admin sending MEMORY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/07.mp4)
 
@@ -247,7 +245,7 @@ DEL ds:u42p
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/08.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/08.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/08.mp4)
 
@@ -270,7 +268,7 @@ SCAN 0 MATCH ds:user:* COUNT 1000
 2) 1) "ds:user:42:plan"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/key-naming/09.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/key-naming/09.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/key-naming/09.mp4)
 

@@ -20,9 +20,7 @@ Redis OSS 7.2 is the last Redis release under the BSD license. Valkey continues 
 
 ## Architecture
 
-![Redis OSS 7.2 is copied to Valkey by replication or key by key, and a verifier compares every key](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/architecture" title="Redis OSS 7.2 is copied to Valkey by replication or key by key, and a verifier compares every key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

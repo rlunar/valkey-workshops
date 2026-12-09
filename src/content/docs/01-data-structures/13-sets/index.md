@@ -16,9 +16,7 @@ Catalog filters (sci-fi and action), feature flags (is this user in the beta gro
 
 ## Diagram
 
-![Two genre sets; SINTER marks the four movies in both](/static/diagrams/lessons/01-data-structures/sets.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets" title="Two genre sets; SINTER marks the four movies in both" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -71,7 +69,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/sets.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/sets.mp4). Recorded with rrweb on the workshop instance.
 
@@ -113,7 +111,7 @@ SADD ds:genre:scifi 603 604 605 157336 27205
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/01.gif" alt="Valkey Admin sending SADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/01.mp4" aria-label="Valkey Admin sending SADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/01.mp4)
 
@@ -133,7 +131,7 @@ SADD ds:genre:action 603 604 605 155 27205
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/02.gif" alt="Valkey Admin sending SADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/02.mp4" aria-label="Valkey Admin sending SADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/02.mp4)
 
@@ -153,7 +151,7 @@ SADD ds:genre:scifi 603
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/03.gif" alt="Valkey Admin sending SADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/03.mp4" aria-label="Valkey Admin sending SADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/03.mp4)
 
@@ -175,7 +173,7 @@ SISMEMBER ds:genre:scifi 155
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/04.gif" alt="Valkey Admin sending SISMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/04.mp4" aria-label="Valkey Admin sending SISMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SISMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/04.mp4)
 
@@ -197,7 +195,7 @@ SMISMEMBER ds:genre:scifi 603 155 157336
 3) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/05.gif" alt="Valkey Admin sending SMISMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/05.mp4" aria-label="Valkey Admin sending SMISMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SMISMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/05.mp4)
 
@@ -222,7 +220,7 @@ SINTER ds:genre:scifi ds:genre:action
 4) "27205"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/06.gif" alt="Valkey Admin sending SINTER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/06.mp4" aria-label="Valkey Admin sending SINTER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SINTER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/06.mp4)
 
@@ -247,7 +245,7 @@ SUNION ds:genre:scifi ds:genre:action
 6) "157336"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/07.gif" alt="Valkey Admin sending SUNION and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/07.mp4" aria-label="Valkey Admin sending SUNION and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SUNION in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/07.mp4)
 
@@ -267,7 +265,7 @@ SDIFF ds:genre:scifi ds:genre:action
 1) "157336"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/08.gif" alt="Valkey Admin sending SDIFF and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/08.mp4" aria-label="Valkey Admin sending SDIFF and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SDIFF in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/08.mp4)
 
@@ -289,7 +287,7 @@ SADD ds:user:42:watched 603 604
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/09.gif" alt="Valkey Admin sending SADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/09.mp4" aria-label="Valkey Admin sending SADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/09.mp4)
 
@@ -311,7 +309,7 @@ SDIFF ds:genre:scifi ds:user:42:watched
 3) "157336"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/10.gif" alt="Valkey Admin sending SDIFF and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/10.mp4" aria-label="Valkey Admin sending SDIFF and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SDIFF in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/10.mp4)
 
@@ -333,7 +331,7 @@ SMOVE ds:genre:scifi ds:genre:drama 157336
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/11.gif" alt="Valkey Admin sending SMOVE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/11.mp4" aria-label="Valkey Admin sending SMOVE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SMOVE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/11.mp4)
 
@@ -353,7 +351,7 @@ SINTERSTORE ds:genre:scifi-action ds:genre:scifi ds:genre:action
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/12.gif" alt="Valkey Admin sending SINTERSTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/12.mp4" aria-label="Valkey Admin sending SINTERSTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SINTERSTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/12.mp4)
 
@@ -373,7 +371,7 @@ SUNIONSTORE ds:genre:any ds:genre:scifi ds:genre:action ds:genre:drama
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/13.gif" alt="Valkey Admin sending SUNIONSTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/13.mp4" aria-label="Valkey Admin sending SUNIONSTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SUNIONSTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/13.mp4)
 
@@ -397,7 +395,7 @@ SSCAN ds:genre:scifi 0 COUNT 100
    4) "27205"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/14.gif" alt="Valkey Admin sending SSCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/14.mp4" aria-label="Valkey Admin sending SSCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SSCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/14.mp4)
 
@@ -418,7 +416,7 @@ SRANDMEMBER ds:genre:any 2
 2) "157336"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/15.gif" alt="Valkey Admin sending SRANDMEMBER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/15.mp4" aria-label="Valkey Admin sending SRANDMEMBER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SRANDMEMBER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/15.mp4)
 
@@ -438,7 +436,7 @@ SPOP ds:genre:any
 "605"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/16.gif" alt="Valkey Admin sending SPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/16.mp4" aria-label="Valkey Admin sending SPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/16.mp4)
 
@@ -460,7 +458,7 @@ SINTERCARD 2 ds:genre:scifi ds:genre:action
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sets/17.gif" alt="Valkey Admin sending SINTERCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sets/17.mp4" aria-label="Valkey Admin sending SINTERCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SINTERCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sets/17.mp4)
 

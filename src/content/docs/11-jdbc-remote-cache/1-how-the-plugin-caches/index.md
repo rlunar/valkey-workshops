@@ -16,9 +16,7 @@ A Java service has hundreds of queries spread over many classes. Adding cache-as
 
 ## Diagram
 
-![The application sends SQL through the JDBC Wrapper; for hinted queries the plugin reads Valkey first and MariaDB on a miss](/static/diagrams/lessons/11-jdbc-remote-cache/how-the-plugin-caches.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches" title="The application sends SQL through the JDBC Wrapper; for hinted queries the plugin reads Valkey first and MariaDB on a miss" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -138,7 +136,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches.mp4). Recorded with rrweb on the workshop instance.
 
@@ -178,7 +176,7 @@ EVAL "local out = {} local c = '0' repeat local r = server.call('SCAN', c, 'COUN
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/01.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/01.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/01.mp4)
 
@@ -203,7 +201,7 @@ CONFIG GET maxmemory-policy
 2) "noeviction"
 ```
 
-<img src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/02.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/02.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/11-jdbc-remote-cache/how-the-plugin-caches/02.mp4)
 

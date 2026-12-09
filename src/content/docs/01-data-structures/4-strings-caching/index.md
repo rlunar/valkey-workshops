@@ -16,9 +16,7 @@ A movie page shows the same details to millions of viewers. The service caches t
 
 ## Diagram
 
-![The cached JSON string with its TTL; GETEX extends the TTL from 300 to 600 seconds](/static/diagrams/lessons/01-data-structures/strings-caching.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching" title="The cached JSON string with its TTL; GETEX extends the TTL from 300 to 600 seconds" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -89,7 +87,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching.mp4). Recorded with rrweb on the workshop instance.
 
@@ -131,7 +129,7 @@ SET ds:cache:movie:603 "{\"id\":603,\"title\":\"The Matrix\"}" EX 300
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/01.mp4)
 
@@ -151,7 +149,7 @@ GET ds:cache:movie:603
 "{\"id\":603,\"title\":\"The Matrix\"}"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/02.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/02.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/02.mp4)
 
@@ -173,7 +171,7 @@ GETEX ds:cache:movie:603 EX 600
 "{\"id\":603,\"title\":\"The Matrix\"}"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/03.gif" alt="Valkey Admin sending GETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/03.mp4" aria-label="Valkey Admin sending GETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/03.mp4)
 
@@ -193,7 +191,7 @@ TTL ds:cache:movie:603
 (integer) 600
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/04.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/04.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/04.mp4)
 
@@ -213,7 +211,7 @@ GETEX ds:cache:movie:603 PERSIST
 "{\"id\":603,\"title\":\"The Matrix\"}"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/05.gif" alt="Valkey Admin sending GETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/05.mp4" aria-label="Valkey Admin sending GETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/05.mp4)
 
@@ -235,7 +233,7 @@ MSET ds:views:movie:604 7 ds:views:movie:605 3
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/06.gif" alt="Valkey Admin sending MSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/06.mp4" aria-label="Valkey Admin sending MSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/06.mp4)
 
@@ -255,7 +253,7 @@ MSETNX ds:views:movie:605 9 ds:views:movie:606 1
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/07.gif" alt="Valkey Admin sending MSETNX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/07.mp4" aria-label="Valkey Admin sending MSETNX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MSETNX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/07.mp4)
 
@@ -277,7 +275,7 @@ MGET ds:views:movie:604 ds:views:movie:605 ds:views:movie:606
 3) (nil)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/08.gif" alt="Valkey Admin sending MGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/08.mp4" aria-label="Valkey Admin sending MGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/08.mp4)
 
@@ -299,7 +297,7 @@ SET ds:views:movie:604 0 GET
 "7"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/09.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/09.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/09.mp4)
 
@@ -321,7 +319,7 @@ GET ds:views:movie:604
 "0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-caching/10.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-caching/10.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-caching/10.mp4)
 

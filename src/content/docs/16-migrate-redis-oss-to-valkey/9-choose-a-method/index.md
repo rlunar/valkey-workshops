@@ -16,9 +16,7 @@ The last step of a migration plan is the choice and its checklist: the method th
 
 ## Diagram
 
-![Can Valkey replicate from Redis? Native replication. Live writes without PSYNC? RedisShake sync. Filters? RIOT. Downtime? RDB](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/choose-a-method.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/choose-a-method).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/choose-a-method" title="Can Valkey replicate from Redis? Native replication. Live writes without PSYNC? RedisShake sync. Filters? RIOT. Downtime? RDB" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/choose-a-method">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

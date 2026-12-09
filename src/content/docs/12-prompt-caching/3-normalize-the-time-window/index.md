@@ -16,9 +16,7 @@ You can turn "today", "tomorrow" or "now" into an explicit window in the city's 
 
 ## Diagram
 
-![The normalizer replaces the city with location:buenos-aires-ar and today with date:2026-09-22, and appends the units](/static/diagrams/lessons/12-prompt-caching/normalize-the-time-window.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/normalize-the-time-window).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/normalize-the-time-window" title="The normalizer replaces the city with location:buenos-aires-ar and today with date:2026-09-22, and appends the units" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/normalize-the-time-window">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

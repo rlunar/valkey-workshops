@@ -16,9 +16,7 @@ A side-by-side comparison convinces a team faster than numbers in a log: the sam
 
 ## Diagram
 
-![The browser calls the Spring Boot backend on port 8081, which runs the query through a direct connection or a cached one](/static/diagrams/lessons/11-jdbc-remote-cache/demo-app.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/demo-app).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/demo-app" title="The browser calls the Spring Boot backend on port 8081, which runs the query through a direct connection or a cached one" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/demo-app">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

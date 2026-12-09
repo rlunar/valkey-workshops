@@ -16,9 +16,7 @@ You can find the movies whose embeddings are nearest to a movie's own embedding 
 
 ## Diagram
 
-![The query vector is The Matrix's own embedding; KNN walks the HNSW graph and returns the nearest movies by cosine distance](/static/diagrams/lessons/03-valkey-search/vectors-and-knn.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/vectors-and-knn).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/vectors-and-knn" title="The query vector is The Matrix's own embedding; KNN walks the HNSW graph and returns the nearest movies by cosine distance" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/vectors-and-knn">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -45,7 +43,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/vectors-and-knn.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/vectors-and-knn.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/vectors-and-knn.mp4). Recorded with rrweb on the workshop instance.
 
@@ -87,7 +85,7 @@ HSTRLEN movie:603 embedding
 (integer) 4096
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/vectors-and-knn/01.gif" alt="Valkey Admin sending HSTRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/vectors-and-knn/01.mp4" aria-label="Valkey Admin sending HSTRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSTRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/vectors-and-knn/01.mp4)
 

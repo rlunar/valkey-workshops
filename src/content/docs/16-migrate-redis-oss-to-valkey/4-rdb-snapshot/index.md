@@ -16,9 +16,7 @@ A small cache with a maintenance window, or two servers with no network path bet
 
 ## Diagram
 
-![BGSAVE writes dump.rdb on Redis; the file is copied into valkey-1's data directory, and Valkey loads it at start](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/rdb-snapshot.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/rdb-snapshot).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/rdb-snapshot" title="BGSAVE writes dump.rdb on Redis; the file is copied into valkey-1's data directory, and Valkey loads it at start" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/rdb-snapshot">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

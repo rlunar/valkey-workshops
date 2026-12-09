@@ -16,9 +16,7 @@ A streaming service keeps promo banners, one-time codes and cached pages for min
 
 ## Diagram
 
-![A key with its value and TTL badge; SET clears the TTL, KEEPTTL keeps it, and DEL removes the key](/static/diagrams/lessons/01-data-structures/keys-and-ttl.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl" title="A key with its value and TTL badge; SET clears the TTL, KEEPTTL keeps it, and DEL removes the key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -103,7 +101,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl.mp4). Recorded with rrweb on the workshop instance.
 
@@ -145,7 +143,7 @@ SET ds:movie:603:title "The Matrix"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/01.mp4)
 
@@ -165,7 +163,7 @@ GET ds:movie:603:title
 "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/02.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/02.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/02.mp4)
 
@@ -185,7 +183,7 @@ TYPE ds:movie:603:title
 string
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/03.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/03.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/03.mp4)
 
@@ -205,7 +203,7 @@ EXISTS ds:movie:603:title ds:movie:999:title
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/04.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/04.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/04.mp4)
 
@@ -227,7 +225,7 @@ EXPIRE ds:movie:603:title 120
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/05.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/05.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/05.mp4)
 
@@ -247,7 +245,7 @@ TTL ds:movie:603:title
 (integer) 120
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/06.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/06.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/06.mp4)
 
@@ -269,7 +267,7 @@ SET ds:movie:603:title "The Matrix (1999)" KEEPTTL
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/07.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/07.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/07.mp4)
 
@@ -289,7 +287,7 @@ TTL ds:movie:603:title
 (integer) 120
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/08.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/08.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/08.mp4)
 
@@ -309,7 +307,7 @@ SET ds:movie:603:title "The Matrix"
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/09.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/09.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/09.mp4)
 
@@ -329,7 +327,7 @@ TTL ds:movie:603:title
 (integer) -1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/10.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/10.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/10.mp4)
 
@@ -351,7 +349,7 @@ SET ds:promo:banner "Weekend sale" EX 5
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/11.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/11.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/11.mp4)
 
@@ -371,7 +369,7 @@ PTTL ds:promo:banner
 (integer) 4964
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/12.gif" alt="Valkey Admin sending PTTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/12.mp4" aria-label="Valkey Admin sending PTTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PTTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/12.mp4)
 
@@ -393,7 +391,7 @@ DEL ds:movie:603:title
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/13.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/13.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/13.mp4)
 
@@ -413,7 +411,7 @@ UNLINK ds:promo:banner
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/14.gif" alt="Valkey Admin sending UNLINK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/14.mp4" aria-label="Valkey Admin sending UNLINK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch UNLINK in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/14.mp4)
 
@@ -433,7 +431,7 @@ TTL ds:movie:603:title
 (integer) -2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/15.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/15.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/15.mp4)
 
@@ -455,7 +453,7 @@ EXISTS ds:movie:603:title ds:promo:banner
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/keys-and-ttl/16.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/keys-and-ttl/16.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/keys-and-ttl/16.mp4)
 

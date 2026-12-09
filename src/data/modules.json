@@ -393,7 +393,7 @@
         }
       ],
       "hero": "/static/img/heroes/07-leaderboards.svg",
-      "summary": "Harvest is a small browser game made for this workshop: every player is a settlement that gathers food, wood and stone on an open map, and population is the score. There is no combat; settlements that touch just push each other apart. You play against 1,000 bots while the board changes ten times a second. In 7 short lessons (about 1 hour) you read and write that board with Valkey sorted sets: batched updates, the top 10 and the players around you, daily and seven-day boards, fair tie-breaks, live updates with Pub/Sub, and the cost at 100,000 players.",
+      "summary": "Harvest is a small browser game made for this workshop: every player is a settlement that gathers food, wood and stone on an open map, and population is the score. There is no combat; settlements that touch just push each other apart.",
       "minutes": 61
     },
     {
@@ -433,7 +433,7 @@
         }
       ],
       "hero": "/static/img/heroes/11-jdbc-remote-cache.svg",
-      "summary": "A Java service with hundreds of queries cannot get a cache-aside call at every call site overnight. The [AWS Advanced JDBC Wrapper](https://github.com/aws/aws-advanced-jdbc-wrapper)'s remote query cache plugin caches a SELECT's result set in Valkey when the SQL carries a /* CACHE_PARAM(ttl=…) */ hint, with no other change in the code. In 5 short lessons (about 0.5 hours) you set it up, run a basic example and a demo app, and inspect and invalidate what it caches.",
+      "summary": "A Java service with hundreds of queries cannot get a cache-aside call at every call site overnight. The AWS Advanced JDBC Wrapper's remote query cache plugin caches a SELECT's result set in Valkey when the SQL carries a /* CACHE_PARAM(ttl=…) */ hint, with no other change in the code.",
       "minutes": 36
     },
     {
@@ -515,7 +515,7 @@
         }
       ],
       "hero": "/static/img/heroes/03-valkey-search.svg",
-      "summary": "A streaming service needs four things from its catalog at once: a search box that answers while the user types, filters such as \"Korean thrillers with 1,000 votes\", \"more like this\" suggestions that understand what a movie is about, and a personal row that says \"Because you watched …\". Teams often build these on separate systems: a search engine, a vector database, an analytics store, and a cache in front of them. [Valkey Search](https://valkey.io/topics/search/) indexes the hashes you already keep in Valkey: one index answers full-text, tag, numeric and vector queries, and a write is searchable as soon as the command returns. In 12 short lessons (about 1.5 hours) you load 250,000 real movies and 4.48 million watches and build each feature on two indexes.",
+      "summary": "A streaming service needs four things from its catalog at once: a search box that answers while the user types, filters such as \"Korean thrillers with 1,000 votes\", \"more like this\" suggestions that understand what a movie is about, and a personal row that says \"Because you watched …\". Teams often build these on separate systems: a search engine, a vector database, an analytics store, and a cache in front of them.",
       "minutes": 94
     },
     {
@@ -561,7 +561,7 @@
         }
       ],
       "hero": "/static/img/heroes/12-prompt-caching.svg",
-      "summary": "A weather assistant answers the same questions all day. In 6 short lessons (about 1 hour) you measure what each answer costs, build the part that decides when two questions are the same (the city, a dated window in the city's time zone, the units), cache the raw forecast as Valkey JSON, and add an exact-match prompt cache in front of everything. You build the code yourself, file by file, in a package called cache_me_if_you_can_genai_lab; the finished cache_me_if_you_can_genai package beside it is the reference.",
+      "summary": "A weather assistant answers the same questions all day. In 6 short lessons (about 1 hour) you measure what each answer costs, build the part that decides when two questions are the same (the city, a dated window in the city's time zone, the units), cache the raw forecast as Valkey JSON, and add an exact-match prompt cache in front of everything.",
       "minutes": 55
     },
     {
@@ -613,7 +613,7 @@
         }
       ],
       "hero": "/static/img/heroes/13-semantic-caching.svg",
-      "summary": "The exact cache of [Prompt caching](../12-prompt-caching/) misses every rewording. In 7 short lessons (about 1 hour) you add the other half: an embedding for each question, an HNSW index in Valkey Search to find the nearest stored questions, a threshold and structured constraints that decide when an answer may be reused, and the service and API around it. You finish the weather lab of module 12, run the experiment, and then run the same design in front of an FAQ.",
+      "summary": "The exact cache of Prompt caching misses every rewording. In 7 short lessons (about 1 hour) you add the other half: an embedding for each question, an HNSW index in Valkey Search to find the nearest stored questions, a threshold and structured constraints that decide when an answer may be reused, and the service and API around it.",
       "minutes": 65
     },
     {
@@ -689,7 +689,7 @@
         }
       ],
       "hero": "/static/img/heroes/15-valkey-on-kubernetes.svg",
-      "summary": "You run Valkey on a local Kubernetes cluster three ways and compare what each one does for you. First you write the objects yourself: a ConfigMap, a headless Service, a StatefulSet of six pods with one volume each, and the command that joins them into a Valkey Cluster. Then the official Helm chart builds a primary with replicas, persistence, ACL users and TLS from a values file, and rolls it forward and back. Last, the Valkey operator runs a cluster you declare in one resource, fails over a deleted primary, and adds a shard when you change one number. 11 lessons, about 1.5 hours. Every step has a terminal tab and a Headlamp tab, the Kubernetes web UI.",
+      "summary": "You run Valkey on a local Kubernetes cluster three ways and compare what each one does for you. First you write the objects yourself: a ConfigMap, a headless Service, a StatefulSet of six pods with one volume each, and the command that joins them into a Valkey Cluster.",
       "minutes": 91
     },
     {
@@ -753,7 +753,7 @@
         }
       ],
       "hero": "/static/img/heroes/16-migrate-redis-oss-to-valkey.svg",
-      "summary": "Redis OSS 7.2 is the last Redis release under the BSD license. Valkey continues that code line, and every Valkey release from 7.2 to 9.2 reads Redis 7.2 data. The hard part of a migration is not the data format: it is moving a running deployment without losing writes, without blocking clients, and without breaking TLS, ACLs, Sentinel or Cluster. In 9 short lessons (about 1.5 hours) you migrate with five methods in a lab and verify every key after each run.",
+      "summary": "Redis OSS 7.2 is the last Redis release under the BSD license. Valkey continues that code line, and every Valkey release from 7.2 to 9.2 reads Redis 7.2 data.",
       "minutes": 85
     },
     {
@@ -857,7 +857,7 @@
         }
       ],
       "hero": "/static/img/heroes/19-data-modeling.svg",
-      "summary": "Valkey answers a question with a key, a set, a sorted set, or a query over an index, and the choice decides the speed, the memory and the code you maintain. In 7 lessons (about 1 hours) you load one streaming service (10,000 movies and 344,162 watches) and answer the same questions both ways: lookup by id, membership, tags, a live ranking, filters on several fields, and \"movies like this one\". For each you run the plain structure and the Search query, compare the answers and the latency, add up the memory and the cost of writes, and end with a decision guide.",
+      "summary": "Valkey answers a question with a key, a set, a sorted set, or a query over an index, and the choice decides the speed, the memory and the code you maintain. In 7 lessons (about 1 hours) you load one streaming service (10,000 movies and 344,162 watches) and answer the same questions both ways: lookup by id, membership, tags, a live ranking, filters on several fields, and \"movies like this one\".",
       "minutes": 65
     },
     {

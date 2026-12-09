@@ -16,9 +16,7 @@ A platform team gives each application a ValkeyCluster resource in its namespace
 
 ## Diagram
 
-![The ValkeyCluster shop declares 3 shards with a replica each and a user app; the operator creates six ValkeyNodes](/static/diagrams/lessons/15-valkey-on-kubernetes/declare-a-cluster.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/declare-a-cluster).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/declare-a-cluster" title="The ValkeyCluster shop declares 3 shards with a replica each and a user app; the operator creates six ValkeyNodes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/declare-a-cluster">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

@@ -16,9 +16,7 @@ You can rank movies by plays, read the top N, find one movie's rank, and read a 
 
 ## Diagram
 
-![The weekly top list as rank, member and score; ZINCRBY moves 605 up one place](/static/diagrams/lessons/01-data-structures/sorted-sets.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets" title="The weekly top list as rank, member and score; ZINCRBY moves 605 up one place" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -57,7 +55,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets.mp4). Recorded with rrweb on the workshop instance.
 
@@ -99,7 +97,7 @@ ZADD ds:top:week 120 603 95 604 80 605 310 27205 260 157336 150 155
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/01.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/01.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/01.mp4)
 
@@ -124,7 +122,7 @@ ZRANGE ds:top:week 0 2 REV WITHSCORES
 6) "150"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/02.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/02.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/02.mp4)
 
@@ -146,7 +144,7 @@ ZINCRBY ds:top:week 50 605
 "130"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/03.gif" alt="Valkey Admin sending ZINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/03.mp4" aria-label="Valkey Admin sending ZINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/03.mp4)
 
@@ -166,7 +164,7 @@ ZREVRANK ds:top:week 605
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/04.gif" alt="Valkey Admin sending ZREVRANK and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/04.mp4" aria-label="Valkey Admin sending ZREVRANK and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREVRANK in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/04.mp4)
 
@@ -193,7 +191,7 @@ ZRANGE ds:top:week 100 200 BYSCORE WITHSCORES
 6) "150"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/05.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/05.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/05.mp4)
 
@@ -213,7 +211,7 @@ ZCOUNT ds:top:week 100 +inf
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/06.gif" alt="Valkey Admin sending ZCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/06.mp4" aria-label="Valkey Admin sending ZCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/06.mp4)
 
@@ -235,7 +233,7 @@ ZADD ds:top:week GT 100 603
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/07.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/07.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/07.mp4)
 
@@ -255,7 +253,7 @@ ZADD ds:top:week GT 140 603
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/08.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/08.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/08.mp4)
 
@@ -275,7 +273,7 @@ ZREM ds:top:week 604
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/09.gif" alt="Valkey Admin sending ZREM and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/09.mp4" aria-label="Valkey Admin sending ZREM and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREM in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/09.mp4)
 
@@ -297,7 +295,7 @@ ZCARD ds:top:week
 (integer) 5
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets/10.gif" alt="Valkey Admin sending ZCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets/10.mp4" aria-label="Valkey Admin sending ZCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets/10.mp4)
 

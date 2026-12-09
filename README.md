@@ -35,7 +35,8 @@ pnpm test                      # converter unit tests
 | `::::expand{header=…}` | `<details class="vk-expand">` |
 | `::::::tabs` / `:::::tab` | `<div class="vk-tabs">`; `public/vk-tabs.js` adds the Browser/CLI tab bar and remembers the choice |
 | `::alert` / `:::alert` | Starlight asides |
-| `:image[alt]{src}` | lazy-loaded `<img>` |
+| `:image[alt]{src}` | lazy-loaded `<img>`; a recording GIF with an MP4 beside it becomes a `<video>` that plays while on screen (`public/vk-embed.js`) |
+| poster SVG + "Open the animated diagram" link | the animated diagram itself, embedded (an iframe of `static/diagrams/kit/`, sized to the diagram and given the site's light/dark theme) |
 | `:param{key=webAssetsUrl}`, `:assetUrl{path}` | `/static/…` on this site |
 | `static/diagrams`, `img`, `recordings`, `vendor` | `public/static/` (gitignored, about 430 MB) |
 | `TENETS.md` | `/about/tenets/` |

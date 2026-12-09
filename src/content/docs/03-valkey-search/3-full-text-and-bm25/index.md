@@ -16,9 +16,7 @@ A search box on a movie site has to answer "time travel" with films people know,
 
 ## Diagram
 
-![FT.SEARCH matches words in the title, overview and tagline, and returns the matches sorted by votes or by BM25 score](/static/diagrams/lessons/03-valkey-search/full-text-and-bm25.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/full-text-and-bm25): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/full-text-and-bm25" title="FT.SEARCH matches words in the title, overview and tagline, and returns the matches sorted by votes or by BM25 score" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/full-text-and-bm25">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -51,7 +49,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25.mp4). Recorded with rrweb on the workshop instance.
 
@@ -118,7 +116,7 @@ FT.SEARCH idx:movies "time travel" RETURN 2 title release_year SORTBY vote_count
     4) "2013"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/01.mp4)
 
@@ -165,7 +163,7 @@ FT.SEARCH idx:movies "\"time travel\"" RETURN 2 title release_year SORTBY vote_c
     4) "2009"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/02.mp4)
 
@@ -187,7 +185,7 @@ FT.SEARCH idx:movies "time | travel" LIMIT 0 0
 1) (integer) 27344
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/03.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/03.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/03.mp4)
 
@@ -207,7 +205,7 @@ FT.SEARCH idx:movies "time travel -comedy" LIMIT 0 0
 1) (integer) 1052
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/04.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/04.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/04.mp4)
 
@@ -244,7 +242,7 @@ FT.SEARCH idx:movies "@title:matrix" RETURN 1 title SORTBY vote_count DESC LIMIT
     2) "The Matrix Revisited"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/05.mp4)
 
@@ -286,7 +284,7 @@ FT.SEARCH idx:movies matrix WITHSCORES RETURN 1 title LIMIT 0 5
     2) "The Matrix Revisited"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/06.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/06.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/06.mp4)
 
@@ -319,7 +317,7 @@ FT.SEARCH idx:movies "@title:\"matrix revolutions\"" RETURN 1 title LIMIT 0 3
    2) "The Matrix Revolutions: Neo Realism - Evolution of Bullet Time"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/07.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/full-text-and-bm25/07.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/full-text-and-bm25/07.mp4)
 

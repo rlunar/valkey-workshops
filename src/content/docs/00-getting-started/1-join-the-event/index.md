@@ -16,9 +16,7 @@ Instructor-led AWS events hand every attendee a temporary AWS account with the s
 
 ## Diagram
 
-![Your access code and email open the event in Workshop Studio; the event dashboard's Event Outputs hold the code-server URL and password](/static/diagrams/lessons/00-getting-started/join-the-event.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/join-the-event)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/join-the-event" title="Your access code and email open the event in Workshop Studio; the event dashboard's Event Outputs hold the code-server URL and password" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/join-the-event">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

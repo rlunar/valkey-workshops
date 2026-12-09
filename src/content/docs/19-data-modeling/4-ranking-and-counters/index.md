@@ -16,9 +16,7 @@ The home page shows the 10 most watched movies, and every watch must count at on
 
 ## Diagram
 
-![ZINCRBY counts a watch in dm:views and ZRANGE reads the top 10 in microseconds; FT.AGGREGATE groups every watch hash on each call](/static/diagrams/lessons/19-data-modeling/ranking-and-counters.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/ranking-and-counters).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/ranking-and-counters" title="ZINCRBY counts a watch in dm:views and ZRANGE reads the top 10 in microseconds; FT.AGGREGATE groups every watch hash on each call" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/ranking-and-counters">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -48,7 +46,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters.mp4). Recorded with rrweb on the workshop instance.
 
@@ -107,7 +105,7 @@ ZRANGE dm:views 0 9 REV WITHSCORES
 20) "202"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/01.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/01.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/01.mp4)
 
@@ -127,7 +125,7 @@ ZINCRBY dm:views 1 603
 "101"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/02.gif" alt="Valkey Admin sending ZINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/02.mp4" aria-label="Valkey Admin sending ZINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/02.mp4)
 
@@ -145,7 +143,7 @@ ZINCRBY dm:views -1 603
 "100"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/03.gif" alt="Valkey Admin sending ZINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/03.mp4" aria-label="Valkey Admin sending ZINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/03.mp4)
 
@@ -165,7 +163,7 @@ FT.SEARCH idx:dm:watch '*' LIMIT 0 0
 1) (integer) 100000
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/04.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/04.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/04.mp4)
 
@@ -197,7 +195,7 @@ FT.AGGREGATE idx:dm:watch '*' GROUPBY 1 @tmdb_id REDUCE COUNT 0 AS views SORTBY 
    4) "84"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/05.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/05.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/05.mp4)
 
@@ -283,7 +281,7 @@ CONFIG GET search.max-nonvector-search-results-fetched
 2) "100000"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/06.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/06.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/06.mp4)
 
@@ -301,7 +299,7 @@ CONFIG SET search.max-nonvector-search-results-fetched 1000000
 OK
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/07.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/07.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/07.mp4)
 
@@ -334,7 +332,7 @@ FT.AGGREGATE idx:dm:watch '*' GROUPBY 1 @tmdb_id REDUCE COUNT 0 AS views SORTBY 
 (0.63s)
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/08.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/08.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/08.mp4)
 
@@ -394,7 +392,7 @@ CONFIG SET search.max-nonvector-search-results-fetched 100000
 OK
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/09.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/09.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/09.mp4)
 
@@ -415,7 +413,7 @@ CONFIG GET search.max-nonvector-search-results-fetched
 2) "100000"
 ```
 
-<img src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/10.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/19-data-modeling/ranking-and-counters/10.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/19-data-modeling/ranking-and-counters/10.mp4)
 

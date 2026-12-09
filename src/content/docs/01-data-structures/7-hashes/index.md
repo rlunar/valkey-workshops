@@ -16,9 +16,7 @@ Profiles, carts and catalog entries are objects with fields that change separate
 
 ## Diagram
 
-![The movie hash as a field and value table; HINCRBY adds a views field](/static/diagrams/lessons/01-data-structures/hashes.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hashes): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hashes" title="The movie hash as a field and value table; HINCRBY adds a views field" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hashes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -71,7 +69,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/hashes.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes.mp4). Recorded with rrweb on the workshop instance.
 
@@ -113,7 +111,7 @@ HSET ds:movie:603 title "The Matrix" year 1999 rating 8.2 runtime 136
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/01.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/01.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/01.mp4)
 
@@ -133,7 +131,7 @@ HGET ds:movie:603 title
 "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/02.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/02.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/02.mp4)
 
@@ -155,7 +153,7 @@ HMGET ds:movie:603 title year missing
 3) (nil)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/03.gif" alt="Valkey Admin sending HMGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/03.mp4" aria-label="Valkey Admin sending HMGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HMGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/03.mp4)
 
@@ -182,7 +180,7 @@ HGETALL ds:movie:603
 8) "136"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/04.gif" alt="Valkey Admin sending HGETALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/04.mp4" aria-label="Valkey Admin sending HGETALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/04.mp4)
 
@@ -204,7 +202,7 @@ HINCRBY ds:movie:603 views 1
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/05.gif" alt="Valkey Admin sending HINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/05.mp4" aria-label="Valkey Admin sending HINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/05.mp4)
 
@@ -224,7 +222,7 @@ HINCRBYFLOAT ds:movie:603 rating 0.1
 "8.3"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/06.gif" alt="Valkey Admin sending HINCRBYFLOAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/06.mp4" aria-label="Valkey Admin sending HINCRBYFLOAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HINCRBYFLOAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/06.mp4)
 
@@ -244,7 +242,7 @@ HDEL ds:movie:603 runtime
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/07.gif" alt="Valkey Admin sending HDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/07.mp4" aria-label="Valkey Admin sending HDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/07.mp4)
 
@@ -264,7 +262,7 @@ HLEN ds:movie:603
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/08.gif" alt="Valkey Admin sending HLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/08.mp4" aria-label="Valkey Admin sending HLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/08.mp4)
 
@@ -286,7 +284,7 @@ HSETNX ds:movie:603 year 2003
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/09.gif" alt="Valkey Admin sending HSETNX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/09.mp4" aria-label="Valkey Admin sending HSETNX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETNX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/09.mp4)
 
@@ -306,7 +304,7 @@ HSETNX ds:movie:603 director "The Wachowskis"
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/10.gif" alt="Valkey Admin sending HSETNX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/10.mp4" aria-label="Valkey Admin sending HSETNX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETNX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/10.mp4)
 
@@ -330,7 +328,7 @@ HVALS ds:movie:603
 5) "The Wachowskis"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/11.gif" alt="Valkey Admin sending HVALS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/11.mp4" aria-label="Valkey Admin sending HVALS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HVALS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/11.mp4)
 
@@ -350,7 +348,7 @@ HSTRLEN ds:movie:603 title
 (integer) 10
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/12.gif" alt="Valkey Admin sending HSTRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/12.mp4" aria-label="Valkey Admin sending HSTRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSTRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/12.mp4)
 
@@ -372,7 +370,7 @@ HSCAN ds:movie:603 0 MATCH t* COUNT 100
    2) "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/13.gif" alt="Valkey Admin sending HSCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/13.mp4" aria-label="Valkey Admin sending HSCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/13.mp4)
 
@@ -393,7 +391,7 @@ HRANDFIELD ds:movie:603 2
 2) "director"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/14.gif" alt="Valkey Admin sending HRANDFIELD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/14.mp4" aria-label="Valkey Admin sending HRANDFIELD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HRANDFIELD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/14.mp4)
 
@@ -415,7 +413,7 @@ OBJECT ENCODING ds:movie:603
 "listpack"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/15.gif" alt="Valkey Admin sending OBJECT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/15.mp4" aria-label="Valkey Admin sending OBJECT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/15.mp4)
 
@@ -435,7 +433,7 @@ MEMORY USAGE ds:movie:603
 (integer) 128
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/16.gif" alt="Valkey Admin sending MEMORY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/16.mp4" aria-label="Valkey Admin sending MEMORY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/16.mp4)
 
@@ -465,7 +463,7 @@ HKEYS ds:movie:603
 5) "director"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hashes/17.gif" alt="Valkey Admin sending HKEYS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hashes/17.mp4" aria-label="Valkey Admin sending HKEYS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HKEYS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hashes/17.mp4)
 

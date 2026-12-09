@@ -16,9 +16,7 @@ A search box sends a query after every keystroke. Users expect *Interstellar* af
 
 ## Diagram
 
-![A prefix query expands Inter* to at most 200 indexed words; raising search.max-term-expansions lets it reach interstellar](/static/diagrams/lessons/03-valkey-search/type-ahead-and-term-expansions.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/type-ahead-and-term-expansions): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/type-ahead-and-term-expansions" title="A prefix query expands Inter* to at most 200 indexed words; raising search.max-term-expansions lets it reach interstellar" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/type-ahead-and-term-expansions">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -53,7 +51,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions.mp4). Recorded with rrweb on the workshop instance.
 
@@ -110,7 +108,7 @@ FT.SEARCH idx:movies "@title:Inter*" RETURN 1 title SORTBY vote_count DESC LIMIT
     2) "The Zone of Interest"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/01.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/01.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/01.mp4)
 
@@ -133,7 +131,7 @@ CONFIG GET search.max-term-expansions
 2) "200"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/02.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/02.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/02.mp4)
 
@@ -172,7 +170,7 @@ FT.SEARCH idx:movies "@title:Interst*" RETURN 1 title SORTBY vote_count DESC LIM
     2) "The Science of Interstellar"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/03.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/03.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/03.mp4)
 
@@ -194,7 +192,7 @@ CONFIG SET search.max-term-expansions 2000
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/04.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/04.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/04.mp4)
 
@@ -229,7 +227,7 @@ FT.SEARCH idx:movies "@title:Inter*" RETURN 1 title SORTBY vote_count DESC LIMIT
     2) "The Interview"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/05.mp4)
 
@@ -251,7 +249,7 @@ CONFIG SET search.max-term-expansions 200
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/06.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/06.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/06.mp4)
 
@@ -282,7 +280,7 @@ FT.SEARCH idx:movies "@title:%intersteller%" RETURN 1 title SORTBY vote_count DE
    2) "The Science of Interstellar"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/07.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/07.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/07.mp4)
 
@@ -307,7 +305,7 @@ CONFIG GET search.max-term-expansions
 2) "200"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/08.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/08.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/type-ahead-and-term-expansions/08.mp4)
 

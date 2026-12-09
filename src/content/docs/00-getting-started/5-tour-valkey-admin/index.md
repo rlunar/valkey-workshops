@@ -16,9 +16,7 @@ You can find a key, its type and its memory, check the server's memory, and look
 
 ## Diagram
 
-![Each Valkey Admin page shows what a Valkey command returns: INFO for the dashboard, SCAN and TYPE for the key browser, COMMANDLOG for activity](/static/diagrams/lessons/00-getting-started/tour-valkey-admin.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/tour-valkey-admin)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/tour-valkey-admin" title="Each Valkey Admin page shows what a Valkey command returns: INFO for the dashboard, SCAN and TYPE for the key browser, COMMANDLOG for activity" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/tour-valkey-admin">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -55,7 +53,7 @@ Choose **Send Command** (the `>_` icon) to run the commands below.
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin.mp4). Recorded with rrweb on the workshop instance.
 
@@ -102,7 +100,7 @@ maxmemory_policy:noeviction
 …
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/01.gif" alt="Valkey Admin sending INFO memory and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/01.mp4" aria-label="Valkey Admin sending INFO memory and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO memory in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/01.mp4)
 
@@ -126,7 +124,7 @@ DBSIZE
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/02.gif" alt="Valkey Admin sending DBSIZE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/02.mp4" aria-label="Valkey Admin sending DBSIZE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DBSIZE in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/02.mp4)
 
@@ -145,7 +143,7 @@ SCAN 0
 2) 1) "greeting"
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/03.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/03.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/03.mp4)
 
@@ -163,7 +161,7 @@ MEMORY USAGE greeting
 (integer) 40
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/04.gif" alt="Valkey Admin sending MEMORY USAGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/04.mp4" aria-label="Valkey Admin sending MEMORY USAGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY USAGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/04.mp4)
 
@@ -181,7 +179,7 @@ OBJECT ENCODING greeting
 "embstr"
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/05.gif" alt="Valkey Admin sending OBJECT ENCODING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/05.mp4" aria-label="Valkey Admin sending OBJECT ENCODING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch OBJECT ENCODING in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/05.mp4)
 
@@ -206,7 +204,7 @@ CONFIG GET commandlog-execution-slower-than
 2) "10000"
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/06.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/06.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/06.mp4)
 
@@ -224,7 +222,7 @@ COMMANDLOG LEN slow
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/07.gif" alt="Valkey Admin sending COMMANDLOG LEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/07.mp4" aria-label="Valkey Admin sending COMMANDLOG LEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG LEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/07.mp4)
 
@@ -246,7 +244,7 @@ COMMANDLOG GET 10 slow
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/08.gif" alt="Valkey Admin sending COMMANDLOG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/tour-valkey-admin/08.mp4" aria-label="Valkey Admin sending COMMANDLOG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch COMMANDLOG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/tour-valkey-admin/08.mp4)
 

@@ -16,9 +16,7 @@ Teams use browser-based IDEs such as code-server for onboarding, training, and l
 
 ## Diagram
 
-![Your browser reaches code-server on the workshop instance through CloudFront; the password protects the IDE and every browser tool behind it](/static/diagrams/lessons/00-getting-started/open-code-server.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/open-code-server)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/open-code-server" title="Your browser reaches code-server on the workshop instance through CloudFront; the password protects the IDE and every browser tool behind it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/open-code-server">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

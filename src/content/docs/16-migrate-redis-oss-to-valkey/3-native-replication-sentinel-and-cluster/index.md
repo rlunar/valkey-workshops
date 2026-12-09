@@ -16,9 +16,7 @@ High-availability deployments cannot stop for a copy. With Sentinel, the Valkey 
 
 ## Diagram
 
-![Sentinel fails over to a Valkey replica and the Sentinels are replaced; in a cluster, Valkey replicas take over each shard](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster" title="Sentinel fails over to a Valkey replica and the Sentinels are replaced; in a cluster, Valkey replicas take over each shard" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

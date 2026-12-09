@@ -35,6 +35,7 @@ export default defineConfig({
       customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css'],
       head: [
         { tag: 'script', attrs: { src: '/vk-tabs.js', defer: true } },
+        { tag: 'script', attrs: { src: '/vk-embed.js', defer: true } },
         // Not indexed while this is a preview (same rule as the valkey.io mockup).
         { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
       ],

@@ -16,9 +16,7 @@ Most application caches are cache-aside, also called lazy loading: the applicati
 
 ## Diagram
 
-![Cache-aside: GET from Valkey; on a miss, run the SQL and SET the answer with a TTL; the next GET is a hit](/static/diagrams/lessons/05-caching/cache-aside.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside" title="Cache-aside: GET from Valkey; on a miss, run the SQL and SET the answer with a TTL; the next GET is a hit" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -338,7 +336,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/cache-aside.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/cache-aside.mp4). Recorded with rrweb on the workshop instance.
 
@@ -389,7 +387,7 @@ SCAN 0 MATCH baseline:attendee:query:* COUNT 1000
    9) "baseline:attendee:query:e69151fd6c597c1f33193a5c86e6cddd3cedd3a3037db07fb4f049bc045291b2"
 ```
 
-<img src="/static/recordings/lessons/05-caching/cache-aside/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/cache-aside/01.mp4)
 
@@ -411,7 +409,7 @@ TTL baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df
 (integer) 3597
 ```
 
-<img src="/static/recordings/lessons/05-caching/cache-aside/02.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/02.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/cache-aside/02.mp4)
 
@@ -433,7 +431,7 @@ GET baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df
 "[{\"passenger_id\": 1000, \"passportno\": \"P104010\", \"firstname\": \"Zubin\", \"lastname\": \"Mehta\", \"birthdate\": \"1936-04-10\", \"sex\": \"m\", \"street\": \"Thal 53\", \"city\": \"Geras\", \"zip\": 3753, \"country\": \"United States\", \"emailaddress\": \"Bobbie_Smith,.II@mobistar.be\", \"telephoneno\": \"07827 88619221\"}]"
 ```
 
-<img src="/static/recordings/lessons/05-caching/cache-aside/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/cache-aside/03.mp4)
 
@@ -455,7 +453,7 @@ EXISTS baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d9
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/05-caching/cache-aside/04.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/04.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/cache-aside/04.mp4)
 

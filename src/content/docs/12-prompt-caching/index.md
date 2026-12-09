@@ -14,9 +14,7 @@ In this module, **prompt caching** means an application cache keyed by a normali
 
 ## Architecture
 
-![A question goes to the weather service, which answers from the exact cache in the Valkey Bundle on a hit, and from Open-Meteo through a forecast cache on a miss](/static/diagrams/lessons/12-prompt-caching/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/architecture" title="A question goes to the weather service, which answers from the exact cache in the Valkey Bundle on a hit, and from Open-Meteo through a forecast cache on a miss" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

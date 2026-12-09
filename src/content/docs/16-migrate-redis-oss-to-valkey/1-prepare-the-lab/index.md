@@ -16,9 +16,7 @@ Redis OSS 7.2 is the last Redis release under the BSD license; Valkey continues 
 
 ## Diagram
 
-![lab.sh starts redis-1 with test data and an empty valkey-1 on a private Docker network; the verifier compares them](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/prepare-the-lab.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/prepare-the-lab).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/prepare-the-lab" title="lab.sh starts redis-1 with test data and an empty valkey-1 on a private Docker network; the verifier compares them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/prepare-the-lab">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

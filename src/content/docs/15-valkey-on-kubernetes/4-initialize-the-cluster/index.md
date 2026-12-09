@@ -16,9 +16,7 @@ A Valkey Cluster splits the keyspace into 16,384 hash slots spread over the prim
 
 ## Diagram
 
-![valkey-cli --cluster create assigns slots 0-5460, 5461-10922 and 10923-16383 to three primaries, each with a replica](/static/diagrams/lessons/15-valkey-on-kubernetes/initialize-the-cluster.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/initialize-the-cluster).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/initialize-the-cluster" title="valkey-cli --cluster create assigns slots 0-5460, 5461-10922 and 10923-16383 to three primaries, each with a replica" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/initialize-the-cluster">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

@@ -16,9 +16,7 @@ A weather widget caches one answer per ZIP code for an hour. If a deploy warms 1
 
 ## Diagram
 
-![Keys written together with the same TTL expire together; random jitter on each TTL spreads the expirations](/static/diagrams/lessons/05-caching/ttls-and-jitter.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter" title="Keys written together with the same TTL expire together; random jitter on each TTL spreads the expirations" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -82,7 +80,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter.mp4). Recorded with rrweb on the workshop instance.
 
@@ -124,7 +122,7 @@ SET baseline:attendee:weather:us:10001 "{\"temp\": 59.3}" EX 3600
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/01.mp4)
 
@@ -144,7 +142,7 @@ SET baseline:attendee:weather:us:10002 "{\"temp\": 58.1}" EX 3600
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/02.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/02.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/02.mp4)
 
@@ -164,7 +162,7 @@ TTL baseline:attendee:weather:us:10001
 (integer) 3600
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/03.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/03.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/03.mp4)
 
@@ -186,7 +184,7 @@ TTL baseline:attendee:weather:us:10002
 (integer) 3600
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/04.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/04.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/04.mp4)
 
@@ -208,7 +206,7 @@ SET baseline:attendee:weather:us:10002 "{\"temp\": 58.1}" EX 3871
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/05.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/05.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/05.mp4)
 
@@ -228,7 +226,7 @@ TTL baseline:attendee:weather:us:10002
 (integer) 3871
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/06.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/06.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/06.mp4)
 
@@ -264,7 +262,7 @@ TTL baseline:attendee:weather:us:10001
 (integer) 3600
 ```
 
-<img src="/static/recordings/lessons/05-caching/ttls-and-jitter/07.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/ttls-and-jitter/07.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/ttls-and-jitter/07.mp4)
 

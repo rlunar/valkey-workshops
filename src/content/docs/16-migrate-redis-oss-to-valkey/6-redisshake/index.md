@@ -16,9 +16,7 @@ Between two separate deployments (another account, another network, a managed se
 
 ## Diagram
 
-![RedisShake's sync reader replicates from Redis with PSYNC and replays the snapshot and the command stream into Valkey](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/redisshake.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/redisshake).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/redisshake" title="RedisShake's sync reader replicates from Redis with PSYNC and replays the snapshot and the command stream into Valkey" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/redisshake">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

@@ -16,9 +16,7 @@ A streaming service keeps its catalog and its viewing events in one place so tha
 
 ## Diagram
 
-![load_data.py reads three Parquet files and writes movie hashes, watch hashes and a watch-count sorted set to Valkey](/static/diagrams/lessons/03-valkey-search/load-the-catalog.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/load-the-catalog).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/load-the-catalog" title="load_data.py reads three Parquet files and writes movie hashes, watch hashes and a watch-count sorted set to Valkey" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/load-the-catalog">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -243,7 +241,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog.mp4). Recorded with rrweb on the workshop instance.
 
@@ -285,7 +283,7 @@ DBSIZE
 (integer) 4734205
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/01.gif" alt="Valkey Admin sending DBSIZE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/01.mp4" aria-label="Valkey Admin sending DBSIZE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DBSIZE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/01.mp4)
 
@@ -305,7 +303,7 @@ HGET movie:603 title
 "The Matrix"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/02.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/02.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/02.mp4)
 
@@ -326,7 +324,7 @@ HMGET movie:603 release_year vote_average vote_count genres_tags
 4) "Action,Science Fiction"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/03.gif" alt="Valkey Admin sending HMGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/03.mp4" aria-label="Valkey Admin sending HMGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HMGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/03.mp4)
 
@@ -344,7 +342,7 @@ HSTRLEN movie:603 embedding
 (integer) 4096
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/04.gif" alt="Valkey Admin sending HSTRLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/04.mp4" aria-label="Valkey Admin sending HSTRLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSTRLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/04.mp4)
 
@@ -377,7 +375,7 @@ HGETALL user:{42}:watch:45
 14) "tt1302006"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/05.gif" alt="Valkey Admin sending HGETALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/05.mp4" aria-label="Valkey Admin sending HGETALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/05.mp4)
 
@@ -395,7 +393,7 @@ ZSCORE movies:watch_count 603
 "542"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/06.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/06.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/06.mp4)
 
@@ -415,7 +413,7 @@ FT._LIST
 (empty array)
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/load-the-catalog/07.gif" alt="Valkey Admin sending FT._LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/load-the-catalog/07.mp4" aria-label="Valkey Admin sending FT._LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT._LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/load-the-catalog/07.mp4)
 

@@ -60,3 +60,20 @@ test('unknown or unclosed directives fail loudly', () => {
   assert.throws(() => convertBody(':::video{src=x}\n:::'), /unknown directive video/);
   assert.throws(() => convertBody('::::expand{header="x"}\ntext'), /unclosed expand/);
 });
+
+test('a recording GIF with an MP4 twin becomes a video', () => {
+  const out = convertBody(':image[Clip]{src="/static/recordings/a.gif" width=800}', { exists: (p) => p === '/static/recordings/a.mp4' });
+  assert.match(out, /^<video class="vk-video" src="\/static\/recordings\/a.mp4" aria-label="Clip" width="800" muted loop playsinline controls preload="none"><\/video>\n$/);
+});
+
+test('the animated diagram replaces its own poster', () => {
+  const src = [
+    '![Keys and TTL](/static/diagrams/lessons/01/keys.svg)',
+    '',
+    '[Open the animated diagram](:param{key=webAssetsUrl}diagrams/kit/index.html?scene=lessons/01/keys): one step per command.',
+  ].join('\n');
+  const out = convertBody(src);
+  assert.doesNotMatch(out, /!\[/);
+  assert.match(out, /<iframe src="\/static\/diagrams\/kit\/index.html\?scene=lessons\/01\/keys" title="Keys and TTL" loading="lazy"><\/iframe>/);
+  assert.match(out, /on its own page<\/a> \(one step per command\)<\/figcaption>/);
+});

@@ -16,9 +16,7 @@ A web app behind a load balancer cannot keep sessions in one server's memory: th
 
 ## Diagram
 
-![The session is one hash per session id with user, device and counters as fields; EXPIRE gives it a 30-minute lifetime](/static/diagrams/lessons/06-sessions/sessions-as-hashes.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes" title="The session is one hash per session id with user, device and counters as fields; EXPIRE gives it a 30-minute lifetime" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -79,7 +77,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes.mp4). Recorded with rrweb on the workshop instance.
 
@@ -121,7 +119,7 @@ HSET web:sess:{42}:a7f3 user_id 42 name "Zubin Mehta" device laptop created_at 1
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/01.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/01.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/01.mp4)
 
@@ -141,7 +139,7 @@ EXPIRE web:sess:{42}:a7f3 1800
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/02.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/02.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/02.mp4)
 
@@ -172,7 +170,7 @@ HGETALL web:sess:{42}:a7f3
 8) "1795700000"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/03.gif" alt="Valkey Admin sending HGETALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/03.mp4" aria-label="Valkey Admin sending HGETALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/03.mp4)
 
@@ -192,7 +190,7 @@ HGET web:sess:{42}:a7f3 user_id
 "42"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/04.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/04.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/04.mp4)
 
@@ -214,7 +212,7 @@ HINCRBY web:sess:{42}:a7f3 page_views 1
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/05.gif" alt="Valkey Admin sending HINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/05.mp4" aria-label="Valkey Admin sending HINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/05.mp4)
 
@@ -234,7 +232,7 @@ HSET web:sess:{42}:a7f3 cart_items 2
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/06.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/06.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/06.mp4)
 
@@ -254,7 +252,7 @@ TTL web:sess:{42}:a7f3
 (integer) 1800
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/07.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/07.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/07.mp4)
 
@@ -278,7 +276,7 @@ HLEN web:sess:{42}:a7f3
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sessions-as-hashes/08.gif" alt="Valkey Admin sending HLEN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sessions-as-hashes/08.mp4" aria-label="Valkey Admin sending HLEN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HLEN in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sessions-as-hashes/08.mp4)
 

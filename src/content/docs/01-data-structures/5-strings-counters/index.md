@@ -16,9 +16,7 @@ Every play increments a view counter from many servers at once, ratings add up a
 
 ## Diagram
 
-![A view counter string going from 1 to 11 with INCR and INCRBY](/static/diagrams/lessons/01-data-structures/strings-counters.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters" title="A view counter string going from 1 to 11 with INCR and INCRBY" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -89,7 +87,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters.mp4). Recorded with rrweb on the workshop instance.
 
@@ -131,7 +129,7 @@ INCR ds:views:movie:603
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/01.gif" alt="Valkey Admin sending INCR and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/01.mp4" aria-label="Valkey Admin sending INCR and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INCR in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/01.mp4)
 
@@ -151,7 +149,7 @@ INCR ds:views:movie:603
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/02.gif" alt="Valkey Admin sending INCR and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/02.mp4" aria-label="Valkey Admin sending INCR and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INCR in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/02.mp4)
 
@@ -171,7 +169,7 @@ INCRBY ds:views:movie:603 10
 (integer) 12
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/03.gif" alt="Valkey Admin sending INCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/03.mp4" aria-label="Valkey Admin sending INCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/03.mp4)
 
@@ -191,7 +189,7 @@ DECR ds:views:movie:603
 (integer) 11
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/04.gif" alt="Valkey Admin sending DECR and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/04.mp4" aria-label="Valkey Admin sending DECR and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DECR in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/04.mp4)
 
@@ -213,7 +211,7 @@ SET ds:rating:sum:603 0
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/05.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/05.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/05.mp4)
 
@@ -233,7 +231,7 @@ INCRBYFLOAT ds:rating:sum:603 4.5
 "4.5"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/06.gif" alt="Valkey Admin sending INCRBYFLOAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/06.mp4" aria-label="Valkey Admin sending INCRBYFLOAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INCRBYFLOAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/06.mp4)
 
@@ -253,7 +251,7 @@ INCRBYFLOAT ds:rating:sum:603 3.75
 "8.25"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/07.gif" alt="Valkey Admin sending INCRBYFLOAT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/07.mp4" aria-label="Valkey Admin sending INCRBYFLOAT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INCRBYFLOAT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/07.mp4)
 
@@ -275,7 +273,7 @@ SET ds:lock:encode:603 worker-1 NX EX 30
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/08.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/08.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/08.mp4)
 
@@ -295,7 +293,7 @@ SET ds:lock:encode:603 worker-2 NX EX 30
 (nil)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/09.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/09.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/09.mp4)
 
@@ -315,7 +313,7 @@ GETDEL ds:lock:encode:603
 "worker-1"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/10.gif" alt="Valkey Admin sending GETDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/10.mp4" aria-label="Valkey Admin sending GETDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/10.mp4)
 
@@ -337,7 +335,7 @@ GET ds:views:movie:603
 "11"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/strings-counters/11.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/strings-counters/11.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/strings-counters/11.mp4)
 

@@ -16,9 +16,7 @@ You can count distinct viewers in about 12 KB per counter, merge counters, and c
 
 ## Diagram
 
-![A HyperLogLog and a set after 100,000 viewers: 14 KB and an estimate, against 2.9 MB and the exact count](/static/diagrams/lessons/01-data-structures/hyperloglog.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog" title="A HyperLogLog and a set after 100,000 viewers: 14 KB and an estimate, against 2.9 MB and the exact count" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -55,7 +53,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog.mp4). Recorded with rrweb on the workshop instance.
 
@@ -97,7 +95,7 @@ PFADD ds:uniq:movie:603:2026-11-27 user:1 user:2 user:3 user:2
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/01.gif" alt="Valkey Admin sending PFADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/01.mp4" aria-label="Valkey Admin sending PFADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PFADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/01.mp4)
 
@@ -117,7 +115,7 @@ PFCOUNT ds:uniq:movie:603:2026-11-27
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/02.gif" alt="Valkey Admin sending PFCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/02.mp4" aria-label="Valkey Admin sending PFCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PFCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/02.mp4)
 
@@ -139,7 +137,7 @@ EVAL "for i = 1, 100000 do server.call('PFADD', KEYS[1], 'user:' .. i) end retur
 (integer) 99471
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/03.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/03.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/03.mp4)
 
@@ -159,7 +157,7 @@ EVAL "for i = 1, 100000 do server.call('SADD', KEYS[1], 'user:' .. i) end return
 (integer) 100000
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/04.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/04.mp4)
 
@@ -179,7 +177,7 @@ MEMORY USAGE ds:uniq:movie:27205:2026-11-27
 (integer) 14392
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/05.gif" alt="Valkey Admin sending MEMORY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/05.mp4" aria-label="Valkey Admin sending MEMORY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/05.mp4)
 
@@ -199,7 +197,7 @@ MEMORY USAGE ds:viewers:movie:27205:2026-11-27
 (integer) 2936328
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/06.gif" alt="Valkey Admin sending MEMORY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/06.mp4" aria-label="Valkey Admin sending MEMORY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MEMORY in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/06.mp4)
 
@@ -221,7 +219,7 @@ EVAL "for i = 50001, 150000 do server.call('PFADD', KEYS[1], 'user:' .. i) end r
 (integer) 100329
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/07.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/07.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/07.mp4)
 
@@ -241,7 +239,7 @@ PFMERGE ds:uniq:movie:27205:week ds:uniq:movie:27205:2026-11-27 ds:uniq:movie:27
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/08.gif" alt="Valkey Admin sending PFMERGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/08.mp4" aria-label="Valkey Admin sending PFMERGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PFMERGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/08.mp4)
 
@@ -263,7 +261,7 @@ PFCOUNT ds:uniq:movie:27205:week
 (integer) 149696
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hyperloglog/09.gif" alt="Valkey Admin sending PFCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hyperloglog/09.mp4" aria-label="Valkey Admin sending PFCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PFCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hyperloglog/09.mp4)
 

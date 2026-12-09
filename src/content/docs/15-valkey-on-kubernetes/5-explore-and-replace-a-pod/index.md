@@ -16,9 +16,7 @@ Kubernetes moves and restarts pods all the time: upgrades, node maintenance, evi
 
 ## Diagram
 
-![Deleting valkey-0 makes the StatefulSet recreate it with the same name and volume; it rejoins with a new IP and its old node ID](/static/diagrams/lessons/15-valkey-on-kubernetes/explore-and-replace-a-pod.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/explore-and-replace-a-pod).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/explore-and-replace-a-pod" title="Deleting valkey-0 makes the StatefulSet recreate it with the same name and volume; it rejoins with a new IP and its old node ID" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/explore-and-replace-a-pod">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

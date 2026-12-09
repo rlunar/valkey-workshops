@@ -16,9 +16,7 @@ A "trending" chart weighs this week's plays more than last week's; a "top 3" ban
 
 ## Diagram
 
-![Two weekly charts and their weighted union, ordered by combined score](/static/diagrams/lessons/01-data-structures/sorted-sets-combine.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-combine): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-combine" title="Two weekly charts and their weighted union, ordered by combined score" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-combine">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -69,7 +67,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine.mp4). Recorded with rrweb on the workshop instance.
 
@@ -111,7 +109,7 @@ DEL ds:top:week
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/01.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/01.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/01.mp4)
 
@@ -131,7 +129,7 @@ ZADD ds:top:week 120 603 95 604 130 605 310 27205 260 157336 150 155
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/02.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/02.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/02.mp4)
 
@@ -151,7 +149,7 @@ ZADD ds:top:lastweek 200 603 300 604 50 605 90 27205
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/03.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/03.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/03.mp4)
 
@@ -172,7 +170,7 @@ ZMSCORE ds:top:week 603 999
 2) (nil)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/04.gif" alt="Valkey Admin sending ZMSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/04.mp4" aria-label="Valkey Admin sending ZMSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZMSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/04.mp4)
 
@@ -194,7 +192,7 @@ ZRANGESTORE ds:top:3 ds:top:week 0 2 REV
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/05.gif" alt="Valkey Admin sending ZRANGESTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/05.mp4" aria-label="Valkey Admin sending ZRANGESTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGESTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/05.mp4)
 
@@ -216,7 +214,7 @@ ZUNIONSTORE ds:top:fortnight 2 ds:top:week ds:top:lastweek WEIGHTS 1 0.5
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/06.gif" alt="Valkey Admin sending ZUNIONSTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/06.mp4" aria-label="Valkey Admin sending ZUNIONSTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZUNIONSTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/06.mp4)
 
@@ -241,7 +239,7 @@ ZRANGE ds:top:fortnight 0 2 REV WITHSCORES
 6) "245"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/07.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/07.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/07.mp4)
 
@@ -268,7 +266,7 @@ ZINTER 2 ds:top:week ds:top:lastweek AGGREGATE MAX WITHSCORES
 8) "310"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/08.gif" alt="Valkey Admin sending ZINTER and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/08.mp4" aria-label="Valkey Admin sending ZINTER and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZINTER in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/08.mp4)
 
@@ -289,7 +287,7 @@ ZDIFF 2 ds:top:week ds:top:lastweek
 2) "157336"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/09.gif" alt="Valkey Admin sending ZDIFF and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/09.mp4" aria-label="Valkey Admin sending ZDIFF and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZDIFF in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/09.mp4)
 
@@ -309,7 +307,7 @@ ZREMRANGEBYSCORE ds:top:fortnight -inf 160
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/10.gif" alt="Valkey Admin sending ZREMRANGEBYSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/10.mp4" aria-label="Valkey Admin sending ZREMRANGEBYSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZREMRANGEBYSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/10.mp4)
 
@@ -332,7 +330,7 @@ ZPOPMAX ds:top:week
 2) "310"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/11.gif" alt="Valkey Admin sending ZPOPMAX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/11.mp4" aria-label="Valkey Admin sending ZPOPMAX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZPOPMAX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/11.mp4)
 
@@ -355,7 +353,7 @@ ZPOPMIN ds:top:week 2
 4) "120"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/12.gif" alt="Valkey Admin sending ZPOPMIN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/12.mp4" aria-label="Valkey Admin sending ZPOPMIN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZPOPMIN in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/12.mp4)
 
@@ -377,7 +375,7 @@ ZADD ds:titles 0 "inception" 0 "interstellar" 0 "the dark knight" 0 "the matrix"
 (integer) 6
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/13.gif" alt="Valkey Admin sending ZADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/13.mp4" aria-label="Valkey Admin sending ZADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/13.mp4)
 
@@ -399,7 +397,7 @@ ZRANGE ds:titles "[the m" "(the n" BYLEX
 3) "the matrix revolutions"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/14.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/14.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/14.mp4)
 
@@ -419,7 +417,7 @@ ZLEXCOUNT ds:titles "[i" "(j"
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/15.gif" alt="Valkey Admin sending ZLEXCOUNT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/15.mp4" aria-label="Valkey Admin sending ZLEXCOUNT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZLEXCOUNT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/15.mp4)
 
@@ -441,7 +439,7 @@ ZCARD ds:top:fortnight
 (integer) 4
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/16.gif" alt="Valkey Admin sending ZCARD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/sorted-sets-combine/16.mp4" aria-label="Valkey Admin sending ZCARD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZCARD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/sorted-sets-combine/16.mp4)
 

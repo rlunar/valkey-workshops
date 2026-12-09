@@ -64,6 +64,9 @@ function sourceCommit() {
   }
 }
 
+// /static/x in a page is static/x in the source repository.
+const exists = (urlPath) => urlPath.startsWith('/static/') && fs.existsSync(path.join(SRC, urlPath.slice(1)));
+
 // --- 1. Pages -----------------------------------------------------------------
 
 const contentDir = path.join(SRC, 'content');
@@ -86,7 +89,7 @@ for (const moduleName of fs.readdirSync(contentDir).sort()) {
   const convert = (page, outDir) => {
     let body;
     try {
-      body = convertBody(page.body);
+      body = convertBody(page.body, { exists });
     } catch (error) {
       throw new Error(`${path.relative(SRC, page.file)}: ${error.message}`);
     }
@@ -101,7 +104,13 @@ for (const moduleName of fs.readdirSync(contentDir).sort()) {
   const hero = path.join(SRC, 'static/img/heroes', `${moduleName}.svg`);
   if (fs.existsSync(hero)) mod.hero = `/static/img/heroes/${moduleName}.svg`;
   const intro = top.body.split('\n').find((l) => l && !/^[!#:\[<|]/.test(l.trim()));
-  if (intro) mod.summary = intro.replace(/\*\*|__|`/g, '').trim();
+  if (intro) {
+    // Plain text: Markdown links become their text, emphasis and code marks go.
+    const text = intro.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|__|`/g, '').trim();
+    // First two sentences, so every card is about the same length.
+    // A sentence ends at . ! or ? followed by a space and a capital letter.
+    mod.summary = text.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, 2).join(' ');
+  }
 
   for (const lessonName of fs.readdirSync(moduleDir).sort()) {
     const lessonDir = path.join(moduleDir, lessonName);

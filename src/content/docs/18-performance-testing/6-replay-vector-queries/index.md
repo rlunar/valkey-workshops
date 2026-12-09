@@ -16,9 +16,7 @@ A "similar movies" panel sends a KNN query per page view. valkey-benchmark canno
 
 ## Diagram
 
-![replay_knn.py sends KNN 10 queries with real embeddings at 1, 8 and 32 concurrent queries and reports throughput and percentiles](/static/diagrams/lessons/18-performance-testing/replay-vector-queries.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-vector-queries).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-vector-queries" title="replay_knn.py sends KNN 10 queries with real embeddings at 1, 8 and 32 concurrent queries and reports throughput and percentiles" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/replay-vector-queries">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

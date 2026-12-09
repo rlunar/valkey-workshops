@@ -16,9 +16,7 @@ With several game servers behind a load balancer, each one has some of the playe
 
 ## Diagram
 
-![Once a second, the game server publishes the top 10 to game:{h1}:events; every subscribed server forwards it](/static/diagrams/lessons/07-leaderboards/live-updates.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates" title="Once a second, the game server publishes the top 10 to game:{h1}:events; every subscribed server forwards it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -231,7 +229,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/07-leaderboards/live-updates.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/live-updates.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/07-leaderboards/live-updates.mp4). Recorded with rrweb on the workshop instance.
 
@@ -272,7 +270,7 @@ PUBSUB NUMSUB game:{h1}:events
 2) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/live-updates/01.gif" alt="Valkey Admin sending PUBSUB and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/live-updates/01.mp4" aria-label="Valkey Admin sending PUBSUB and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBSUB in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/live-updates/01.mp4)
 
@@ -290,7 +288,7 @@ PUBLISH game:{h1}:events "{\"top\":[[\"human:you\",9999]]}"
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/07-leaderboards/live-updates/02.gif" alt="Valkey Admin sending PUBLISH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/07-leaderboards/live-updates/02.mp4" aria-label="Valkey Admin sending PUBLISH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PUBLISH in Valkey Admin as a video (MP4)](/static/recordings/lessons/07-leaderboards/live-updates/02.mp4)
 

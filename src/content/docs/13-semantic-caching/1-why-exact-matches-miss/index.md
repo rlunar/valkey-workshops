@@ -16,9 +16,7 @@ People rarely ask the same question the same way. "What is the weather today in 
 
 ## Diagram
 
-![Two wordings normalize to two strings with different SHA-256 digests, but their embedding vectors are close](/static/diagrams/lessons/13-semantic-caching/why-exact-matches-miss.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/why-exact-matches-miss).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/why-exact-matches-miss" title="Two wordings normalize to two strings with different SHA-256 digests, but their embedding vectors are close" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/why-exact-matches-miss">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

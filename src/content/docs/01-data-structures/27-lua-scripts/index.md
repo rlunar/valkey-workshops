@@ -16,9 +16,7 @@ The "one more stream?" check from the last lesson needs a read, a decision and t
 
 ## Diagram
 
-![The script checks streams-left, decrements it and adds the device in one step; the third device is refused](/static/diagrams/lessons/01-data-structures/lua-scripts.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts" title="The script checks streams-left, decrements it and adds the device in one step; the third device is refused" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -93,7 +91,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts.mp4). Recorded with rrweb on the workshop instance.
 
@@ -135,7 +133,7 @@ SET ds:account:42:streams-left 2
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/01.mp4)
 
@@ -155,7 +153,7 @@ DEL ds:account:42:devices
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/02.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/02.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/02.mp4)
 
@@ -179,7 +177,7 @@ EVAL "return {KEYS[1], ARGV[1], ARGV[2]}" 1 ds:k a b
 3) "b"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/03.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/03.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/03.mp4)
 
@@ -201,7 +199,7 @@ EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 the
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/04.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/04.mp4)
 
@@ -221,7 +219,7 @@ EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 the
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/05.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/05.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/05.mp4)
 
@@ -241,7 +239,7 @@ EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 the
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/06.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/06.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/06.mp4)
 
@@ -263,7 +261,7 @@ SCRIPT LOAD "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <
 "af9379b8543978edbcabec62e9e5f34f36902307"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/07.gif" alt="Valkey Admin sending SCRIPT and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/07.mp4" aria-label="Valkey Admin sending SCRIPT and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCRIPT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/07.mp4)
 
@@ -283,7 +281,7 @@ SET ds:account:42:streams-left 1
 OK
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/08.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/08.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/08.mp4)
 
@@ -303,7 +301,7 @@ DEL ds:account:42:devices
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/09.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/09.mp4" aria-label="Valkey Admin sending DEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/09.mp4)
 
@@ -323,7 +321,7 @@ EVALSHA af9379b8543978edbcabec62e9e5f34f36902307 2 ds:account:42:streams-left ds
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/10.gif" alt="Valkey Admin sending EVALSHA and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/10.mp4" aria-label="Valkey Admin sending EVALSHA and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVALSHA in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/10.mp4)
 
@@ -343,7 +341,7 @@ EVALSHA 0000000000000000000000000000000000000000 0
 (error) NOSCRIPT No matching script.
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/11.gif" alt="Valkey Admin sending EVALSHA and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/11.mp4" aria-label="Valkey Admin sending EVALSHA and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVALSHA in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/11.mp4)
 
@@ -365,7 +363,7 @@ SMEMBERS ds:account:42:devices
 1) "tv"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lua-scripts/12.gif" alt="Valkey Admin sending SMEMBERS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lua-scripts/12.mp4" aria-label="Valkey Admin sending SMEMBERS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SMEMBERS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/12.mp4)
 

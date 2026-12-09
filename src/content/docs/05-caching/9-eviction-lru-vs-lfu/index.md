@@ -16,9 +16,7 @@ A cache server has a fixed amount of memory. When it is full, Valkey must delete
 
 ## Diagram
 
-![Under maxmemory, allkeys-lru evicts the least recently used keys and allkeys-lfu the least frequently used ones](/static/diagrams/lessons/05-caching/eviction-lru-vs-lfu.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/eviction-lru-vs-lfu): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/eviction-lru-vs-lfu" title="Under maxmemory, allkeys-lru evicts the least recently used keys and allkeys-lfu the least frequently used ones" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/eviction-lru-vs-lfu">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -47,7 +45,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/eviction-lru-vs-lfu.mp4). Recorded with rrweb on the workshop instance.
 
@@ -90,7 +88,7 @@ CONFIG GET maxmemory
 2) "0"
 ```
 
-<img src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/01.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/01.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/01.mp4)
 
@@ -111,7 +109,7 @@ CONFIG GET maxmemory-policy
 2) "noeviction"
 ```
 
-<img src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/02.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/02.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/02.mp4)
 
@@ -323,7 +321,7 @@ CONFIG GET maxmemory-policy
 2) "noeviction"
 ```
 
-<img src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/03.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/03.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/eviction-lru-vs-lfu/03.mp4)
 

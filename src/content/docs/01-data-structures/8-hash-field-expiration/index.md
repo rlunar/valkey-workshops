@@ -16,9 +16,7 @@ A viewer rents several movies, each for 48 hours from the moment of rental. With
 
 ## Diagram
 
-![The rentals hash with a TTL column: one field expires while the others stay](/static/diagrams/lessons/01-data-structures/hash-field-expiration.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration" title="The rentals hash with a TTL column: one field expires while the others stay" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -93,7 +91,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration.mp4). Recorded with rrweb on the workshop instance.
 
@@ -135,7 +133,7 @@ HSETEX ds:user:42:rentals EX 172800 FIELDS 2 movie:603 HD movie:604 4K
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/01.gif" alt="Valkey Admin sending HSETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/01.mp4" aria-label="Valkey Admin sending HSETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/01.mp4)
 
@@ -155,7 +153,7 @@ HSET ds:user:42:rentals movie:605 SD
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/02.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/02.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/02.mp4)
 
@@ -177,7 +175,7 @@ HTTL ds:user:42:rentals FIELDS 3 movie:603 movie:604 movie:605
 3) (integer) -1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/03.gif" alt="Valkey Admin sending HTTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/03.mp4" aria-label="Valkey Admin sending HTTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HTTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/03.mp4)
 
@@ -199,7 +197,7 @@ HEXPIRE ds:user:42:rentals 60 FIELDS 1 movie:605
 1) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/04.gif" alt="Valkey Admin sending HEXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/04.mp4" aria-label="Valkey Admin sending HEXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HEXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/04.mp4)
 
@@ -219,7 +217,7 @@ HGETEX ds:user:42:rentals PERSIST FIELDS 1 movie:603
 1) "HD"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/05.gif" alt="Valkey Admin sending HGETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/05.mp4" aria-label="Valkey Admin sending HGETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/05.mp4)
 
@@ -239,7 +237,7 @@ HPEXPIRE ds:user:42:rentals 1 FIELDS 1 movie:604
 1) (integer) 1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/06.gif" alt="Valkey Admin sending HPEXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/06.mp4" aria-label="Valkey Admin sending HPEXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HPEXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/06.mp4)
 
@@ -262,7 +260,7 @@ HGETALL ds:user:42:rentals
 4) "SD"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/07.gif" alt="Valkey Admin sending HGETALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/07.mp4" aria-label="Valkey Admin sending HGETALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/07.mp4)
 
@@ -284,7 +282,7 @@ TTL ds:user:42:rentals
 (integer) -1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/08.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/08.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/08.mp4)
 
@@ -307,7 +305,7 @@ INFO keyspace
 db0:keys=…,expires=…,avg_ttl=…,keys_with_volatile_items=1
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/hash-field-expiration/09.gif" alt="Valkey Admin sending INFO and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/hash-field-expiration/09.mp4" aria-label="Valkey Admin sending INFO and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/hash-field-expiration/09.mp4)
 

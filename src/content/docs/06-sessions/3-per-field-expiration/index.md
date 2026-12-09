@@ -16,9 +16,7 @@ A session lives 30 minutes, but a CSRF token should change every 5 and a one-tim
 
 ## Diagram
 
-![HSETEX writes fields with their own TTL; HTTL reads it; HGETDEL reads a one-time code and deletes it](/static/diagrams/lessons/06-sessions/per-field-expiration.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration" title="HSETEX writes fields with their own TTL; HTTL reads it; HGETDEL reads a one-time code and deletes it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -86,7 +84,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration.mp4). Recorded with rrweb on the workshop instance.
 
@@ -128,7 +126,7 @@ HSETEX web:sess:{42}:a7f3 EX 300 FIELDS 1 csrf_token 9c1e7b
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/01.gif" alt="Valkey Admin sending HSETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/01.mp4" aria-label="Valkey Admin sending HSETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/01.mp4)
 
@@ -149,7 +147,7 @@ HTTL web:sess:{42}:a7f3 FIELDS 2 csrf_token name
 2) (integer) -1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/02.gif" alt="Valkey Admin sending HTTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/02.mp4" aria-label="Valkey Admin sending HTTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HTTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/02.mp4)
 
@@ -171,7 +169,7 @@ HGETEX web:sess:{42}:a7f3 EX 300 FIELDS 1 csrf_token
 1) "9c1e7b"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/03.gif" alt="Valkey Admin sending HGETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/03.mp4" aria-label="Valkey Admin sending HGETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/03.mp4)
 
@@ -193,7 +191,7 @@ HSETEX web:sess:{42}:a7f3 EX 120 FIELDS 2 otp 482913 otp_tries 0
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/04.gif" alt="Valkey Admin sending HSETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/04.mp4" aria-label="Valkey Admin sending HSETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/04.mp4)
 
@@ -213,7 +211,7 @@ HINCRBY web:sess:{42}:a7f3 otp_tries 1
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/05.gif" alt="Valkey Admin sending HINCRBY and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/05.mp4" aria-label="Valkey Admin sending HINCRBY and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HINCRBY in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/05.mp4)
 
@@ -233,7 +231,7 @@ HTTL web:sess:{42}:a7f3 FIELDS 1 otp_tries
 1) (integer) 120
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/06.gif" alt="Valkey Admin sending HTTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/06.mp4" aria-label="Valkey Admin sending HTTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HTTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/06.mp4)
 
@@ -255,7 +253,7 @@ HGETDEL web:sess:{42}:a7f3 FIELDS 1 otp
 1) "482913"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/07.gif" alt="Valkey Admin sending HGETDEL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/07.mp4" aria-label="Valkey Admin sending HGETDEL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETDEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/07.mp4)
 
@@ -275,7 +273,7 @@ HGET web:sess:{42}:a7f3 otp
 (nil)
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/08.gif" alt="Valkey Admin sending HGET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/08.mp4" aria-label="Valkey Admin sending HGET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/08.mp4)
 
@@ -297,7 +295,7 @@ HSET web:sess:{42}:a7f3 csrf_token 1f2a3b
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/09.gif" alt="Valkey Admin sending HSET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/09.mp4" aria-label="Valkey Admin sending HSET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/09.mp4)
 
@@ -317,7 +315,7 @@ HTTL web:sess:{42}:a7f3 FIELDS 1 csrf_token
 1) (integer) -1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/10.gif" alt="Valkey Admin sending HTTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/10.mp4" aria-label="Valkey Admin sending HTTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HTTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/10.mp4)
 
@@ -339,7 +337,7 @@ HSETEX web:sess:{42}:a7f3 EX 300 FIELDS 1 csrf_token 1f2a3b
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/per-field-expiration/11.gif" alt="Valkey Admin sending HSETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/per-field-expiration/11.mp4" aria-label="Valkey Admin sending HSETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HSETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/per-field-expiration/11.mp4)
 

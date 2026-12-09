@@ -16,9 +16,7 @@ Store locators, ride hailing and "flights from airports near you" all start with
 
 ## Diagram
 
-![Seven airports in a geo key; GEOSEARCH returns the three within 300 km of Seattle, nearest first](/static/diagrams/lessons/01-data-structures/geospatial.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/geospatial): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/geospatial" title="Seven airports in a geo key; GEOSEARCH returns the three within 300 km of Seattle, nearest first" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/geospatial">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -57,7 +55,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial.mp4). Recorded with rrweb on the workshop instance.
 
@@ -99,7 +97,7 @@ GEOADD ds:airports -122.3088 47.4502 SEA -122.3790 37.6213 SFO -118.4085 33.9416
 (integer) 7
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/01.gif" alt="Valkey Admin sending GEOADD and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/01.mp4" aria-label="Valkey Admin sending GEOADD and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOADD in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/01.mp4)
 
@@ -119,7 +117,7 @@ GEODIST ds:airports SEA PDX km
 "208.2229"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/02.gif" alt="Valkey Admin sending GEODIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/02.mp4" aria-label="Valkey Admin sending GEODIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEODIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/02.mp4)
 
@@ -146,7 +144,7 @@ GEOSEARCH ds:airports FROMLONLAT -122.3321 47.6062 BYRADIUS 300 km ASC WITHDIST
    2) "225.3135"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/03.gif" alt="Valkey Admin sending GEOSEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/03.mp4" aria-label="Valkey Admin sending GEOSEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOSEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/03.mp4)
 
@@ -171,7 +169,7 @@ GEOSEARCH ds:airports FROMMEMBER SFO BYRADIUS 1000 km ASC COUNT 2 WITHDIST
    2) "543.8160"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/04.gif" alt="Valkey Admin sending GEOSEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/04.mp4" aria-label="Valkey Admin sending GEOSEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOSEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/04.mp4)
 
@@ -193,7 +191,7 @@ GEOSEARCHSTORE ds:airports:near-sea ds:airports FROMMEMBER SEA BYRADIUS 300 km A
 (integer) 3
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/05.gif" alt="Valkey Admin sending GEOSEARCHSTORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/05.mp4" aria-label="Valkey Admin sending GEOSEARCHSTORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOSEARCHSTORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/05.mp4)
 
@@ -213,7 +211,7 @@ GEOSEARCH ds:airports FROMMEMBER SEA BYRADIUS 300 km ASC COUNT 1 ANY
 1) "PDX"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/06.gif" alt="Valkey Admin sending GEOSEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/06.mp4" aria-label="Valkey Admin sending GEOSEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOSEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/06.mp4)
 
@@ -234,7 +232,7 @@ GEOHASH ds:airports SEA PDX
 2) "c20g65pjrj0"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/07.gif" alt="Valkey Admin sending GEOHASH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/07.mp4" aria-label="Valkey Admin sending GEOHASH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOHASH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/07.mp4)
 
@@ -256,7 +254,7 @@ TYPE ds:airports
 zset
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/08.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/08.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/08.mp4)
 
@@ -276,7 +274,7 @@ ZSCORE ds:airports SEA
 "1558494491917086"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/09.gif" alt="Valkey Admin sending ZSCORE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/09.mp4" aria-label="Valkey Admin sending ZSCORE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZSCORE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/09.mp4)
 
@@ -299,7 +297,7 @@ GEOPOS ds:airports SEA
    2) "47.45019935620544516"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/geospatial/10.gif" alt="Valkey Admin sending GEOPOS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/geospatial/10.mp4" aria-label="Valkey Admin sending GEOPOS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GEOPOS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/geospatial/10.mp4)
 

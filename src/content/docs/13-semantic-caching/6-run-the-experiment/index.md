@@ -16,9 +16,7 @@ Before a launch, the team replays a few real questions and their rewordings agai
 
 ## Diagram
 
-![Wording A misses; wording B is a semantic hit and is promoted; wording B again is an exact hit](/static/diagrams/lessons/13-semantic-caching/run-the-experiment.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment" title="Wording A misses; wording B is a semantic hit and is promoted; wording B again is an exact hit" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -239,7 +237,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment.mp4). Recorded with rrweb on the workshop instance.
 
@@ -281,7 +279,7 @@ SCAN 0 MATCH genai-weather:v3:prompt:* COUNT 10000
    2) "genai-weather:v3:prompt:4d9e29ff1569a9387524de65dee31e34f673ad4cfb9e3938375e7302db09e8ef"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment/01.mp4)
 
@@ -302,7 +300,7 @@ SCAN 0 MATCH genai-weather:v3:embedding:* COUNT 10000
 2) 1) "genai-weather:v3:embedding:c4c0668e3f30694d5f1ccc319dcb57a4cf975409bc39ffc2f0ccdac599a6aa48"
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/02.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/02.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment/02.mp4)
 
@@ -376,7 +374,7 @@ EVAL "local n, c = 0, '0' repeat local r = server.call('SCAN', c, 'MATCH', ARGV[
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/03.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/03.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment/03.mp4)
 
@@ -396,7 +394,7 @@ FT.DROPINDEX genai_weather_interpreted_prompts_v3
 OK
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/04.gif" alt="Valkey Admin sending FT.DROPINDEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/04.mp4" aria-label="Valkey Admin sending FT.DROPINDEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.DROPINDEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment/04.mp4)
 
@@ -417,7 +415,7 @@ SCAN 0 MATCH genai-weather:v3:* COUNT 10000
 2) (empty array)
 ```
 
-<img src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/05.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/13-semantic-caching/run-the-experiment/05.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/13-semantic-caching/run-the-experiment/05.mp4)
 

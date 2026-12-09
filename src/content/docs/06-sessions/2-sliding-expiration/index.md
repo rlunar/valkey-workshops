@@ -16,9 +16,7 @@ Users expect to stay signed in while they click around and to be signed out afte
 
 ## Diagram
 
-![Each request resets the session's TTL to 30 minutes; a session that already expired is not recreated](/static/diagrams/lessons/06-sessions/sliding-expiration.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration" title="Each request resets the session's TTL to 30 minutes; a session that already expired is not recreated" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -86,7 +84,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration.mp4). Recorded with rrweb on the workshop instance.
 
@@ -139,7 +137,7 @@ HGETALL web:sess:{42}:a7f3
 12) "2"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/01.gif" alt="Valkey Admin sending HGETALL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/01.mp4" aria-label="Valkey Admin sending HGETALL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch HGETALL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/01.mp4)
 
@@ -159,7 +157,7 @@ EXPIRE web:sess:{42}:a7f3 1800
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/02.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/02.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/02.mp4)
 
@@ -181,7 +179,7 @@ EXPIRE web:sess:{42}:a7f3 3600 GT
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/03.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/03.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/03.mp4)
 
@@ -201,7 +199,7 @@ EXPIRE web:sess:{42}:a7f3 600 GT
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/04.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/04.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/04.mp4)
 
@@ -221,7 +219,7 @@ EXPIRE web:sess:{42}:a7f3 600 LT
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/05.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/05.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/05.mp4)
 
@@ -241,7 +239,7 @@ TTL web:sess:{42}:a7f3
 (integer) 600
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/06.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/06.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/06.mp4)
 
@@ -263,7 +261,7 @@ EXPIRE web:sess:{42}:gone 1800
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/07.gif" alt="Valkey Admin sending EXPIRE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/07.mp4" aria-label="Valkey Admin sending EXPIRE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXPIRE in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/07.mp4)
 
@@ -285,7 +283,7 @@ SET web:sess:{42}:json "{\"user_id\": 42}" EX 1800
 OK
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/08.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/08.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/08.mp4)
 
@@ -305,7 +303,7 @@ GETEX web:sess:{42}:json EX 1800
 "{\"user_id\": 42}"
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/09.gif" alt="Valkey Admin sending GETEX and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/09.mp4" aria-label="Valkey Admin sending GETEX and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GETEX in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/09.mp4)
 
@@ -327,7 +325,7 @@ TTL web:sess:{42}:json
 (integer) 1800
 ```
 
-<img src="/static/recordings/lessons/06-sessions/sliding-expiration/10.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/06-sessions/sliding-expiration/10.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/06-sessions/sliding-expiration/10.mp4)
 

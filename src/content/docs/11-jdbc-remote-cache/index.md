@@ -12,9 +12,7 @@ A Java service with hundreds of queries cannot get a cache-aside call at every c
 
 ## Architecture
 
-![A Java service sends SQL through the JDBC Wrapper; hinted queries are answered from valkey-cache on a hit and from MariaDB on a miss](/static/diagrams/lessons/11-jdbc-remote-cache/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/architecture" title="A Java service sends SQL through the JDBC Wrapper; hinted queries are answered from valkey-cache on a hit and from MariaDB on a miss" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

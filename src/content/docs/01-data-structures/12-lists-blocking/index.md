@@ -16,9 +16,7 @@ Encoding workers wait for uploads. Polling an empty list every 100 ms wastes tho
 
 ## Diagram
 
-![An encode queue and an in-progress list; BLMOVE moves 604 from one to the other](/static/diagrams/lessons/01-data-structures/lists-blocking.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking" title="An encode queue and an in-progress list; BLMOVE moves 604 from one to the other" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -78,7 +76,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking.mp4). Recorded with rrweb on the workshop instance.
 
@@ -120,7 +118,7 @@ RPUSH ds:jobs:encode 603 604
 (integer) 2
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/01.gif" alt="Valkey Admin sending RPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/01.mp4" aria-label="Valkey Admin sending RPUSH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch RPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/01.mp4)
 
@@ -141,7 +139,7 @@ BLPOP ds:jobs:encode 2
 2) "603"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/02.gif" alt="Valkey Admin sending BLPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/02.mp4" aria-label="Valkey Admin sending BLPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BLPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/02.mp4)
 
@@ -163,7 +161,7 @@ BLMOVE ds:jobs:encode ds:jobs:encoding RIGHT LEFT 2
 "604"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/03.gif" alt="Valkey Admin sending BLMOVE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/03.mp4" aria-label="Valkey Admin sending BLMOVE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BLMOVE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/03.mp4)
 
@@ -186,7 +184,7 @@ LMPOP 2 ds:jobs:encode ds:jobs:encoding LEFT COUNT 5
 2) 1) "604"
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/04.gif" alt="Valkey Admin sending LMPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/04.mp4" aria-label="Valkey Admin sending LMPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch LMPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/04.mp4)
 
@@ -209,7 +207,7 @@ BLPOP ds:jobs:encode 2
 (2.01s)
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/05.gif" alt="Valkey Admin sending BLPOP and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/05.mp4" aria-label="Valkey Admin sending BLPOP and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch BLPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/05.mp4)
 
@@ -231,7 +229,7 @@ EXISTS ds:jobs:encode ds:jobs:encoding
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/01-data-structures/lists-blocking/06.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/01-data-structures/lists-blocking/06.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/06.mp4)
 

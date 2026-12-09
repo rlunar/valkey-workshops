@@ -16,9 +16,7 @@ When a popular key expires, hundreds of requests miss at the same moment and all
 
 ## Diagram
 
-![SET lock NX PX gives the lock to one caller; the others retry with backoff and read the cache once the owner has written it](/static/diagrams/lessons/05-caching/stampede-prevention-with-locks.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks" title="SET lock NX PX gives the lock to one caller; the others retry with backoff and read the cache once the owner has written it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -77,7 +75,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks.mp4). Recorded with rrweb on the workshop instance.
 
@@ -119,7 +117,7 @@ SET baseline:attendee:lock:weather:us:90001 worker-1 NX PX 30000
 OK
 ```
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/01.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks/01.mp4)
 
@@ -139,7 +137,7 @@ SET baseline:attendee:lock:weather:us:90001 worker-2 NX PX 30000
 (nil)
 ```
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/02.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/02.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks/02.mp4)
 
@@ -161,7 +159,7 @@ GET baseline:attendee:lock:weather:us:90001
 "worker-1"
 ```
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks/03.mp4)
 
@@ -183,7 +181,7 @@ EVAL "if server.call('GET', KEYS[1]) == ARGV[1] then return server.call('DEL', K
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/04.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks/04.mp4)
 
@@ -410,7 +408,7 @@ EXISTS baseline:attendee:lock:weather:us:90001
 (integer) 0
 ```
 
-<img src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/05.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/05-caching/stampede-prevention-with-locks/05.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/05-caching/stampede-prevention-with-locks/05.mp4)
 

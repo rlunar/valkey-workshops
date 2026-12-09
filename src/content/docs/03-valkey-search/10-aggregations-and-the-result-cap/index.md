@@ -16,9 +16,7 @@ Product teams ask catalog-wide questions: which genres get the best ratings, wha
 
 ## Diagram
 
-![FT.AGGREGATE groups the matching watch documents and reduces each group; queries without vectors fetch at most 100,000 documents](/static/diagrams/lessons/03-valkey-search/aggregations-and-the-result-cap.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap): one step per command in this lesson.
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap" title="FT.AGGREGATE groups the matching watch documents and reduces each group; queries without vectors fetch at most 100,000 documents" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -81,7 +79,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap.mp4). Recorded with rrweb on the workshop instance.
 
@@ -144,7 +142,7 @@ FT.AGGREGATE idx:watch "@rating:[5 5]" GROUPBY 1 @primary_genre REDUCE COUNT 0 A
    4) "12496"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/01.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/01.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/01.mp4)
 
@@ -166,7 +164,7 @@ FT.SEARCH idx:watch "@rating:[5 5]" LIMIT 0 0
 1) (integer) 100000
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/02.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/02.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/02.mp4)
 
@@ -187,7 +185,7 @@ CONFIG GET search.max-nonvector-search-results-fetched
 2) "100000"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/03.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/03.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/03.mp4)
 
@@ -211,7 +209,7 @@ CONFIG SET search.max-nonvector-search-results-fetched 10000000
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/04.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/04.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/04.mp4)
 
@@ -231,7 +229,7 @@ FT.SEARCH idx:watch "@rating:[5 5]" LIMIT 0 0
 1) (integer) 328042
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/05.gif" alt="Valkey Admin sending FT.SEARCH and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/05.mp4" aria-label="Valkey Admin sending FT.SEARCH and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.SEARCH in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/05.mp4)
 
@@ -264,7 +262,7 @@ FT.AGGREGATE idx:watch "@rating:[5 5]" GROUPBY 1 @primary_genre REDUCE COUNT 0 A
 (0.85s)
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/06.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/06.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/06.mp4)
 
@@ -305,7 +303,7 @@ FT.AGGREGATE idx:watch "@rating:[5 5]" GROUPBY 1 @genres_tags REDUCE COUNT 0 AS 
 (0.86s)
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/07.gif" alt="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/07.mp4" aria-label="Valkey Admin sending FT.AGGREGATE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch FT.AGGREGATE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/07.mp4)
 
@@ -338,7 +336,7 @@ ZRANGE movies:watch_count 0 4 REV WITHSCORES
 10) "1328"
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/08.gif" alt="Valkey Admin sending ZRANGE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/08.mp4" aria-label="Valkey Admin sending ZRANGE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch ZRANGE in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/08.mp4)
 
@@ -365,7 +363,7 @@ CONFIG SET search.max-nonvector-search-results-fetched 100000
 OK
 ```
 
-<img src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/09.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/09.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/03-valkey-search/aggregations-and-the-result-cap/09.mp4)
 

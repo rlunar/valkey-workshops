@@ -16,9 +16,7 @@ A travel app's assistant answers "What is the weather today in Buenos Aires?" th
 
 ## Diagram
 
-![A question goes to the weather service, which normalizes it, calls Open-Meteo and writes the answer, every time](/static/diagrams/lessons/12-prompt-caching/the-assistant-and-its-cost.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/the-assistant-and-its-cost).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/the-assistant-and-its-cost" title="A question goes to the weather service, which normalizes it, calls Open-Meteo and writes the answer, every time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/the-assistant-and-its-cost">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

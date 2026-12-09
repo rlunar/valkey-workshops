@@ -16,9 +16,7 @@ Weather data changes every few minutes, and popular cities are asked about all d
 
 ## Diagram
 
-![The provider reads the forecast from Valkey JSON; on a miss it calls Open-Meteo and stores the document with a 10-minute TTL](/static/diagrams/lessons/12-prompt-caching/fetch-and-interpret.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret" title="The provider reads the forecast from Valkey JSON; on a miss it calls Open-Meteo and stores the document with a 10-minute TTL" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -762,7 +760,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/12-prompt-caching/fetch-and-interpret.mp4). Recorded with rrweb on the workshop instance.
 
@@ -803,7 +801,7 @@ SCAN 0 MATCH openmeteo:v1:* COUNT 10000
 2) 1) "openmeteo:v1:cache:v1:response:forecast:location:{-34.6037,-58.3816}:query:63bbb1a8b37f72a63cf575537d41c01de5174edf4bdf0dccb01a48f3f6fce29f"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/01.gif" alt="Valkey Admin sending SCAN and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SCAN in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/01.mp4)
 
@@ -825,7 +823,7 @@ EVAL "local k = server.call('SCAN', '0', 'MATCH', ARGV[1], 'COUNT', 10000)[2][1]
 3) "{\"$.schema_version\":[1],\"$.payload.daily.time\":[[1795921200]]}"
 ```
 
-<img src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/02.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/02.mp4" aria-label="Valkey Admin sending EVAL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/12-prompt-caching/fetch-and-interpret/02.mp4)
 

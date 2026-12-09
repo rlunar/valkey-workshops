@@ -16,9 +16,7 @@ A service gets 60,000 requests per second from one client and adds servers to gr
 
 ## Diagram
 
-![One client waits a round trip per command; more clients or a pipeline keep the server busy; I/O threads take the network work off the main thread](/static/diagrams/lessons/18-performance-testing/clients-pipelining-and-threads.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/clients-pipelining-and-threads).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/clients-pipelining-and-threads" title="One client waits a round trip per command; more clients or a pipeline keep the server busy; I/O threads take the network work off the main thread" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/clients-pipelining-and-threads">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -187,7 +185,7 @@ In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the 
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads.mp4). Recorded with rrweb on the workshop instance.
 
@@ -228,7 +226,7 @@ CONFIG GET io-threads
 2) "1"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/01.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/01.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/01.mp4)
 
@@ -276,7 +274,7 @@ CONFIG SET io-threads 4
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/02.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/02.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/02.mp4)
 
@@ -326,7 +324,7 @@ CONFIG SET io-threads 1
 OK
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/03.gif" alt="Valkey Admin sending CONFIG SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/03.mp4" aria-label="Valkey Admin sending CONFIG SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/03.mp4)
 
@@ -347,7 +345,7 @@ CONFIG GET io-threads
 2) "1"
 ```
 
-<img src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/04.gif" alt="Valkey Admin sending CONFIG GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/04.mp4" aria-label="Valkey Admin sending CONFIG GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch CONFIG GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/18-performance-testing/clients-pipelining-and-threads/04.mp4)
 

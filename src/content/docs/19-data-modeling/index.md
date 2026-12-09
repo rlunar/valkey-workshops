@@ -12,9 +12,7 @@ Valkey answers a question with a key, a set, a sorted set, or a query over an in
 
 ## Architecture
 
-![The service writes hashes, answers fixed questions from sets and sorted sets, and open questions from Search indexes over the same hashes](/static/diagrams/lessons/19-data-modeling/architecture.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/architecture)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/architecture" title="The service writes hashes, answers fixed questions from sets and sorted sets, and open questions from Search indexes over the same hashes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/19-data-modeling/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 

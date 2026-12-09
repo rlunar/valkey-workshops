@@ -16,9 +16,7 @@ Engineers keep a GUI and a CLI connected to the same Valkey server: the GUI to b
 
 ## Diagram
 
-![Valkey Admin in the browser and valkey-cli in the terminal reach the same Valkey Bundle server on 127.0.0.1:16379](/static/diagrams/lessons/00-getting-started/connect-to-valkey.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/00-getting-started/connect-to-valkey)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/connect-to-valkey" title="Valkey Admin in the browser and valkey-cli in the terminal reach the same Valkey Bundle server on 127.0.0.1:16379" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/connect-to-valkey">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -76,7 +74,7 @@ Choose **Connect**. Valkey Admin stores the connection in this browser, so later
 
 <details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey.mp4" aria-label="Valkey Admin Send Command running each command of this lesson in order" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch it as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey.mp4). Recorded with rrweb on the workshop instance.
 
@@ -118,7 +116,7 @@ PING
 PONG
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/01.gif" alt="Valkey Admin sending PING and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/01.mp4" aria-label="Valkey Admin sending PING and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch PING in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/01.mp4)
 
@@ -136,7 +134,7 @@ SET greeting "hello, valkey"
 OK
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/02.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/02.mp4" aria-label="Valkey Admin sending SET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/02.mp4)
 
@@ -154,7 +152,7 @@ GET greeting
 "hello, valkey"
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/03.gif" alt="Valkey Admin sending GET and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch GET in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/03.mp4)
 
@@ -172,7 +170,7 @@ TYPE greeting
 string
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/04.gif" alt="Valkey Admin sending TYPE and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/04.mp4" aria-label="Valkey Admin sending TYPE and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TYPE in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/04.mp4)
 
@@ -190,7 +188,7 @@ TTL greeting
 (integer) -1
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/05.gif" alt="Valkey Admin sending TTL and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/05.mp4" aria-label="Valkey Admin sending TTL and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch TTL in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/05.mp4)
 
@@ -223,7 +221,7 @@ tcp_port:6379
 …
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/06.gif" alt="Valkey Admin sending INFO server and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/06.mp4" aria-label="Valkey Admin sending INFO server and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch INFO server in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/06.mp4)
 
@@ -257,7 +255,7 @@ MODULE LIST
    …
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/07.gif" alt="Valkey Admin sending MODULE LIST and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/07.mp4" aria-label="Valkey Admin sending MODULE LIST and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch MODULE LIST in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/07.mp4)
 
@@ -279,7 +277,7 @@ EXISTS greeting
 (integer) 1
 ```
 
-<img src="/static/recordings/lessons/00-getting-started/connect-to-valkey/08.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+<video class="vk-video" src="/static/recordings/lessons/00-getting-started/connect-to-valkey/08.mp4" aria-label="Valkey Admin sending EXISTS and showing the response" width="800" muted loop playsinline controls preload="none"></video>
 
 [Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/00-getting-started/connect-to-valkey/08.mp4)
 

@@ -16,9 +16,7 @@ Before a team runs Valkey on a shared Kubernetes platform, it tries the manifest
 
 ## Diagram
 
-![kind runs a Kubernetes node as a Docker container; kubectl and Headlamp talk to its API server](/static/diagrams/lessons/15-valkey-on-kubernetes/create-the-cluster.svg)
-
-[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/create-the-cluster).
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/create-the-cluster" title="kind runs a Kubernetes node as a Docker container; kubectl and Headlamp talk to its API server" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/create-the-cluster">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
