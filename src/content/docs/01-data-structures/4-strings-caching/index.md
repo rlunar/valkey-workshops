@@ -45,9 +45,7 @@ flowchart TD
 
 **In time order**
 
-![Each GETEX read pushes the cache entry's expiry out again, so a page that keeps being read stays cached](/static/diagrams/lessons/01-data-structures/strings-caching-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching-sequence" title="Each GETEX read pushes the cache entry's expiry out again, so a page that keeps being read stays cached" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![One miss seeds the cache; a reworded question hits it by meaning, then by exact key](/static/diagrams/lessons/13-semantic-caching/run-the-experiment-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment-sequence" title="One miss seeds the cache; a reworded question hits it by meaning, then by exact key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/run-the-experiment-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

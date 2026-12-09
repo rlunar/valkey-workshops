@@ -31,9 +31,7 @@ flowchart TD
 
 **In time order**
 
-![A reader refreshes the key a few seconds early; nobody sees it expire](/static/diagrams/lessons/05-caching/early-refresh-with-xfetch-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch-sequence" title="A reader refreshes the key a few seconds early; nobody sees it expire" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/early-refresh-with-xfetch-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

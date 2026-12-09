@@ -37,9 +37,7 @@ flowchart TD
 
 **In time order**
 
-![A blocked pop waits on the server and returns as soon as a job is pushed, or nil when the timeout ends](/static/diagrams/lessons/01-data-structures/lists-blocking-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking-sequence" title="A blocked pop waits on the server and returns as soon as a job is pushed, or nil when the timeout ends" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

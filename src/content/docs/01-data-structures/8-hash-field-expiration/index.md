@@ -43,9 +43,7 @@ flowchart TD
 
 **In time order**
 
-![Each field of the rentals hash has its own expiry; expired fields disappear while the hash and the other fields stay](/static/diagrams/lessons/01-data-structures/hash-field-expiration-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration-sequence" title="Each field of the rentals hash has its own expiry; expired fields disappear while the hash and the other fields stay" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

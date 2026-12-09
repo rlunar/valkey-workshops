@@ -59,9 +59,7 @@ flowchart TD
 
 **In time order**
 
-![XADD appends entries in ID order; readers read ranges by ID or time without removing them; trimming keeps a window](/static/diagrams/lessons/01-data-structures/streams-append-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append-sequence" title="XADD appends entries in ID order; readers read ranges by ID or time without removing them; trimming keeps a window" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

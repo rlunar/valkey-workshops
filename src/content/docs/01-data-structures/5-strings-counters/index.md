@@ -47,9 +47,7 @@ flowchart TD
 
 **In time order**
 
-![SET NX EX gives the lock to one worker; if that worker crashes, the TTL frees the lock for the next one](/static/diagrams/lessons/01-data-structures/strings-counters-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters-sequence" title="SET NX EX gives the lock to one worker; if that worker crashes, the TTL frees the lock for the next one" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 
@@ -117,11 +115,13 @@ Paste one command at a time at the prompt.
 
 2. Count views. `INCR` adds 1, `INCRBY` adds any integer, `DECR` subtracts 1:
 
+The key does not exist yet. `INCR` treats a missing key as 0, adds 1 and creates it, so a counter needs no setup. Valkey stores the result as a 64-bit integer (encoding `int`), not as text, which is why adding to it is cheap.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: INCR on a missing key starts at 0 and adds 1](/static/diagrams/lessons/01-data-structures/strings-counters/step-01.svg)
+![What INCR does: INCR on a missing key starts at 0, adds 1 and creates the key](/static/diagrams/lessons/01-data-structures/strings-counters/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -137,11 +137,13 @@ INCR ds:views:movie:603
 
 </details>
 
+Run it again. Valkey reads the number, adds 1 and writes it back as one command, and it runs one command at a time. Two servers counting the same play at the same moment therefore never lose an increment, and neither needs a `GET` first.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: INCR adds 1 to the stored integer](/static/diagrams/lessons/01-data-structures/strings-counters/step-02.svg)
+![What INCR does: INCR adds 1 to the stored integer: read, add and write in one step](/static/diagrams/lessons/01-data-structures/strings-counters/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -156,6 +158,8 @@ INCR ds:views:movie:603
 [Watch INCR in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters&step=2)
 
 </details>
+
+`INCRBY` adds any whole number in the same single step, for example ten plays that a player reports in one batch. A negative argument subtracts.
 
 ```bash
 INCRBY ds:views:movie:603 10
@@ -177,11 +181,13 @@ INCRBY ds:views:movie:603 10
 
 </details>
 
+`DECR` subtracts 1, for example to undo a play counted twice. Valkey does not stop at zero: a counter can go negative, so check the reply when that matters.
+
 ```bash
 DECR ds:views:movie:603
 ```
 
-![What DECR does: DECR subtracts 1](/static/diagrams/lessons/01-data-structures/strings-counters/step-04.svg)
+![What DECR does: DECR subtracts 1; a counter may go below 0](/static/diagrams/lessons/01-data-structures/strings-counters/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -199,11 +205,13 @@ DECR ds:views:movie:603
 
 3. Add decimal ratings with `INCRBYFLOAT`:
 
+Start a rating total at 0. To Valkey a number is a string it can parse, so `SET` and `INCR` work on the same key. `0` is a whole number, so it is stored as an integer.
+
 ```bash
 SET ds:rating:sum:603 0
 ```
 
-![What SET does: A rating sum](/static/diagrams/lessons/01-data-structures/strings-counters/step-05.svg)
+![What SET does: SET 0 starts a rating sum; a number is still a string to Valkey](/static/diagrams/lessons/01-data-structures/strings-counters/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -218,6 +226,8 @@ OK
 [Watch SET in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters&step=5)
 
 </details>
+
+`INCRBYFLOAT` adds a decimal. The result cannot stay an integer, so Valkey stores it as text, and the reply is quoted. Each call parses that text, adds and writes new text.
 
 ```bash
 INCRBYFLOAT ds:rating:sum:603 4.5
@@ -239,11 +249,13 @@ INCRBYFLOAT ds:rating:sum:603 4.5
 
 </details>
 
+A second rating: 4.5 + 3.75 = 8.25. Decimals add rounding error over many calls; for money or stars, count whole units (cents, tenths of a star) with `INCRBY` instead.
+
 ```bash
 INCRBYFLOAT ds:rating:sum:603 3.75
 ```
 
-![What INCRBYFLOAT does: Another rating](/static/diagrams/lessons/01-data-structures/strings-counters/step-07.svg)
+![What INCRBYFLOAT does: Another rating: 4.5 + 3.75 = 8.25](/static/diagrams/lessons/01-data-structures/strings-counters/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -261,11 +273,13 @@ INCRBYFLOAT ds:rating:sum:603 3.75
 
 4. Take a lock that expires on its own after 30 seconds:
 
+Take the lock for encoding movie 603. `NX` writes only if the key is missing, and `EX 30` gives it a 30-second TTL in the same command. `OK` means worker-1 owns the lock; if worker-1 crashes, Valkey deletes the key when the TTL reaches 0, so the job is never blocked for good. The diagram counts the TTL down in real time.
+
 ```bash
 SET ds:lock:encode:603 worker-1 NX EX 30
 ```
 
-![What SET NX does: NX: write only if the key does not exist; worker-1 gets the lock](/static/diagrams/lessons/01-data-structures/strings-counters/step-08.svg)
+![What SET NX does: NX writes only if the key is missing: worker-1 gets the lock, and EX 30 starts its countdown](/static/diagrams/lessons/01-data-structures/strings-counters/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -281,11 +295,13 @@ OK
 
 </details>
 
+A second worker asks for the same lock. The key exists, so `NX` refuses: nothing is written, the TTL keeps running, and the reply is `(nil)`. worker-2 must not start the encoding job.
+
 ```bash
 SET ds:lock:encode:603 worker-2 NX EX 30
 ```
 
-![What the second SET NX does: The key exists, so worker-2 gets nil and no lock](/static/diagrams/lessons/01-data-structures/strings-counters/step-09.svg)
+![What the second SET NX does: The key exists, so NX refuses: worker-2 gets nil, and the lock keeps its owner and TTL](/static/diagrams/lessons/01-data-structures/strings-counters/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -301,11 +317,13 @@ SET ds:lock:encode:603 worker-2 NX EX 30
 
 </details>
 
+worker-1 has finished. `GETDEL` returns the value and deletes the key in one step, so worker-1 sees that it still owned the lock as it frees it. The next upload can take the lock straight away.
+
 ```bash
 GETDEL ds:lock:encode:603
 ```
 
-![What GETDEL does: GETDEL returns the owner and releases the lock in one step](/static/diagrams/lessons/01-data-structures/strings-counters/step-10.svg)
+![What GETDEL does: GETDEL returns the owner and deletes the key in one step: the lock is free](/static/diagrams/lessons/01-data-structures/strings-counters/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

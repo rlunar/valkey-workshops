@@ -41,9 +41,7 @@ flowchart TD
 
 **In time order**
 
-![Sign-in creates the hash and its TTL; field updates leave the TTL alone; 30 idle minutes end it](/static/diagrams/lessons/06-sessions/sessions-as-hashes-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes-sequence" title="Sign-in creates the hash and its TTL; field updates leave the TTL alone; 30 idle minutes end it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sessions-as-hashes-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

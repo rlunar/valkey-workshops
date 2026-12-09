@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![Same question twice, then in other units](/static/diagrams/lessons/12-prompt-caching/measure-the-hit-rate-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/measure-the-hit-rate-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/measure-the-hit-rate-sequence" title="Same question twice, then in other units" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/measure-the-hit-rate-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

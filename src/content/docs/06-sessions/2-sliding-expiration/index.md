@@ -45,9 +45,7 @@ flowchart TD
 
 **In time order**
 
-![Activity keeps sliding the deadline; 30 minutes without a request end the session](/static/diagrams/lessons/06-sessions/sliding-expiration-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration-sequence" title="Activity keeps sliding the deadline; 30 minutes without a request end the session" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sliding-expiration-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

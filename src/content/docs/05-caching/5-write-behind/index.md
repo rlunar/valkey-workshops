@@ -33,9 +33,7 @@ flowchart TD
 
 **In time order**
 
-![Between the RPUSH and the worker, the cache is newer than the database](/static/diagrams/lessons/05-caching/write-behind-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind-sequence" title="Between the RPUSH and the worker, the cache is newer than the database" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

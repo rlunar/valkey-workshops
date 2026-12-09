@@ -59,9 +59,7 @@ flowchart TD
 
 **In time order**
 
-![WATCH marks the key; another client's change before EXEC makes EXEC return nil, so the app retries](/static/diagrams/lessons/01-data-structures/optimistic-locking-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking-sequence" title="WATCH marks the key; another client's change before EXEC makes EXEC return nil, so the app retries" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/optimistic-locking-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -43,9 +43,7 @@ flowchart TD
 
 **In time order**
 
-![The database changes behind the cache; deleting the key ends the staleness](/static/diagrams/lessons/05-caching/invalidation-and-consistency-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/invalidation-and-consistency-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/invalidation-and-consistency-sequence" title="The database changes behind the cache; deleting the key ends the staleness" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/invalidation-and-consistency-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

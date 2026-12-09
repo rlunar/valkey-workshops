@@ -37,9 +37,7 @@ flowchart TD
 
 **In time order**
 
-![worker-1 takes the lock and rebuilds; worker-2 waits and then reads the new value](/static/diagrams/lessons/05-caching/stampede-prevention-with-locks-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks-sequence" title="worker-1 takes the lock and rebuilds; worker-2 waits and then reads the new value" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/stampede-prevention-with-locks-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

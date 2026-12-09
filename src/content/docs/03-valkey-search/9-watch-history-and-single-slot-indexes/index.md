@@ -41,9 +41,7 @@ flowchart TD
 
 **In time order**
 
-![HSET updates the index before it replies, so the next query sees the watch](/static/diagrams/lessons/03-valkey-search/watch-history-and-single-slot-indexes-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes-sequence" title="HSET updates the index before it replies, so the next query sees the watch" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/watch-history-and-single-slot-indexes-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -33,9 +33,7 @@ flowchart TD
 
 **In time order**
 
-![Sending commands one at a time costs one round trip each; a pipeline sends many in one round trip but other clients can still run in between; an atomic batch (MULTI … EXEC) is one round trip with nothing in between](/static/diagrams/lessons/01-data-structures/batch-commands-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands-sequence" title="Sending commands one at a time costs one round trip each; a pipeline sends many in one round trip but other clients can still run in between; an atomic batch (MULTI … EXEC) is one round trip with nothing in between" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

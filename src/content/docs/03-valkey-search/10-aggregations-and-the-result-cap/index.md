@@ -43,9 +43,7 @@ flowchart TD
 
 **In time order**
 
-![While one FT.AGGREGATE reads millions of documents, a PING from another client waits](/static/diagrams/lessons/03-valkey-search/aggregations-and-the-result-cap-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap-sequence" title="While one FT.AGGREGATE reads millions of documents, a PING from another client waits" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/aggregations-and-the-result-cap-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

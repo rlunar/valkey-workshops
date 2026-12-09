@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![The GET is fast; its wait is not](/static/diagrams/lessons/18-performance-testing/latency-percentiles-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles-sequence" title="The GET is fast; its wait is not" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/18-performance-testing/latency-percentiles-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

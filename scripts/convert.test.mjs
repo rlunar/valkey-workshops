@@ -77,3 +77,12 @@ test('the animated diagram replaces its own poster', () => {
   assert.match(out, /<iframe src="\/static\/diagrams\/kit\/index.html\?scene=lessons\/01\/keys" title="Keys and TTL" loading="lazy"><\/iframe>/);
   assert.match(out, /on its own page<\/a> \(one step per command\)<\/figcaption>/);
 });
+
+test('the animated sequence diagram is embedded too', () => {
+  const src = [
+    '![In time order](/static/diagrams/lessons/01/keys-sequence.svg)',
+    '',
+    '[Open the animated sequence diagram](:param{key=webAssetsUrl}diagrams/kit/index.html?scene=lessons/01/keys-sequence)',
+  ].join('\n');
+  assert.match(convertBody(src), /<iframe src="\/static\/diagrams\/kit\/index.html\?scene=lessons\/01\/keys-sequence" title="In time order"/);
+});

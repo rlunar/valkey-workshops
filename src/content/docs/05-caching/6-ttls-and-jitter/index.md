@@ -39,9 +39,7 @@ flowchart TD
 
 **In time order**
 
-![Same TTL: every key misses in the same second. Jittered TTL: misses spread out](/static/diagrams/lessons/05-caching/ttls-and-jitter-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter-sequence" title="Same TTL: every key misses in the same second. Jittered TTL: misses spread out" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/ttls-and-jitter-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

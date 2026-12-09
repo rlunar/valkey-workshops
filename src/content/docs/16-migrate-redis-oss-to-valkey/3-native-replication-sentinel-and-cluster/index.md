@@ -36,9 +36,7 @@ flowchart LR
 
 **In time order**
 
-![Redis replicas stay out of the election; the Sentinels are replaced afterwards](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster-sequence" title="Redis replicas stay out of the election; the Sentinels are replaced afterwards" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/native-replication-sentinel-and-cluster-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

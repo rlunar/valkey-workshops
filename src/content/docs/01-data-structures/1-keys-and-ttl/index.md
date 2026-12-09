@@ -57,9 +57,7 @@ flowchart TD
 
 **In time order**
 
-![A key lives until its TTL reaches 0; SET without KEEPTTL clears the TTL, and an expired key is gone](/static/diagrams/lessons/01-data-structures/keys-and-ttl-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl-sequence" title="A key lives until its TTL reaches 0; SET without KEEPTTL clears the TTL, and an expired key is gone" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

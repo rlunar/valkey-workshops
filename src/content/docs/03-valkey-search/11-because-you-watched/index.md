@@ -33,9 +33,7 @@ flowchart TD
 
 **In time order**
 
-![Two history queries, then a vector read and a hybrid KNN query per seed](/static/diagrams/lessons/03-valkey-search/because-you-watched-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched-sequence" title="Two history queries, then a vector read and a hybrid KNN query per seed" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/03-valkey-search/because-you-watched-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

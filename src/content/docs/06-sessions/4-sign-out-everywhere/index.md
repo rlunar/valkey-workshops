@@ -53,9 +53,7 @@ flowchart TD
 
 **In time order**
 
-![One script deletes every session of user 42 and the index, atomically](/static/diagrams/lessons/06-sessions/sign-out-everywhere-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere-sequence" title="One script deletes every session of user 42 and the index, atomically" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/sign-out-everywhere-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

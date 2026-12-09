@@ -55,9 +55,7 @@ flowchart TD
 
 **In time order**
 
-![A consumer group hands each entry to one worker and keeps it pending until the worker acknowledges it](/static/diagrams/lessons/01-data-structures/streams-groups-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups-sequence" title="A consumer group hands each entry to one worker and keeps it pending until the worker acknowledges it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![N browsers polling cost N reads a second; publishing costs one](/static/diagrams/lessons/07-leaderboards/live-updates-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates-sequence" title="N browsers polling cost N reads a second; publishing costs one" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/live-updates-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

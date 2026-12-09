@@ -49,9 +49,7 @@ flowchart TD
 
 **In time order**
 
-![Without a script the client makes three round trips and another client can take the last stream in between; EVAL runs the whole check-and-write on the server in one round trip, with nothing in between](/static/diagrams/lessons/01-data-structures/lua-scripts-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts-sequence" title="Without a script the client makes three round trips and another client can take the last stream in between; EVAL runs the whole check-and-write on the server in one round trip, with nothing in between" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

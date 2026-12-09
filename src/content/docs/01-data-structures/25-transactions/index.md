@@ -69,9 +69,7 @@ flowchart TD
 
 **In time order**
 
-![Between MULTI and EXEC the server only queues commands; EXEC runs them back to back with no other client in between](/static/diagrams/lessons/01-data-structures/transactions-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions-sequence" title="Between MULTI and EXEC the server only queues commands; EXEC runs them back to back with no other client in between" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

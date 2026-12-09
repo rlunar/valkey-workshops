@@ -37,9 +37,7 @@ flowchart LR
 
 **In time order**
 
-![The first fetch misses and calls Open-Meteo; the second reads the JSON document from Valkey](/static/diagrams/lessons/12-prompt-caching/fetch-and-interpret-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret-sequence" title="The first fetch misses and calls Open-Meteo; the second reads the JSON document from Valkey" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/fetch-and-interpret-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

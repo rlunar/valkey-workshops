@@ -35,9 +35,7 @@ flowchart TD
 
 **In time order**
 
-![The first read misses and fills the cache; the second read is answered by Valkey alone](/static/diagrams/lessons/05-caching/cache-aside-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside-sequence" title="The first read misses and fills the cache; the second read is answered by Valkey alone" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/cache-aside-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

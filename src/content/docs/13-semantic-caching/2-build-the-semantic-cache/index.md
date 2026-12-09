@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![Wording A is stored; wording B finds it by vector and becomes an exact hit next time](/static/diagrams/lessons/13-semantic-caching/build-the-semantic-cache-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache-sequence" title="Wording A is stored; wording B finds it by vector and becomes an exact hit next time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/13-semantic-caching/build-the-semantic-cache-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

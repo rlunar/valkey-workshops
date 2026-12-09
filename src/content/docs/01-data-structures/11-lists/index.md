@@ -59,9 +59,7 @@ flowchart TD
 
 **In time order**
 
-![Each play is pushed to the head and the list is trimmed to three, so the home page reads a short, newest-first row](/static/diagrams/lessons/01-data-structures/lists-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-sequence" title="Each play is pushed to the head and the list is trimmed to three, so the home page reads a short, newest-first row" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

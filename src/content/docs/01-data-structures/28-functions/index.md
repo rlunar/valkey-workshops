@@ -47,9 +47,7 @@ flowchart TD
 
 **In time order**
 
-![A script is sent by every client on every call; a function is loaded into Valkey once and kept with the data, so clients only send its name and arguments](/static/diagrams/lessons/01-data-structures/functions-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions-sequence" title="A script is sent by every client on every call; a function is loaded into Valkey once and kept with the data, so clients only send its name and arguments" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/functions-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -34,9 +34,7 @@ flowchart LR
 
 **In time order**
 
-![The primary hands over as it stops; the operator replaces the pod](/static/diagrams/lessons/15-valkey-on-kubernetes/failover-and-scaling-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling-sequence" title="The primary hands over as it stops; the operator replaces the pod" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/15-valkey-on-kubernetes/failover-and-scaling-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

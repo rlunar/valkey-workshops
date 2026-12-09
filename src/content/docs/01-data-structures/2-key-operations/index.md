@@ -49,9 +49,7 @@ flowchart TD
 
 **In time order**
 
-![EXPIREAT stores an absolute time: the key lives until that moment, whatever happens to it in between, and RENAME keeps its expiry](/static/diagrams/lessons/01-data-structures/key-operations-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations-sequence" title="EXPIREAT stores an absolute time: the key lives until that moment, whatever happens to it in between, and RENAME keeps its expiry" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

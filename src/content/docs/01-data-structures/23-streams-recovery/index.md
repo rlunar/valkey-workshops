@@ -51,9 +51,7 @@ flowchart TD
 
 **In time order**
 
-![Entries a crashed worker never acknowledged stay pending; another worker claims them after a minimum idle time](/static/diagrams/lessons/01-data-structures/streams-recovery-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery-sequence" title="Entries a crashed worker never acknowledged stay pending; another worker claims them after a minimum idle time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-recovery-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

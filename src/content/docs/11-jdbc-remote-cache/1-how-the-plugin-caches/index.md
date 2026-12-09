@@ -31,9 +31,7 @@ flowchart TD
 
 **In time order**
 
-![The first execution reads MariaDB and stores the result set; the second is answered by Valkey](/static/diagrams/lessons/11-jdbc-remote-cache/how-the-plugin-caches-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches-sequence" title="The first execution reads MariaDB and stores the result set; the second is answered by Valkey" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/11-jdbc-remote-cache/how-the-plugin-caches-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

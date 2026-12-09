@@ -138,7 +138,7 @@ export function convertBody(body, options = {}) {
 
     // "[Open the animated diagram](…kit/index.html?scene=…)": embed the animation
     // in place of the still poster drawn from the same scene.
-    const animated = /^\[Open the animated diagram\]\((:param\{key=webAssetsUrl\}diagrams\/kit\/index\.html\?scene=([^)]+))\)(?::\s*(.+?))?\.?\s*$/.exec(line);
+    const animated = /^\[Open the animated (?:sequence )?diagram\]\((:param\{key=webAssetsUrl\}diagrams\/kit\/index\.html\?scene=([^)]+))\)(?::\s*(.+?))?\.?\s*$/.exec(line);
     if (animated) {
       const src = rewriteUrls(animated[1]);
       const scene = animated[2];

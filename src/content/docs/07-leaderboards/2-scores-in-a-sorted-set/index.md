@@ -33,9 +33,7 @@ flowchart LR
 
 **In time order**
 
-![The same 200 updates, one by one and batched](/static/diagrams/lessons/07-leaderboards/scores-in-a-sorted-set-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set-sequence" title="The same 200 updates, one by one and batched" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/07-leaderboards/scores-in-a-sorted-set-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -37,9 +37,7 @@ flowchart TD
 
 **In time order**
 
-![XREAD returns entries after the ID you give; with BLOCK and $ the reader waits on the server for the next entry](/static/diagrams/lessons/01-data-structures/streams-read-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-read-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-read-sequence" title="XREAD returns entries after the ID you give; with BLOCK and $ the reader waits on the server for the next entry" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-read-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

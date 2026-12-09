@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![The writes run during the copy; verification waits until they stop and the method has drained](/static/diagrams/lessons/16-migrate-redis-oss-to-valkey/sustained-writes-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes-sequence" title="The writes run during the copy; verification waits until they stop and the method has drained" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/16-migrate-redis-oss-to-valkey/sustained-writes-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

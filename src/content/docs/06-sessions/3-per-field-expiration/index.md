@@ -47,9 +47,7 @@ flowchart TD
 
 **In time order**
 
-![The one-time code ends after 120 seconds; the session keeps its own 30-minute TTL](/static/diagrams/lessons/06-sessions/per-field-expiration-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration-sequence" title="The one-time code ends after 120 seconds; the session keeps its own 30-minute TTL" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/06-sessions/per-field-expiration-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

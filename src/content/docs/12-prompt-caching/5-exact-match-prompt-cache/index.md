@@ -35,9 +35,7 @@ flowchart LR
 
 **In time order**
 
-![A miss writes three keys in one transaction; a repeat reads two of them](/static/diagrams/lessons/12-prompt-caching/exact-match-prompt-cache-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache-sequence" title="A miss writes three keys in one transaction; a repeat reads two of them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/12-prompt-caching/exact-match-prompt-cache-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 

@@ -39,9 +39,7 @@ flowchart LR
 
 **In time order**
 
-![The producer picks a stream key per user, so each user's events stay in order; a consumer group reads one key and reports its lag](/static/diagrams/lessons/01-data-structures/streams-and-kafka-sequence.svg)
-
-[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka-sequence)
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka-sequence" title="The producer picks a stream key per user, so each user's events stay in order; a consumer group reads one key and reports its lag" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka-sequence">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid sequence diagram</summary>
 
