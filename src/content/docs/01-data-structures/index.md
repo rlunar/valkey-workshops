@@ -305,7 +305,7 @@ uv run --locked streamlit run app.py
 | --- | --- | --- |
 | [1. Keys, TTL and lifecycle](1-keys-and-ttl/) | Store a value under a key, give it a lifetime, keep or clear that lifetime, and delete it | 7 min |
 | [2. Copy, rename and find keys](2-key-operations/) | Copy and rename keys safely, set an expiry at a point in time, see when a key was last used, and find keys by type | 7 min |
-| [3. Key naming](3-key-naming/) | Name keys so that one application's data groups together, can be found by pattern, and can be deleted safely | 6 min |
+| [3. Key naming](3-key-naming/) | Design a key taxonomy, name keys by it, and find or delete any level of it by pattern | 8 min |
 | [4. Strings: caching values](4-strings-caching/) | Cache a JSON document with a TTL, extend or remove the TTL as you read, write several keys at once only if none exists, and swap a value while reading the old one | 8 min |
 | [5. Strings: counters and locks](5-strings-counters/) | Count with `INCR`, `INCRBY`, `DECR` and `INCRBYFLOAT` without read-modify-write races, and take a lock that only one worker gets and that expires on its own | 7 min |
 | [6. Strings: SET, APPEND and byte ranges](6-string-encodings/) | Tell `SET` and `APPEND` apart, edit part of a string in place, see how Valkey stores it, and store binary bytes | 7 min |

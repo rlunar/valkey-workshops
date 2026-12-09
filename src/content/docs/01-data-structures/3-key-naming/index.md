@@ -6,13 +6,66 @@ sidebar:
 
 ## Outcome
 
-You can name keys so that one application's data groups together, can be found by pattern, and can be deleted safely.
+You can design a key taxonomy, name keys by it so that one application's data groups together, and find or delete any level of it by pattern.
 
-**Time:** 6 minutes
+**Time:** 8 minutes
 
 ## Real-life use case
 
 Several services often share one Valkey cluster: the catalog, the player and the billing team all write keys. A naming rule such as `app:type:id:field` keeps them apart, lets an on-call engineer find one customer's keys, and lets each team clean up only its own.
+
+### What a taxonomy is
+
+A **taxonomy** is a classification in levels, from the broadest group to the most specific item, where every item sits in exactly one place. A library shelves a book by subject, then sub-subject, then author; biology classifies a lion as animal, mammal, cat, lion. Two things make it a taxonomy rather than a list of labels: the levels always come in the **same order**, and each level uses a **fixed vocabulary** (always `movie`, never `film` or `movies`).
+
+Valkey has no tables, schemas or folders: every key is one string in one flat keyspace. A taxonomy puts the structure back into the names. Each segment of a key is one level, and the separator `:` marks where a level ends:
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming-taxonomy" title="Each key name is a path down one taxonomy, from the application to the attribute; a pattern that stops at a level selects everything below it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming-taxonomy">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    app[["ds<br/>1 · application"]]
+    movie[["movie<br/>2 · entity type"]]
+    user[["user<br/>2 · entity type"]]
+    m603[["603<br/>3 · id"]]
+    m604[["604<br/>3 · id"]]
+    u42[["42<br/>3 · id"]]
+    t603[["title<br/>4 · attribute"]]
+    t604[["title<br/>4 · attribute"]]
+    plan[["plan<br/>4 · attribute"]]
+    app --> movie
+    app --> user
+    movie --> m603
+    movie --> m604
+    user --> u42
+    m603 --> t603
+    m604 --> t604
+    u42 --> plan
+```
+
+</details>
+
+### The Valkey Flix taxonomy
+
+| Level | Answers | Vocabulary | Examples |
+| --- | --- | --- | --- |
+| 1. Application | Whose key is it? | `flix` (the app), `ds` (these lessons) | `flix:`, `ds:` |
+| 2. Entity type | What kind of thing? | singular nouns: `movie`, `user`, `genre`, `account`, `events` | `ds:movie:`, `ds:user:` |
+| 3. Identifier | Which one? | the source system's id: the TMDB id, the user id | `ds:movie:603:` |
+| 4. Attribute or sub-entity | Which part of it? | lowercase nouns: `title`, `plan`, `recent`, `rentals` | `ds:movie:603:title`, `ds:user:42:recent` |
+| 5. Time bucket (optional) | Which period? | ISO dates, last | `ds:uniq:movie:603:2026-11-27` |
+
+Rules that keep the taxonomy usable:
+
+- **Broad to specific, always in this order.** A pattern can only stop at a level boundary, so the order decides what you can select: `ds:movie:*` works because the type comes before the id.
+- **One word per idea.** Lowercase, singular, no spaces. Two spellings of one type split it into two branches that no single pattern finds.
+- **Ids are data, not vocabulary.** Put them in their own level, so `ds:movie:*:title` is still a pattern over every movie.
+- **Counters and indexes are types too.** A view counter is `ds:views:movie:603`: the type is `views`, and the rest says what it counts.
+- **Write it down.** One table like the one above, in the repository, so every team adds keys to the same tree.
+
+Each command in **Do it** adds a leaf to this tree or selects a branch of it.
 
 <!-- flix:start -->
 **In Valkey Flix.** Every key the app touches follows one naming scheme: `flix:` for the app's own catalog and activity, `ds:` for the lessons, so each can be found, counted and deleted on its own. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
@@ -105,7 +158,7 @@ Paste one command at a time at the prompt.
 
 2. Create keys for two entity types:
 
-Starts the naming scheme: prefix `ds:`, entity type `movie`, id `603`, attribute `title`, joined by `:`. Valkey does not interpret the colons; the convention is for people and for tools such as the Key Browser.
+Adds the first leaf of the taxonomy: level 1 `ds`, level 2 `movie`, level 3 `603`, level 4 `title`, joined by `:`. Valkey does not interpret the colons: to the server this is one 18-byte string, and the levels exist for people, for patterns and for tools such as the Key Browser.
 
 ```bash
 SET ds:movie:603:title "The Matrix"
@@ -127,7 +180,7 @@ OK
 
 </details>
 
-A second movie with the same pattern and a different id. Both keys now match `ds:movie:*`, and one `SET` per attribute keeps each value independent.
+A second leaf on the same branch: only level 3, the id, changes. Both keys now match `ds:movie:*`, the pattern that stops at level 2.
 
 ```bash
 SET ds:movie:604:title "The Matrix Reloaded"
@@ -149,7 +202,7 @@ OK
 
 </details>
 
-A different entity type under the same application prefix. Only the type segment differs, so one pattern can select movies and another can select users.
+A new branch under the same application: level 2 is `user` instead of `movie`. One pattern can now select movies and another users, and `ds:*` still selects both.
 
 ```bash
 SET ds:user:42:plan premium
@@ -173,7 +226,7 @@ OK
 
 3. Find the movie keys by pattern. `SCAN` walks the keyspace a few keys at a time; `KEYS ds:*` would block the server while it reads every key.
 
-Walks the keyspace in batches and returns the names that match `ds:movie:*`, so the user key is left out. `COUNT 1000` is a hint for the work per call, not a limit on results, and the cursor 0 in the reply means the scan is complete.
+Selects the `movie` branch of the taxonomy: `SCAN` walks the keyspace in batches and returns only the names that match `ds:movie:*`, so the user key is left out. `COUNT 1000` is a hint for the work per call, not a limit on results, and the cursor 0 in the reply means the scan is complete.
 
 ```bash
 SCAN 0 MATCH ds:movie:* COUNT 1000
@@ -314,7 +367,7 @@ SCAN 0 MATCH ds:user:* COUNT 1000
 
 ## Why it works
 
-Valkey has no tables or folders: a key is a byte string, and the structure lives only in the name. Use one prefix per application (`ds:`), then the entity type and the id, separated by `:`. Keep names readable; 8 bytes saved per key is 8 MB per million keys, which matters only at large scale. In a cluster, braces such as `ds:{user:42}:plan` put related keys in the same hash slot; the Valkey topologies module covers this.
+Valkey has no tables or folders: a key is a byte string, and the structure lives only in the name. A taxonomy gives every key one place in a tree: application, entity type, id, attribute, separated by `:` and always in that order. Because `MATCH` patterns and the Key Browser both work on name prefixes, each level of the tree is something you can list, count or delete on its own (`ds:*`, `ds:movie:*`, `ds:movie:603:*`). Keep the names readable; 8 bytes saved per key is 8 MB per million keys, which matters only at large scale. In a cluster, braces such as `ds:{user:42}:plan` put related keys in the same hash slot: put the braces around the level that groups them (here the user), which the Valkey topologies module covers.
 
 ## Next
 

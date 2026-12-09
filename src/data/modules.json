@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "WorkshopStudio/valkey-workshops",
-    "commit": "baccf6c"
+    "commit": "7911fa6"
   },
   "modules": [
     {
@@ -71,7 +71,7 @@
           "slug": "3-key-naming",
           "title": "3. Key naming",
           "weight": 230,
-          "minutes": 6
+          "minutes": 8
         },
         {
           "slug": "4-strings-caching",
@@ -232,7 +232,7 @@
       ],
       "hero": "/static/img/heroes/01-data-structures.svg",
       "summary": "You build the data layer of Valkey Flix, a movie streaming service, one Valkey data structure at a time. In 29 short lessons (about 4 hours) each structure solves one problem the service really has, in Valkey Admin or valkey-cli, and a Streamlit version of the service shows the result on screen with real movies and their posters.",
-      "minutes": 232
+      "minutes": 234
     },
     {
       "slug": "05-caching",
