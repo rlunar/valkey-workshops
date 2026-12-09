@@ -1,0 +1,7 @@
+{
+  "app": "npx tsx bin/app.ts",
+  "context": {
+    "github_repo": "rlunar/valkey-workshops",
+    "github_environment": "production"
+  }
+}

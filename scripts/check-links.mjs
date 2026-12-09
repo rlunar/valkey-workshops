@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const broken = [];
 let checked = 0;
+// CI builds without the media (public/static/ comes from the Workshop Studio
+// checkout and is published separately), so /static/ references are skipped
+// when dist/static/ is absent.
+const hasMedia = fs.existsSync(path.join(DIST, 'static'));
+let skipped = 0;
 
 const exists = (urlPath) => {
   const clean = decodeURIComponent(urlPath.split(/[?#]/)[0]);
@@ -25,12 +30,13 @@ for (const file of fs.readdirSync(DIST, { recursive: true })) {
     if (/^(?:[a-z]+:|#|\/\/)/i.test(raw)) continue;
     const url = new URL(raw, pageUrl);
     if (url.origin !== 'http://site') continue;
+    if (!hasMedia && url.pathname.startsWith('/static/')) { skipped++; continue; }
     checked++;
     if (!exists(url.pathname)) broken.push(`${file}: ${raw}`);
   }
 }
 
-console.log(`check-links: ${checked} references, ${broken.length} broken`);
+console.log(`check-links: ${checked} references, ${broken.length} broken${hasMedia ? '' : `; ${skipped} /static/ references skipped (no media in dist/)`}`);
 if (broken.length) {
   console.log(broken.slice(0, 40).join('\n'));
   process.exit(1);

@@ -1,0 +1,128 @@
+# CI/CD for the Valkey workshops site.
+#   pull_request -> build, tests, link check, CDK tests and synth (no AWS access)
+#   push to main  -> the same, then publish to S3 + CloudFront through the
+#                    "production" environment (GitHub OIDC, no stored keys)
+# The media under static/ is published from a machine with the Workshop Studio
+# checkout (infrastructure/scripts/publish.sh media); this workflow leaves it alone.
+# One-time setup: infrastructure/README.md.
+# Action SHAs as pinned in valkey-sandbox/.github/workflows/valkey-io-mockup.yml.
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - name: Link check
+        run: node scripts/check-links.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  infra:
+    name: CDK tests and synth
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infrastructure
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: infrastructure/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: infrastructure/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: Synth
+        env:
+          CDK_DEFAULT_ACCOUNT: "123456789012" # placeholder; synth makes no AWS calls
+        run: pnpm synth
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, infra]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ steps.publish.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token for AssumeRoleWithWebIdentity
+    concurrency:
+      group: site-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [[ ! "${ROLE_ARN}" =~ ^arn:aws:iam::[0-9]{12}:role/.+$ ]]; then
+            echo "::warning::AWS_DEPLOY_ROLE_ARN is not set on the production environment; skipping deploy. See infrastructure/README.md."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: infrastructure/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          name: site-dist
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: valkey-workshops-${{ github.run_id }}
+          role-duration-seconds: 3600
+          aws-region: us-east-1
+      - name: Publish
+        id: publish
+        if: steps.cfg.outputs.skip != 'true'
+        run: |
+          infrastructure/scripts/publish.sh site
+          url="$(aws cloudformation describe-stacks --stack-name ValkeyWorkshopsSite --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue" --output text)"
+          echo "url=${url}" >> "${GITHUB_OUTPUT}"

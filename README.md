@@ -55,12 +55,18 @@ Hand-written: the home page (`src/content/docs/index.mdx`), the module cards
 (`tokens.css` from the valkey.io mockup, `color.css` for the brand tints,
 gradients and level colours).
 
+## Deploy
+
+S3 + CloudFront, defined with the AWS CDK in [`infrastructure/`](infrastructure/README.md).
+GitHub Actions (`.github/workflows/site.yml`) builds and tests every pull
+request and publishes the site after each merge to `main`. The media under
+`static/` comes from the Workshop Studio checkout, which GitHub cannot reach, so
+you publish it yourself with `infrastructure/scripts/publish.sh media`.
+
 ## Not done yet
 
-- Hosting (S3 + CloudFront like the mockup) and the Workshop Studio guide
-  linking its diagrams and recordings here instead of shipping them as assets.
-- The media is copied, not committed, so a build needs the Workshop Studio
-  checkout.
+- The Workshop Studio guide linking its diagrams and recordings on this site
+  instead of shipping them as assets.
 - Pages say "your `.cloudfront.net` address" and "Join the event": they still
   describe the Workshop Studio environment.
 
