@@ -25,14 +25,19 @@
     doc.documentElement.classList.toggle('vk-light', t === 'light');
   };
 
+  const isFull = (frame) => frame.closest('figure.vk-diagram')?.classList.contains('is-full');
+
   const fit = (frame) => {
+    if (isFull(frame)) return;
     let doc;
     try { doc = frame.contentDocument; } catch { return; }
     if (!doc || !doc.body) return;
     if (!doc.getElementById('vk-embed-style')) {
       const style = doc.createElement('style');
       style.id = 'vk-embed-style';
-      style.textContent = THEME_CSS + 'html,body{margin:0;height:auto;min-height:0;background:transparent;overflow:hidden}svg.kit{display:block;max-width:100%;height:auto;margin:0 auto}';
+      style.textContent = THEME_CSS + 'html,body{margin:0;height:auto;min-height:0;background:transparent;overflow:hidden}svg.kit{display:block;max-width:100%;height:auto;margin:0 auto}' +
+        // Full screen: the diagram grows to the screen, keeping room for its controls.
+        'html.vk-full body{padding:24px}html.vk-full svg.kit{width:100%;max-height:calc(100vh - 110px)}';
       doc.head.append(style);
     }
     // The body's own height: the document's scrollHeight never drops below the frame.
@@ -48,6 +53,86 @@
         new ResizeObserver(() => fit(frame)).observe(frame.contentDocument.body);
       } catch {}
     });
+  }
+
+  // --- Full screen -----------------------------------------------------------
+  // Animated diagrams get a "Full screen" button (clicks inside an iframe never
+  // reach this page). Still diagrams open in a full-window viewer on click.
+  // Esc, the close button or a click on the backdrop closes either.
+  const ICON_MAX = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>';
+  const ICON_MIN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>';
+  const canFullscreen = !!document.documentElement.requestFullscreen;
+
+  const setFull = (figure, on) => {
+    figure.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('vk-no-scroll', on);
+    const button = figure.querySelector('.vk-full-button');
+    if (button) {
+      button.innerHTML = `${on ? ICON_MIN : ICON_MAX}<span>${on ? 'Exit full screen' : 'Full screen'}</span>`;
+      button.setAttribute('aria-pressed', String(on));
+    }
+    const frame = figure.querySelector('iframe');
+    try { frame.contentDocument.documentElement.classList.toggle('vk-full', on); } catch {}
+    if (!on) fit(frame);
+  };
+
+  const toggleFull = (figure) => {
+    const on = !figure.classList.contains('is-full');
+    if (canFullscreen) {
+      if (on) figure.requestFullscreen().catch(() => setFull(figure, true));
+      else if (document.fullscreenElement) document.exitFullscreen();
+      else setFull(figure, false);
+    } else {
+      setFull(figure, on); // iPhone Safari: a fixed full-window panel instead
+    }
+  };
+
+  // Esc closes the full-window panel too (the Fullscreen API handles its own Esc).
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || document.fullscreenElement) return;
+    for (const figure of document.querySelectorAll('figure.vk-diagram.is-full')) setFull(figure, false);
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    for (const figure of document.querySelectorAll('figure.vk-diagram')) {
+      const on = document.fullscreenElement === figure;
+      if (on !== figure.classList.contains('is-full')) setFull(figure, on);
+    }
+  });
+
+  for (const figure of document.querySelectorAll('figure.vk-diagram')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'vk-full-button';
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = `${ICON_MAX}<span>Full screen</span>`;
+    button.addEventListener('click', () => toggleFull(figure));
+    figure.prepend(button);
+  }
+
+  // Still diagrams (posters and per-command steps): a <dialog> viewer.
+  const viewer = document.createElement('dialog');
+  viewer.className = 'vk-viewer';
+  viewer.innerHTML = `<button type="button" class="vk-viewer-close" aria-label="Close">${ICON_MIN}<span>Close</span></button><img alt="" />`;
+  document.body.append(viewer);
+  const viewerImg = viewer.querySelector('img');
+  viewer.querySelector('.vk-viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => { if (event.target === viewer || event.target === viewerImg) viewer.close(); });
+  viewer.addEventListener('close', () => document.documentElement.classList.remove('vk-no-scroll'));
+
+  for (const img of document.querySelectorAll('.sl-markdown-content img[src*="/static/diagrams/"]')) {
+    img.classList.add('vk-zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `${img.alt || 'Diagram'} (open full screen)`);
+    const open = () => {
+      viewerImg.src = img.currentSrc || img.src;
+      viewerImg.alt = img.alt;
+      document.documentElement.classList.add('vk-no-scroll');
+      viewer.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
   }
 
   // Follow the site's theme toggle.
