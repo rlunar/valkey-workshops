@@ -14,6 +14,28 @@ You can name keys so that one application's data groups together, can be found b
 
 Several services often share one Valkey cluster: the catalog, the player and the billing team all write keys. A naming rule such as `app:type:id:field` keeps them apart, lets an on-call engineer find one customer's keys, and lets each team clean up only its own.
 
+<!-- flix:start -->
+**In Valkey Flix.** Every key the app touches follows one naming scheme: `flix:` for the app's own catalog and activity, `ds:` for the lessons, so each can be found, counted and deleted on its own. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-03" title="Valkey Flix after lesson 3: the app reads 1 kind of data structure from Valkey; this lesson adds ds:movie:603:title to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-03">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming" title="Three keys in one flat keyspace; SCAN MATCH ds:movie:* reads the two movie keys" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-naming">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

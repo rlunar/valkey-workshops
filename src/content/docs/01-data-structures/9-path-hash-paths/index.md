@@ -14,6 +14,32 @@ You can store fields at many paths inside one Path Hash key, list and count a su
 
 A streaming service configures playback per catalog branch: all movies, the premium tier, the 4K titles in it, a single movie. Path Hash, new in Valkey 9.2, keeps that whole tree in one key, so listing or deleting a branch is one command instead of a `SCAN` over many hash keys.
 
+<!-- flix:start -->
+**In Valkey Flix.** Playback settings are set for all movies, for premium movies, for 4K and for one title; the player needs them as one tree. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-09" title="Valkey Flix after lesson 9: the app reads 3 kinds of data structure from Valkey; this lesson adds ds:playback to the path hash" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-09">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-paths" title="The playback key as a path tree with fields per path" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-paths">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

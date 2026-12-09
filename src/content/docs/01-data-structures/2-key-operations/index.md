@@ -14,6 +14,28 @@ You can copy and rename keys safely, set an expiry at a point in time, see when 
 
 Catalog migrations rename keys (`title` becomes `title:old`), backups copy them, and cleanup jobs look for keys of one type or keys nobody read for a week. Each of these is one command that runs on the server, without reading the value.
 
+<!-- flix:start -->
+**In Valkey Flix.** Before an editor changes a title, the service copies the key; renaming is how a new version replaces the old one in one step. The movie page reads `ds:movie:603:title`. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-02" title="Valkey Flix after lesson 2: the app reads 1 kind of data structure from Valkey; this lesson adds ds:movie:603:title to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-02">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations" title="Two string keys after COPY and RENAME; the old one has an absolute expiry time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/key-operations">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

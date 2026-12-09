@@ -14,6 +14,34 @@ You can wait for an item with a timeout instead of polling, move an item to an i
 
 Encoding workers wait for uploads. Polling an empty list every 100 ms wastes thousands of calls per worker; a blocking pop parks the connection until an item arrives. Moving the item to an in-progress list in the same step means a worker that crashes does not lose it. The Queues module builds reliable queues on this.
 
+<!-- flix:start -->
+**In Valkey Flix.** Uploaded movies wait in an encoding queue; workers block until a job arrives. The sidebar shows how many are waiting. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-12" title="Valkey Flix after lesson 12: the app reads 4 kinds of data structure from Valkey; this lesson adds ds:jobs:encode to the lists" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-12">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking" title="An encode queue and an in-progress list; BLMOVE moves 604 from one to the other" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -14,6 +14,36 @@ You can tag movies with sets, answer "in both", "in either" and "not yet watched
 
 Catalog filters (sci-fi and action), feature flags (is this user in the beta group?) and recommendation rules (sci-fi this user has not watched) are set operations. Valkey runs them next to the data, so the application gets only the result.
 
+<!-- flix:start -->
+**In Valkey Flix.** Genre rows are sets: the catalog's `flix:genre:*` sets, and the lesson's `ds:genre:scifi` row. The movie page shows whether you have watched the title. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-13" title="Valkey Flix after lesson 13: the app reads 5 kinds of data structure from Valkey; this lesson adds ds:genre:scifi to the sets" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-13">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets" title="Two genre sets; SINTER marks the four movies in both" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

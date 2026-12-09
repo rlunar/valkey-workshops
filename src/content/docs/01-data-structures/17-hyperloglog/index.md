@@ -14,6 +14,40 @@ You can count distinct viewers in about 12 KB per counter, merge counters, and c
 
 "Unique viewers per title per day" across thousands of titles would need millions of set members. A HyperLogLog gives the count within about 1% for 12 KB, whatever the number of viewers. The Real-time analytics module uses it on the streaming data.
 
+<!-- flix:start -->
+**In Valkey Flix.** The movie page shows about how many different people watched a title, from a HyperLogLog of at most 12 KB. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-17" title="Valkey Flix after lesson 17: the app reads 7 kinds of data structure from Valkey; this lesson adds ds:uniq:movie:603:2026-11-27 to the bitmaps · hll · geo" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-17">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog" title="A HyperLogLog and a set after 100,000 viewers: 14 KB and an estimate, against 2.9 MB and the exact count" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

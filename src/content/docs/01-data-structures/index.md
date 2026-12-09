@@ -6,34 +6,298 @@ sidebar:
 
 ![Module 01: Core data structures. From strings to streams on a streaming service's data](/static/img/heroes/01-data-structures.svg)
 
-A streaming service needs more than a key-value lookup: cached pages, view counters, movie records, rentals that expire, inherited playback settings, "continue watching" rows, genres, top-10 charts, active users, unique viewers, nearby airports, live notifications, playback events, and updates that must happen together. In 29 short lessons (about 4 hours) you build each one with the Valkey data structure that fits it, in Valkey Admin or `valkey-cli`.
+You build the data layer of **Valkey Flix**, a movie streaming service, one Valkey data structure at a time. In 29 short lessons (about 4 hours) each structure solves one problem the service really has, in Valkey Admin or `valkey-cli`, and a Streamlit version of the service shows the result on screen with real movies and their posters.
 
 **Level:** 100-200 · **Before you start:** [Getting started](../00-getting-started/), lesson 4 (the **Workshop** connection) · **Server:** Valkey 9.2 (Valkey Bundle, `127.0.0.1:16379`)
 
+## The real-life use case: a streaming service
+
+Valkey Flix has viewers on TVs, phones and laptops, a catalog of thousands of movies, and a handful of services behind the screens. Its pages look simple, but each one is assembled per viewer, on every visit, from many small reads:
+
+- **The home page** is ten or more rows: popular movies, a top 10 for the week, *Continue watching*, *Up next*, one row per genre. Each row is a ranked or ordered list of movie ids plus a title, a year, a score and a poster per movie. If every row takes 1 ms, the page is ready in about 10 ms; if each row is a database query, it takes hundreds.
+- **The movie page** shows the movie's details, how many people watched it, whether you rented it and how long the rental has left, and the playback settings for your plan and device.
+- **The search box** suggests titles as you type, so every keystroke is a query.
+- **Playing a movie** changes several things at once: a view counter, your *Continue watching* list, the week's ranking, the count of unique viewers and an event that other services read. They must change together, from many servers at the same time, without losing an update.
+- **Time limits are everywhere:** a rental lasts 48 hours, a promotion banner a few hours, a cached page a few minutes, an encoding job's lock until the worker finishes or crashes.
+- **Behind the screens,** encoding workers take jobs from a queue, a resume service follows the stream of playback events, analytics count daily active users and unique viewers, and an account may stream on two devices at most.
+
+Every one of these needs a different shape of data, and each lesson teaches the Valkey data structure that fits one of them:
+
+| Valkey Flix needs | Structure | Lessons |
+| --- | --- | --- |
+| A banner that expires, a cached page, a view counter, an encoding lock | String with a TTL, `INCR`, `SET NX EX` | 1-6 |
+| A movie's details, a user's rentals that each expire | Hash, hash field expiration | 7-8 |
+| Playback settings inherited from *all movies* down to one title | Path Hash | 9-10 |
+| *Continue watching*, *Up next*, the encoding queue | List | 11-12 |
+| Genres, "already watched" | Set | 13 |
+| Top 10, popularity, search as you type | Sorted set | 14-15 |
+| Daily active users, unique viewers, nearby places | Bitmap, HyperLogLog, geospatial | 16-18 |
+| Live notices, playback events for other services | Pub/Sub, streams | 19-24 |
+| One play that changes five structures, two devices per account | Transactions, `WATCH`, Lua, functions | 25-29 |
+
+## The dataset
+
+The movies come from **[The Ultimate 1Million Movies Dataset (TMDB + IMDb)](https://www.kaggle.com/datasets/alanvourch/tmdb-movies-daily-updates)** by alanvourch on Kaggle (Apache License 2.0), a daily export of [TMDB](https://www.themoviedb.org/) with IMDb ratings: 1,279,278 movies and 30 columns per movie. The workshop pins one version (1074, 2026-11-26) and prepares it once:
+
+- `movies.parquet` keeps every movie and every column, typed (ids and counts as integers, scores as decimals, the release date as a date). The `id` column is the TMDB id, so `https://www.themoviedb.org/movie/603` is The Matrix, and `poster_path` names its poster on TMDB's image server.
+- `embeddings-00.parquet` adds a 1024-dimension embedding of the title, tagline and overview for the 250,000 most-voted movies (Qwen3-Embedding-0.6B). The [Valkey Search](../03-valkey-search/) module uses it.
+- `users.parquet` and `watch_history.parquet` add 100,000 synthetic users and 4.48 million synthetic watches. No real person's data is in the dataset.
+
+On the workshop instance the files are already in `~/workshop/datasets/tmdb-movies/build/dataset/`, with a `README.md` that explains how each file is made. Valkey Flix loads the 5,000 most-voted released movies that have a poster, with these columns:
+
+| Column | Example (TMDB id 603) | Shown on |
+| --- | --- | --- |
+| `title`, `release_date` | The Matrix, 1999-03-31 | every card |
+| `vote_average`, `vote_count` | 8.3, 29,292 | the score ring, the movie page |
+| `poster_path` | `/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg` | the poster, from `https://image.tmdb.org/t/p/w342/…` |
+| `genres` | Action, Science Fiction | genre rows |
+| `overview`, `tagline`, `runtime`, `director`, `cast`, `certification_us` | … | the movie page |
+| `popularity` | 37.77 | the *Popular* row |
+
+Movie data and posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 ## Architecture
 
-<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture" title="The home page, the player and the workers of a streaming service all use one Valkey server, each with the data structure that fits" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture">Open the animated diagram on its own page</a></figcaption></figure>
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture" title="A viewer's browser talks to the Valkey Flix app, which reads every screen from Valkey; posters come from TMDB's image server, and the catalog is loaded once from the TMDB dataset" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
 ```mermaid
 flowchart LR
-    web(["Home page<br/>rows · charts"])
-    player(["Player<br/>plays · rentals"])
-    workers["Workers<br/>encoding · billing"]
-    valkey[("Valkey Bundle<br/>ds:* keys")]
-    s1[["strings · hashes<br/>cache · movies"]]
-    s2[["lists · sets · zsets<br/>rows · genres · top 10"]]
-    s3[["streams · pub/sub<br/>events"]]
-    web --> valkey
-    player --> valkey
-    workers --> valkey
-    valkey --> s1
-    valkey --> s2
-    valkey --> s3
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    tmdb["TMDB images<br/>image.tmdb.org"]
+    dataset[("TMDB dataset<br/>movies.parquet")]
+    loader["load_catalog.py<br/>5,000 movies"]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    viewer -->|"posters"| tmdb
+    dataset -->|"read"| loader
+    loader -->|"pipelines"| valkey
 ```
 
 </details>
+
+The viewer's browser only talks to the Valkey Flix app and, for posters, to TMDB's image server. The app answers every page from Valkey: it never reads the dataset while you browse. `load_catalog.py` reads the dataset once and writes the catalog into Valkey.
+
+Valkey starts with only that catalog. Each lesson adds a data structure to the service, and its **In Valkey Flix** diagram shows the architecture so far: after lesson 8 the app reads strings and hashes; after lesson 29 it reads nine kinds of structure.
+
+![Valkey Flix after lesson 29: the app reads 9 kinds of data structure from Valkey](/static/diagrams/lessons/01-data-structures/app-29.svg)
+
+## Valkey Flix
+
+Valkey Flix is a Streamlit app in `~/workshop/workshops/valkey-flix`, laid out like TMDB: poster rows on the home page, a movie page, and a search box. Every row is a Valkey data structure, and under each one **Valkey commands** lists the commands it sent, as you would type them, and how long each reply took.
+
+It keeps two sets of keys apart:
+
+- `flix:` keys are the app's own: the catalog that `load_catalog.py` writes, and what you do in the app (**Play**, **Rent for 48 h**, **+ My list**).
+- `ds:` keys are the lessons'. The app only reads them, in its **From your lessons** rows and panels, and names the lesson that creates each one. It never writes them, so every lesson's expected responses stay the same.
+
+The catalog is loaded with pipelines of 500 movies, one round trip each. Each movie becomes a hash, an entry in a popularity sorted set, a member of its genres' sets and an entry in a title index for search:
+
+<!-- source: workshops/valkey-flix/flix/catalog.py functions: load -->
+
+<details class="vk-expand"><summary>Complete function: load in flix/catalog.py</summary>
+
+```python showLineNumbers
+def load(client, limit: int = 5000, batch_size: int = 500, progress=None) -> int:
+    """Write the `limit` most-voted released movies that have a poster. Rerunning replaces them."""
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+    from glide_sync import Batch
+
+    columns = ["id", "title", "release_date", "overview", "tagline", "genres", "runtime", "vote_average",
+               "vote_count", "popularity", "poster_path", "director", "cast", "certification_us", "imdb_id", "status"]
+    table = pq.read_table(dataset_dir() / "movies.parquet", columns=columns)
+    table = table.filter(pc.and_(pc.equal(table["status"], "Released"), pc.is_valid(table["poster_path"])))
+    order = pc.sort_indices(table, sort_keys=[("vote_count", "descending"), ("id", "ascending")])
+    rows = pc.take(table, order[:limit]).to_pylist()
+
+    # Start from an empty catalog so a smaller --limit leaves no old movies behind.
+    old = client.custom_command(["SMEMBERS", "flix:genre-keys"]) or []
+    client.custom_command(["DEL", keys.POPULAR, keys.TITLES, keys.GENRES, keys.CATALOG, "flix:genre-keys", *old])
+
+    genres: dict[str, str] = {}
+    for start in range(0, len(rows), batch_size):
+        batch = Batch(is_atomic=False)
+        for row in rows[start:start + batch_size]:
+            movie_id = row["id"]
+            batch.custom_command(["DEL", keys.movie(movie_id)])
+            fields = movie_fields(row)
+            batch.custom_command(["HSET", keys.movie(movie_id), *[x for kv in fields.items() for x in kv]])
+            batch.custom_command(["ZADD", keys.POPULAR, str(row["popularity"] or 0), str(movie_id)])
+            batch.custom_command(["ZADD", keys.TITLES, "0", keys.title_member(row["title"], movie_id)])
+            for name in (row["genres"] or "").split(", "):
+                if name:
+                    genres[keys.slug(name)] = name
+                    batch.custom_command(["SADD", keys.genre(keys.slug(name)), str(movie_id)])
+        client.exec(batch, raise_on_error=True)
+        if progress:
+            progress(min(start + batch_size, len(rows)), len(rows))
+
+    if genres:
+        client.custom_command(["HSET", keys.GENRES, *[x for kv in sorted(genres.items()) for x in kv]])
+        client.custom_command(["SADD", "flix:genre-keys", *[keys.genre(s) for s in genres]])
+    client.custom_command(["HSET", keys.CATALOG, "movies", str(len(rows)), "genres", str(len(genres)),
+                           "source", "Kaggle alanvourch/tmdb-movies-daily-updates (TMDB + IMDb)",
+                           "loaded_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())])
+    return len(rows)
+
+# --- Reading ---------------------------------------------------------------
+```
+
+</details>
+
+The home page reads a row in one round trip (a pipeline of `HMGET`s), ranks a genre by intersecting its set with the popularity sorted set, and searches titles by prefix:
+
+<!-- source: workshops/valkey-flix/flix/catalog.py functions: cards, popular_in_genre, search -->
+
+<details class="vk-expand"><summary>Complete functions: cards, popular_in_genre and search in flix/catalog.py</summary>
+
+```python showLineNumbers
+def cards(v: Valkey, ids: list) -> list[Card]:
+    """Card fields for many movies in one round trip (a pipeline of HMGETs)."""
+    ids = [int(i) for i in ids if str(i).isdigit()]
+    replies = v.pipeline([["HMGET", keys.movie(i), *CARD_FIELDS] for i in ids])
+    out = []
+    for movie_id, reply in zip(ids, replies):
+        if not reply or reply[0] is None:
+            continue  # not in the catalog (for example a lesson's id 999)
+        title, year, score, poster = reply
+        out.append(Card(movie_id, title, year or "", float(score) if score else None, poster_url(poster)))
+    return out
+
+def popular_in_genre(v: Valkey, slug: str, count: int = 20) -> list[int]:
+    """The genre's movies ordered by popularity: intersect the set with the sorted set.
+
+    WEIGHTS 1 0 keeps the popularity score and ignores the set's implicit score of 1.
+    """
+    reply = v.run("ZINTER", 2, keys.POPULAR, keys.genre(slug), "WEIGHTS", 1, 0)
+    return [int(m) for m in reversed(reply[-count:])]
+
+def search(v: Valkey, text: str, count: int = 12) -> list[int]:
+    """Titles that start with `text`, in alphabetical order, from one ZRANGE BYLEX."""
+    prefix = text.casefold().strip()
+    if not prefix or any(c in prefix for c in "[]()"):
+        return []
+    # The range ends at prefix + byte 0xFF, which sorts after every UTF-8 continuation.
+    start = f"[{prefix}".encode()
+    members = v.run("ZRANGE", keys.TITLES, start, start + b"\xff", "BYLEX", "LIMIT", 0, count)
+    return [i for i in (keys.parse_title_member(m) for m in members) if i is not None]
+```
+
+</details>
+
+**Play** changes five structures in one `MULTI`/`EXEC` (lesson 25), and **Rent for 48 h** sets one hash field with its own TTL (lesson 8):
+
+<!-- source: workshops/valkey-flix/flix/activity.py functions: play, rent -->
+
+<details class="vk-expand"><summary>Complete functions: play and rent in flix/activity.py</summary>
+
+```python showLineNumbers
+def play(v: Valkey, movie_id: int) -> list:
+    """One play updates five structures. MULTI/EXEC applies them together or not at all."""
+    i = str(movie_id)
+    return v.pipeline([
+        ["INCR", keys.views(i)],                                     # counter (lesson 5)
+        ["LREM", keys.MY_RECENT, 0, i],                              # move to the front (lesson 11)
+        ["LPUSH", keys.MY_RECENT, i],
+        ["LTRIM", keys.MY_RECENT, 0, 19],
+        ["ZINCRBY", keys.TRENDING, 1, i],                            # ranking (lesson 14)
+        ["PFADD", keys.viewers(i, today()), f"user:{keys.USER}"],    # unique viewers (lesson 17)
+        ["XADD", keys.PLAYBACK, "MAXLEN", "~", 1000, "*",            # event log (lesson 20)
+         "user", keys.USER, "movie", i, "action", "play"],
+    ], atomic=True)
+
+def rent(v: Valkey, movie_id: int, quality: str = "HD") -> None:
+    """A rental is one hash field with its own 48-hour TTL (lesson 8)."""
+    v.run("HSETEX", keys.MY_RENTALS, "EX", RENTAL_SECONDS, "FIELDS", 1, f"movie:{movie_id}", quality)
+```
+
+</details>
+
+Run it in a terminal of its own:
+
+1. Go to the project:
+
+```bash
+cd ~/workshop/workshops/valkey-flix
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(no output)
+```
+
+</details>
+
+2. Install its dependencies (Streamlit, GLIDE, pyarrow):
+
+```bash
+uv sync --locked
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Resolved 47 packages in 1ms
+Installed 47 packages in …
+```
+
+</details>
+
+3. Write its private `.env` with the workshop's Valkey password (it never prints it):
+
+```bash
+uv run --locked python setup_env.py
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+Created .env (private, mode 0600) for the workshop's Valkey Bundle on 
+127.0.0.1:16379.
+```
+
+</details>
+
+4. Load the catalog. It takes one to three seconds; the time varies:
+
+```bash
+uv run --locked python load_catalog.py
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+movies ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5000/5000 0:00:01
+Loaded 5,000 movies in 1.2 s (flix:popular alone uses 217,504 bytes). Next: uv run --locked 
+streamlit run app.py
+```
+
+</details>
+
+5. Start the app. It listens on `127.0.0.1:8502` only; leave it running:
+
+```bash
+uv run --locked streamlit run app.py
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8502
+```
+
+</details>
+
+6. Open `/proxy/8502/` after your `.cloudfront.net` address. Choose a poster to open its movie page, choose **Play**, and watch *Continue watching* and *Trending on Valkey Flix* change on the home page. After each lesson, reload the page: its **From your lessons** rows fill in.
 
 ## Lessons
 

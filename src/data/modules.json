@@ -231,7 +231,7 @@
         }
       ],
       "hero": "/static/img/heroes/01-data-structures.svg",
-      "summary": "A streaming service needs more than a key-value lookup: cached pages, view counters, movie records, rentals that expire, inherited playback settings, \"continue watching\" rows, genres, top-10 charts, active users, unique viewers, nearby airports, live notifications, playback events, and updates that must happen together. In 29 short lessons (about 4 hours) you build each one with the Valkey data structure that fits it, in Valkey Admin or valkey-cli.",
+      "summary": "You build the data layer of Valkey Flix, a movie streaming service, one Valkey data structure at a time. In 29 short lessons (about 4 hours) each structure solves one problem the service really has, in Valkey Admin or valkey-cli, and a Streamlit version of the service shows the result on screen with real movies and their posters.",
       "minutes": 232
     },
     {

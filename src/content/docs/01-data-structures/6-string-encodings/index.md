@@ -14,6 +14,28 @@ You can tell `SET` and `APPEND` apart, edit part of a string in place, see how V
 
 Media services store thumbnails, protobuf messages and compressed payloads next to text. Strings are binary-safe up to 512 MB, and knowing how they are stored explains why a small counter costs less memory than a long text, and why appending beats rewriting.
 
+<!-- flix:start -->
+**In Valkey Flix.** The movie page shows the tagline you store here, and the poster check reads raw bytes, the way a service validates uploaded images. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-06" title="Valkey Flix after lesson 6: the app reads 1 kind of data structure from Valkey; this lesson adds ds:tagline:603 to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-06">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/string-encodings" title="The tagline string as byte cells: APPEND adds bytes at the end and SETRANGE overwrites four of them" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/string-encodings">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

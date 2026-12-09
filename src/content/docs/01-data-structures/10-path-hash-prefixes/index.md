@@ -14,6 +14,32 @@ You can resolve a setting from the most specific path that defines it, with one 
 
 Settings are inherited: a 4K premium movie gets the 4K tier's HDR setting, the premium tier's quality, and the defaults for everything else, unless the movie overrides them. URL routing tables, IP prefix rules and folder permissions work the same way: find the most specific rule that matches.
 
+<!-- flix:start -->
+**In Valkey Flix.** The movie page resolves its playback settings with one `PHPREFIXES` call: the deepest path that sets a field wins. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-10" title="Valkey Flix after lesson 10: the app reads 3 kinds of data structure from Valkey; this lesson adds ds:playback to the path hash" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-10">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-prefixes" title="The four ancestors of /movies/premium/4k/603, deepest first, each with its fields" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/path-hash-prefixes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

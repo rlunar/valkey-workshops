@@ -14,6 +14,42 @@ You can create a consumer group, let two workers share a stream's entries, ackno
 
 Billing and "continue watching" both need every playback event, and each runs several workers. A consumer group gives each service its own position in the stream and hands each entry to one of its workers; anything a worker took but did not confirm stays pending, so nothing is lost when a worker dies.
 
+<!-- flix:start -->
+**In Valkey Flix.** A resume-position service reads the view events as a consumer group; the sidebar shows its pending entries and lag. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-22" title="Valkey Flix after lesson 22: the app reads 8 kinds of data structure from Valkey; this lesson adds ds:events:views to the pub/sub · streams" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-22">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups" title="Four view events; worker-1 got one and acknowledged it, worker-2 holds two pending" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-groups">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

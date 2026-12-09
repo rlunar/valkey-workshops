@@ -14,6 +14,34 @@ You can keep a fixed-length, newest-first list per user, insert at either end or
 
 Every streaming home page has a "Continue watching" row. A list per user gets the newest movie pushed to the front and trimmed to a few items, so the row is one read and the memory per user stays fixed.
 
+<!-- flix:start -->
+**In Valkey Flix.** The home page's **Recently watched** and **Up next** rows are these two lists, newest first. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-11" title="Valkey Flix after lesson 11: the app reads 4 kinds of data structure from Valkey; this lesson adds ds:user:42:recent to the lists" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-11">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists" title="The recently watched list from head to tail after LPUSH and LTRIM" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -14,6 +14,30 @@ You can give each field of a hash its own TTL, read a field's remaining time, an
 
 A viewer rents several movies, each for 48 hours from the moment of rental. With field expiration (Valkey 9.0 and later), one hash per user holds all rentals and each one disappears on time; before, you needed one key per rental or a cleanup job.
 
+<!-- flix:start -->
+**In Valkey Flix.** A rental is one field of the user's rentals hash with its own 48-hour TTL; the movie page counts it down. **Rent for 48 h** in the app does the same with `HSETEX`. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-08" title="Valkey Flix after lesson 8: the app reads 2 kinds of data structure from Valkey; this lesson adds ds:user:42:rentals to the hashes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-08">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration" title="The rentals hash with a TTL column: one field expires while the others stay" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hash-field-expiration">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

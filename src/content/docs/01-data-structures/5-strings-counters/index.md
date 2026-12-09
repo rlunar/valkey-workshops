@@ -14,6 +14,28 @@ You can count with `INCR`, `INCRBY`, `DECR` and `INCRBYFLOAT` without read-modif
 
 Every play increments a view counter from many servers at once, ratings add up as decimals, and an upload must start exactly one encoding job. Counters and `SET NX` locks cover all three without any locking in the application.
 
+<!-- flix:start -->
+**In Valkey Flix.** Every play increments a counter, and the movie page shows it. The encoding lock you take here is listed on the movie page while it exists, with its seconds left. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-05" title="Valkey Flix after lesson 5: the app reads 1 kind of data structure from Valkey; this lesson adds ds:views:movie:603 to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-05">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters" title="A view counter string going from 1 to 11 with INCR and INCRBY" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-counters">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

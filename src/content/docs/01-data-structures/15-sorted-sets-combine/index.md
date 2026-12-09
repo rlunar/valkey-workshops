@@ -14,6 +14,38 @@ You can combine weekly charts with weights, save a slice of a chart, pop the bes
 
 A "trending" chart weighs this week's plays more than last week's; a "top 3" banner is a saved slice; a work queue by priority pops the highest score; and a search box autocompletes titles as you type. All of them are sorted-set commands that run next to the data.
 
+<!-- flix:start -->
+**In Valkey Flix.** Weekly charts combine into a fortnight chart, and the search box finds titles by prefix with the same `ZRANGE … BYLEX` this lesson uses. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-15" title="Valkey Flix after lesson 15: the app reads 6 kinds of data structure from Valkey; this lesson adds ds:titles to the sorted sets" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-15">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-combine" title="Two weekly charts and their weighted union, ordered by combined score" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-combine">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

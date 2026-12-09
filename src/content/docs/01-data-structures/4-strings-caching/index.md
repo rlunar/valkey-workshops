@@ -14,6 +14,28 @@ You can cache a JSON document with a TTL, extend or remove the TTL as you read, 
 
 A movie page shows the same details to millions of viewers. The service caches the rendered JSON for a few minutes, extends the lifetime of hot pages when they are read, and writes related keys together so a reader never sees half of them.
 
+<!-- flix:start -->
+**In Valkey Flix.** A movie page is rendered from a cached JSON string with a TTL, so a popular title costs one `GET` instead of a database query. The view counters you create feed the movie page. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-04" title="Valkey Flix after lesson 4: the app reads 1 kind of data structure from Valkey; this lesson adds ds:cache:movie:603 to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-04">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching" title="The cached JSON string with its TTL; GETEX extends the TTL from 300 to 600 seconds" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

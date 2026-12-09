@@ -45,14 +45,20 @@
     if (height > 0) frame.style.height = `${height}px`;
   };
 
+  const ready = (frame) => {
+    theme(frame);
+    fit(frame);
+    try {
+      new ResizeObserver(() => fit(frame)).observe(frame.contentDocument.body);
+    } catch {}
+  };
   for (const frame of document.querySelectorAll('figure.vk-diagram iframe')) {
-    frame.addEventListener('load', () => {
-      theme(frame);
-      fit(frame);
-      try {
-        new ResizeObserver(() => fit(frame)).observe(frame.contentDocument.body);
-      } catch {}
-    });
+    frame.addEventListener('load', () => ready(frame));
+    // A frame can finish loading before this script runs; then 'load' never fires again.
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.readyState === 'complete' && doc.body && doc.body.childElementCount) ready(frame);
+    } catch {}
   }
 
   // --- Full screen -----------------------------------------------------------

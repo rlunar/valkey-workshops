@@ -14,6 +14,38 @@ You can rank movies by plays, read the top N, find one movie's rank, and read a 
 
 "Top 10 this week", "trending now" and game leaderboards are sorted sets: every play adds to a score, and the top of the list is always ready to read. The Leaderboards module builds a live game on the same commands.
 
+<!-- flix:start -->
+**In Valkey Flix.** **This week's top 10** on the home page is this sorted set, highest score first. The **Popular** row ranks the whole catalog the same way. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-14" title="Valkey Flix after lesson 14: the app reads 6 kinds of data structure from Valkey; this lesson adds ds:top:week to the sorted sets" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-14">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets" title="The weekly top list as rank, member and score; ZINCRBY moves 605 up one place" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
