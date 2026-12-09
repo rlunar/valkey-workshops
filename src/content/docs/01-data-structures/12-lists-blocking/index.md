@@ -1,0 +1,246 @@
+---
+title: "12. Lists: blocking pops and moves"
+sidebar:
+  order: 320
+---
+
+## Outcome
+
+You can wait for an item with a timeout instead of polling, move an item to an in-progress list in one step, and pop from whichever of several lists has items.
+
+**Time:** 7 minutes
+
+## Real-life use case
+
+Encoding workers wait for uploads. Polling an empty list every 100 ms wastes thousands of calls per worker; a blocking pop parks the connection until an item arrives. Moving the item to an in-progress list in the same step means a worker that crashes does not lose it. The Queues module builds reliable queues on this.
+
+## Diagram
+
+![An encode queue and an in-progress list; BLMOVE moves 604 from one to the other](/static/diagrams/lessons/01-data-structures/lists-blocking.svg)
+
+[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking): one step per command in this lesson.
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart TD
+    s1["RPUSH ds:jobs:encode 603 604<br/>→ (integer) 2"]
+    s2["BLPOP ds:jobs:encode 2<br/>→ 1) 'ds:jobs:encode'"]
+    s3["BLMOVE ds:jobs:encode ds:jobs:encoding RIGHT LEFT 2<br/>→ '604'"]
+    s4["LMPOP 2 ds:jobs:encode ds:jobs:encoding LEFT COUNT 5<br/>→ 1) 'ds:jobs:encoding'"]
+    s5["BLPOP ds:jobs:encode 2<br/>→ (nil)"]
+    s1 --> s2
+    s2 --> s3
+    s3 --> s4
+    s4 --> s5
+```
+
+</details>
+
+**In time order**
+
+![A blocked pop waits on the server and returns as soon as a job is pushed, or nil when the timeout ends](/static/diagrams/lessons/01-data-structures/lists-blocking-sequence.svg)
+
+[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking-sequence)
+
+<details class="vk-expand"><summary>Mermaid sequence diagram</summary>
+
+```mermaid
+sequenceDiagram
+    participant up as Uploader
+    participant valkey as Valkey
+    participant worker as Encoder
+    Note left of up: t = 0 s
+    worker->>valkey: BLPOP ds:jobs:encode 0
+    Note over valkey: worker blocked, no CPU used
+    Note left of up: t = 4 s
+    up->>valkey: RPUSH ds:jobs:encode 603
+    valkey-->>up: (integer) 1
+    Note left of up: t = 4 s
+    valkey->>worker: ds:jobs:encode, 603
+    Note left of up: t = 5 s
+    worker->>valkey: BLPOP ds:jobs:encode 2
+    Note left of up: t = 7 s
+    valkey->>worker: (nil)
+```
+
+</details>
+
+## Do it
+
+1. Open a console on the Workshop connection.
+
+<div class="vk-tabs">
+
+<div class="vk-tab" data-id="browser" data-label="Browser">
+
+In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the **Workshop** connection and choose **Send Command** (the `>_` icon). Paste one command at a time and choose **Send**.
+
+<details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+
+[Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking.mp4). Recorded with rrweb on the workshop instance.
+
+</details>
+
+</div>
+
+<div class="vk-tab" data-id="cli" data-label="CLI">
+
+```bash
+docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli'
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+127.0.0.1:6379>
+```
+
+</details>
+
+Paste one command at a time at the prompt.
+
+</div>
+
+</div>
+
+2. Queue two uploads, then take one with a 2-second timeout:
+
+```bash
+RPUSH ds:jobs:encode 603 604
+```
+
+![What RPUSH does: Two jobs at the tail](/static/diagrams/lessons/01-data-structures/lists-blocking/step-01.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 2
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/01.gif" alt="Valkey Admin sending RPUSH and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch RPUSH in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/01.mp4)
+
+[Watch RPUSH in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking&step=1)
+
+</details>
+
+```bash
+BLPOP ds:jobs:encode 2
+```
+
+![What BLPOP does: The list has an item, so BLPOP returns at once with the key and the item](/static/diagrams/lessons/01-data-structures/lists-blocking/step-02.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+1) "ds:jobs:encode"
+2) "603"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/02.gif" alt="Valkey Admin sending BLPOP and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch BLPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/02.mp4)
+
+[Watch BLPOP in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking&step=2)
+
+</details>
+
+3. Move the next job to an in-progress list in one step:
+
+```bash
+BLMOVE ds:jobs:encode ds:jobs:encoding RIGHT LEFT 2
+```
+
+![What BLMOVE does: BLMOVE pops the tail of one list and pushes it to the head of the other](/static/diagrams/lessons/01-data-structures/lists-blocking/step-03.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+"604"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/03.gif" alt="Valkey Admin sending BLMOVE and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch BLMOVE in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/03.mp4)
+
+[Watch BLMOVE in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking&step=3)
+
+</details>
+
+4. Pop up to five items from the first of two lists that has any:
+
+```bash
+LMPOP 2 ds:jobs:encode ds:jobs:encoding LEFT COUNT 5
+```
+
+![What LMPOP does: encode is empty, so LMPOP pops from encoding and names the list](/static/diagrams/lessons/01-data-structures/lists-blocking/step-04.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+1) "ds:jobs:encoding"
+2) 1) "604"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/04.gif" alt="Valkey Admin sending LMPOP and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch LMPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/04.mp4)
+
+[Watch LMPOP in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking&step=4)
+
+</details>
+
+5. Wait on an empty list. The command blocks for 2 seconds and then returns nil:
+
+```bash
+BLPOP ds:jobs:encode 2
+```
+
+![What BLPOP does: Nothing arrived within the timeout](/static/diagrams/lessons/01-data-structures/lists-blocking/step-05.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(nil)
+(2.01s)
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/05.gif" alt="Valkey Admin sending BLPOP and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch BLPOP in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/05.mp4)
+
+[Watch BLPOP in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lists-blocking&step=5)
+
+</details>
+
+## Check
+
+A list that loses its last item is deleted, so both keys are gone:
+
+```bash
+EXISTS ds:jobs:encode ds:jobs:encoding
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 0
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lists-blocking/06.gif" alt="Valkey Admin sending EXISTS and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EXISTS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lists-blocking/06.mp4)
+
+</details>
+
+## Why it works
+
+A blocked client costs nothing while it waits: the server keeps it in a list of clients waiting on that key and wakes the first one when a push arrives, so items are handed out in order. A timeout of 0 waits forever. `BLMOVE` (and `LMOVE`) take and park an item atomically, so it is either in the queue or in progress, never lost in between; a recovery job moves stale in-progress items back. In a cluster, both keys of `BLMOVE` must share a hash slot, for example `ds:jobs:{encode}` and `ds:jobs:{encode}:encoding`. Valkey Admin waits for a blocking command like any other, so keep the timeout short there.
+
+## Next
+
+[13. Sets: tags and membership](../13-sets/)

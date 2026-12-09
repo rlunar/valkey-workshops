@@ -1,0 +1,872 @@
+{
+  "source": {
+    "repository": "WorkshopStudio/valkey-workshops",
+    "commit": "daa856b"
+  },
+  "modules": [
+    {
+      "slug": "00-getting-started",
+      "title": "Getting started",
+      "weight": 100,
+      "lessons": [
+        {
+          "slug": "1-join-the-event",
+          "title": "1. Join the event",
+          "weight": 110,
+          "minutes": 5
+        },
+        {
+          "slug": "2-open-code-server",
+          "title": "2. Open code-server",
+          "weight": 120,
+          "minutes": 5
+        },
+        {
+          "slug": "3-check-the-services",
+          "title": "3. Check the services",
+          "weight": 130,
+          "minutes": 6
+        },
+        {
+          "slug": "4-connect-to-valkey",
+          "title": "4. Connect to Valkey",
+          "weight": 140,
+          "minutes": 8
+        },
+        {
+          "slug": "5-tour-valkey-admin",
+          "title": "5. Tour Valkey Admin",
+          "weight": 150,
+          "minutes": 8
+        },
+        {
+          "slug": "6-query-mariadb",
+          "title": "6. Query MariaDB",
+          "weight": 160,
+          "minutes": 7
+        }
+      ],
+      "hero": "/static/img/heroes/00-getting-started.svg",
+      "summary": "In six short lessons (about 40 minutes) you join the event, open the browser-based IDE, and connect to every service the workshop runs. Every later module assumes these connections.",
+      "minutes": 39
+    },
+    {
+      "slug": "01-data-structures",
+      "title": "Core data structures",
+      "weight": 200,
+      "lessons": [
+        {
+          "slug": "1-keys-and-ttl",
+          "title": "1. Keys, TTL and lifecycle",
+          "weight": 210,
+          "minutes": 7
+        },
+        {
+          "slug": "2-key-operations",
+          "title": "2. Copy, rename and find keys",
+          "weight": 220,
+          "minutes": 7
+        },
+        {
+          "slug": "3-key-naming",
+          "title": "3. Key naming",
+          "weight": 230,
+          "minutes": 6
+        },
+        {
+          "slug": "4-strings-caching",
+          "title": "4. Strings: caching values",
+          "weight": 240,
+          "minutes": 8
+        },
+        {
+          "slug": "5-strings-counters",
+          "title": "5. Strings: counters and locks",
+          "weight": 250,
+          "minutes": 7
+        },
+        {
+          "slug": "6-string-encodings",
+          "title": "6. Strings: SET, APPEND and byte ranges",
+          "weight": 260,
+          "minutes": 7
+        },
+        {
+          "slug": "7-hashes",
+          "title": "7. Hashes: objects",
+          "weight": 270,
+          "minutes": 9
+        },
+        {
+          "slug": "8-hash-field-expiration",
+          "title": "8. Hash field expiration",
+          "weight": 280,
+          "minutes": 7
+        },
+        {
+          "slug": "9-path-hash-paths",
+          "title": "9. Path Hash: paths with fields",
+          "weight": 290,
+          "minutes": 8
+        },
+        {
+          "slug": "10-path-hash-prefixes",
+          "title": "10. Path Hash: longest-prefix lookups",
+          "weight": 300,
+          "minutes": 7
+        },
+        {
+          "slug": "11-lists",
+          "title": "11. Lists: recently watched",
+          "weight": 310,
+          "minutes": 9
+        },
+        {
+          "slug": "12-lists-blocking",
+          "title": "12. Lists: blocking pops and moves",
+          "weight": 320,
+          "minutes": 7
+        },
+        {
+          "slug": "13-sets",
+          "title": "13. Sets: tags and membership",
+          "weight": 330,
+          "minutes": 9
+        },
+        {
+          "slug": "14-sorted-sets",
+          "title": "14. Sorted sets: ranking",
+          "weight": 340,
+          "minutes": 8
+        },
+        {
+          "slug": "15-sorted-sets-combine",
+          "title": "15. Sorted sets: combine, pop and autocomplete",
+          "weight": 350,
+          "minutes": 9
+        },
+        {
+          "slug": "16-bitmaps",
+          "title": "16. Bitmaps: daily active users",
+          "weight": 360,
+          "minutes": 9
+        },
+        {
+          "slug": "17-hyperloglog",
+          "title": "17. HyperLogLog: count unique viewers",
+          "weight": 370,
+          "minutes": 7
+        },
+        {
+          "slug": "18-geospatial",
+          "title": "18. Geospatial: nearby airports",
+          "weight": 380,
+          "minutes": 9
+        },
+        {
+          "slug": "19-pubsub",
+          "title": "19. Pub/Sub: broadcast events",
+          "weight": 390,
+          "minutes": 8
+        },
+        {
+          "slug": "20-streams-append",
+          "title": "20. Streams: append, read and trim",
+          "weight": 400,
+          "minutes": 9
+        },
+        {
+          "slug": "21-streams-read",
+          "title": "21. Streams: follow new entries",
+          "weight": 410,
+          "minutes": 7
+        },
+        {
+          "slug": "22-streams-groups",
+          "title": "22. Streams: consumer groups",
+          "weight": 420,
+          "minutes": 9
+        },
+        {
+          "slug": "23-streams-recovery",
+          "title": "23. Streams: recover stuck entries",
+          "weight": 430,
+          "minutes": 9
+        },
+        {
+          "slug": "24-streams-and-kafka",
+          "title": "24. Streams and Kafka",
+          "weight": 440,
+          "minutes": 10
+        },
+        {
+          "slug": "25-transactions",
+          "title": "25. Transactions: MULTI and EXEC",
+          "weight": 450,
+          "minutes": 8
+        },
+        {
+          "slug": "26-optimistic-locking",
+          "title": "26. Optimistic locking with WATCH",
+          "weight": 460,
+          "minutes": 8
+        },
+        {
+          "slug": "27-lua-scripts",
+          "title": "27. Lua scripts",
+          "weight": 470,
+          "minutes": 8
+        },
+        {
+          "slug": "28-functions",
+          "title": "28. Functions",
+          "weight": 480,
+          "minutes": 8
+        },
+        {
+          "slug": "29-batch-commands",
+          "title": "29. Batch commands and clean up",
+          "weight": 490,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/01-data-structures.svg",
+      "summary": "A streaming service needs more than a key-value lookup: cached pages, view counters, movie records, rentals that expire, inherited playback settings, \"continue watching\" rows, genres, top-10 charts, active users, unique viewers, nearby airports, live notifications, playback events, and updates that must happen together. In 29 short lessons (about 4 hours) you build each one with the Valkey data structure that fits it, in Valkey Admin or valkey-cli.",
+      "minutes": 232
+    },
+    {
+      "slug": "05-caching",
+      "title": "Caching",
+      "weight": 600,
+      "lessons": [
+        {
+          "slug": "1-the-airline-app-and-its-slow-queries",
+          "title": "1. The airline app and its slow queries",
+          "weight": 610,
+          "minutes": 8
+        },
+        {
+          "slug": "2-cache-aside",
+          "title": "2. Cache-aside",
+          "weight": 620,
+          "minutes": 8
+        },
+        {
+          "slug": "3-prove-the-hit-rate",
+          "title": "3. Prove the hit rate",
+          "weight": 630,
+          "minutes": 6
+        },
+        {
+          "slug": "4-write-through",
+          "title": "4. Write-through",
+          "weight": 640,
+          "minutes": 7
+        },
+        {
+          "slug": "5-write-behind",
+          "title": "5. Write-behind",
+          "weight": 650,
+          "minutes": 8
+        },
+        {
+          "slug": "6-ttls-and-jitter",
+          "title": "6. TTLs and jitter",
+          "weight": 660,
+          "minutes": 7
+        },
+        {
+          "slug": "7-stampede-prevention-with-locks",
+          "title": "7. Stampede prevention with locks",
+          "weight": 670,
+          "minutes": 8
+        },
+        {
+          "slug": "8-early-refresh-with-xfetch",
+          "title": "8. Early refresh with XFetch",
+          "weight": 680,
+          "minutes": 7
+        },
+        {
+          "slug": "9-eviction-lru-vs-lfu",
+          "title": "9. Eviction: LRU vs LFU",
+          "weight": 690,
+          "minutes": 8
+        },
+        {
+          "slug": "10-invalidation-and-consistency",
+          "title": "10. Invalidation and consistency",
+          "weight": 700,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/05-caching.svg",
+      "summary": "An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 1 hours) you put Valkey in front of the airline's MariaDB database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.",
+      "minutes": 75
+    },
+    {
+      "slug": "06-sessions",
+      "title": "Sessions",
+      "weight": 700,
+      "lessons": [
+        {
+          "slug": "1-sessions-as-hashes",
+          "title": "1. Sessions as hashes with a TTL",
+          "weight": 710,
+          "minutes": 7
+        },
+        {
+          "slug": "2-sliding-expiration",
+          "title": "2. Sliding expiration",
+          "weight": 720,
+          "minutes": 7
+        },
+        {
+          "slug": "3-per-field-expiration",
+          "title": "3. Per-field expiration for short-lived tokens",
+          "weight": 730,
+          "minutes": 8
+        },
+        {
+          "slug": "4-sign-out-everywhere",
+          "title": "4. Sign out everywhere",
+          "weight": 740,
+          "minutes": 8
+        },
+        {
+          "slug": "5-flask-session-backend",
+          "title": "5. A Flask session backend",
+          "weight": 750,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/06-sessions.svg",
+      "summary": "A signed-in user keeps a laptop, a phone and a tablet open at once, and the app runs on several web servers behind a load balancer. In 5 short lessons (about 0.5 hours) you keep every session in Valkey: a hash per session that expires after inactivity, short-lived tokens with their own TTL, a set per user to sign out everywhere, and a Flask app whose sessions live in Valkey.",
+      "minutes": 38
+    },
+    {
+      "slug": "07-leaderboards",
+      "title": "Leaderboards: you against 1,000 bots",
+      "weight": 800,
+      "lessons": [
+        {
+          "slug": "1-play",
+          "title": "1. Play against 1,000 bots",
+          "weight": 810,
+          "minutes": 8
+        },
+        {
+          "slug": "2-scores-in-a-sorted-set",
+          "title": "2. Scores in a sorted set",
+          "weight": 820,
+          "minutes": 9
+        },
+        {
+          "slug": "3-top-10-and-around-me",
+          "title": "3. Top 10 and the players around you",
+          "weight": 830,
+          "minutes": 9
+        },
+        {
+          "slug": "4-daily-and-weekly-boards",
+          "title": "4. Daily and seven-day boards",
+          "weight": 840,
+          "minutes": 10
+        },
+        {
+          "slug": "5-ties-and-fairness",
+          "title": "5. Ties and fairness",
+          "weight": 850,
+          "minutes": 8
+        },
+        {
+          "slug": "6-live-updates",
+          "title": "6. Live updates with Pub/Sub",
+          "weight": 860,
+          "minutes": 9
+        },
+        {
+          "slug": "7-scale-it",
+          "title": "7. Scale it to 100,000 players",
+          "weight": 870,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/07-leaderboards.svg",
+      "summary": "Harvest is a small browser game made for this workshop: every player is a settlement that gathers food, wood and stone on an open map, and population is the score. There is no combat; settlements that touch just push each other apart. You play against 1,000 bots while the board changes ten times a second. In 7 short lessons (about 1 hour) you read and write that board with Valkey sorted sets: batched updates, the top 10 and the players around you, daily and seven-day boards, fair tie-breaks, live updates with Pub/Sub, and the cost at 100,000 players.",
+      "minutes": 61
+    },
+    {
+      "slug": "11-jdbc-remote-cache",
+      "title": "AWS JDBC Wrapper remote cache",
+      "weight": 1200,
+      "lessons": [
+        {
+          "slug": "1-how-the-plugin-caches",
+          "title": "1. How the plugin caches query results",
+          "weight": 1210,
+          "minutes": 6
+        },
+        {
+          "slug": "2-setup",
+          "title": "2. Set up Java and the wrapper",
+          "weight": 1220,
+          "minutes": 7
+        },
+        {
+          "slug": "3-basic-example",
+          "title": "3. A basic example",
+          "weight": 1230,
+          "minutes": 8
+        },
+        {
+          "slug": "4-demo-app",
+          "title": "4. The demo app",
+          "weight": 1240,
+          "minutes": 8
+        },
+        {
+          "slug": "5-inspect-and-invalidate",
+          "title": "5. Inspect and invalidate cached results",
+          "weight": 1250,
+          "minutes": 7
+        }
+      ],
+      "hero": "/static/img/heroes/11-jdbc-remote-cache.svg",
+      "summary": "A Java service with hundreds of queries cannot get a cache-aside call at every call site overnight. The [AWS Advanced JDBC Wrapper](https://github.com/aws/aws-advanced-jdbc-wrapper)'s remote query cache plugin caches a SELECT's result set in Valkey when the SQL carries a /* CACHE_PARAM(ttl=…) */ hint, with no other change in the code. In 5 short lessons (about 0.5 hours) you set it up, run a basic example and a demo app, and inspect and invalidate what it caches.",
+      "minutes": 36
+    },
+    {
+      "slug": "03-valkey-search",
+      "title": "Valkey Search",
+      "weight": 1250,
+      "lessons": [
+        {
+          "slug": "1-load-the-catalog",
+          "title": "1. Load the catalog",
+          "weight": 310,
+          "minutes": 8
+        },
+        {
+          "slug": "2-indexes-and-field-types",
+          "title": "2. Indexes and field types",
+          "weight": 320,
+          "minutes": 8
+        },
+        {
+          "slug": "3-full-text-and-bm25",
+          "title": "3. Full-text search and BM25",
+          "weight": 330,
+          "minutes": 7
+        },
+        {
+          "slug": "4-type-ahead-and-term-expansions",
+          "title": "4. Type-ahead and term expansions",
+          "weight": 340,
+          "minutes": 6
+        },
+        {
+          "slug": "5-tag-and-numeric-filters",
+          "title": "5. Tag and numeric filters",
+          "weight": 350,
+          "minutes": 8
+        },
+        {
+          "slug": "6-vectors-and-knn",
+          "title": "6. Vectors and KNN",
+          "weight": 360,
+          "minutes": 6
+        },
+        {
+          "slug": "7-hybrid-search-and-ef-runtime",
+          "title": "7. Hybrid search and EF_RUNTIME",
+          "weight": 370,
+          "minutes": 7
+        },
+        {
+          "slug": "8-semantic-search-with-ollama",
+          "title": "8. Semantic search with Ollama",
+          "weight": 380,
+          "minutes": 8
+        },
+        {
+          "slug": "9-watch-history-and-single-slot-indexes",
+          "title": "9. Watch history and single-slot indexes",
+          "weight": 390,
+          "minutes": 9
+        },
+        {
+          "slug": "10-aggregations-and-the-result-cap",
+          "title": "10. Aggregations and the result cap",
+          "weight": 400,
+          "minutes": 9
+        },
+        {
+          "slug": "11-because-you-watched",
+          "title": "11. Because you watched",
+          "weight": 410,
+          "minutes": 8
+        },
+        {
+          "slug": "12-exercises-and-clean-up",
+          "title": "12. Exercises and clean up",
+          "weight": 420,
+          "minutes": 10
+        }
+      ],
+      "hero": "/static/img/heroes/03-valkey-search.svg",
+      "summary": "A streaming service needs four things from its catalog at once: a search box that answers while the user types, filters such as \"Korean thrillers with 1,000 votes\", \"more like this\" suggestions that understand what a movie is about, and a personal row that says \"Because you watched …\". Teams often build these on separate systems: a search engine, a vector database, an analytics store, and a cache in front of them. [Valkey Search](https://valkey.io/topics/search/) indexes the hashes you already keep in Valkey: one index answers full-text, tag, numeric and vector queries, and a write is searchable as soon as the command returns. In 12 short lessons (about 1.5 hours) you load 250,000 real movies and 4.48 million watches and build each feature on two indexes.",
+      "minutes": 94
+    },
+    {
+      "slug": "12-prompt-caching",
+      "title": "Prompt caching: the weather assistant",
+      "weight": 1300,
+      "lessons": [
+        {
+          "slug": "1-the-assistant-and-its-cost",
+          "title": "1. The assistant and what each answer costs",
+          "weight": 1310,
+          "minutes": 8
+        },
+        {
+          "slug": "2-model-the-question",
+          "title": "2. Model a weather question",
+          "weight": 1320,
+          "minutes": 9
+        },
+        {
+          "slug": "3-normalize-the-time-window",
+          "title": "3. Normalize the time window",
+          "weight": 1330,
+          "minutes": 9
+        },
+        {
+          "slug": "4-fetch-and-interpret",
+          "title": "4. Fetch the forecast and write the answer",
+          "weight": 1340,
+          "minutes": 10
+        },
+        {
+          "slug": "5-exact-match-prompt-cache",
+          "title": "5. The exact-match prompt cache",
+          "weight": 1350,
+          "minutes": 10
+        },
+        {
+          "slug": "6-measure-the-hit-rate",
+          "title": "6. Measure the hit rate",
+          "weight": 1360,
+          "minutes": 9
+        }
+      ],
+      "hero": "/static/img/heroes/12-prompt-caching.svg",
+      "summary": "A weather assistant answers the same questions all day. In 6 short lessons (about 1 hour) you measure what each answer costs, build the part that decides when two questions are the same (the city, a dated window in the city's time zone, the units), cache the raw forecast as Valkey JSON, and add an exact-match prompt cache in front of everything. You build the code yourself, file by file, in a package called cache_me_if_you_can_genai_lab; the finished cache_me_if_you_can_genai package beside it is the reference.",
+      "minutes": 55
+    },
+    {
+      "slug": "13-semantic-caching",
+      "title": "Semantic caching: reuse answers to questions that mean the same",
+      "weight": 1400,
+      "lessons": [
+        {
+          "slug": "1-why-exact-matches-miss",
+          "title": "1. Why exact matches miss",
+          "weight": 1410,
+          "minutes": 8
+        },
+        {
+          "slug": "2-build-the-semantic-cache",
+          "title": "2. Build the semantic cache",
+          "weight": 1420,
+          "minutes": 10
+        },
+        {
+          "slug": "3-choose-a-threshold",
+          "title": "3. Choose a threshold: false hits and misses",
+          "weight": 1430,
+          "minutes": 9
+        },
+        {
+          "slug": "4-orchestrate-the-service",
+          "title": "4. Orchestrate the service",
+          "weight": 1440,
+          "minutes": 10
+        },
+        {
+          "slug": "5-expose-the-api",
+          "title": "5. Expose the API",
+          "weight": 1450,
+          "minutes": 8
+        },
+        {
+          "slug": "6-run-the-experiment",
+          "title": "6. Run the experiment",
+          "weight": 1460,
+          "minutes": 10
+        },
+        {
+          "slug": "7-faq-variant",
+          "title": "7. The FAQ variant",
+          "weight": 1470,
+          "minutes": 10
+        }
+      ],
+      "hero": "/static/img/heroes/13-semantic-caching.svg",
+      "summary": "The exact cache of [Prompt caching](../12-prompt-caching/) misses every rewording. In 7 short lessons (about 1 hour) you add the other half: an embedding for each question, an HNSW index in Valkey Search to find the nearest stored questions, a threshold and structured constraints that decide when an answer may be reused, and the service and API around it. You finish the weather lab of module 12, run the experiment, and then run the same design in front of an FAQ.",
+      "minutes": 65
+    },
+    {
+      "slug": "15-valkey-on-kubernetes",
+      "title": "Valkey on Kubernetes: manifests, Helm and the operator",
+      "weight": 1600,
+      "lessons": [
+        {
+          "slug": "1-create-the-cluster",
+          "title": "1. Create the Kubernetes cluster",
+          "weight": 1610,
+          "minutes": 7
+        },
+        {
+          "slug": "2-configmap-and-service",
+          "title": "2. Configuration and a headless Service",
+          "weight": 1620,
+          "minutes": 7
+        },
+        {
+          "slug": "3-statefulset",
+          "title": "3. Six Valkey pods in a StatefulSet",
+          "weight": 1630,
+          "minutes": 8
+        },
+        {
+          "slug": "4-initialize-the-cluster",
+          "title": "4. Initialize the Valkey Cluster",
+          "weight": 1640,
+          "minutes": 9
+        },
+        {
+          "slug": "5-explore-and-replace-a-pod",
+          "title": "5. Explore the cluster and replace a pod",
+          "weight": 1650,
+          "minutes": 8
+        },
+        {
+          "slug": "6-install-the-helm-chart",
+          "title": "6. Install the official Helm chart",
+          "weight": 1660,
+          "minutes": 8
+        },
+        {
+          "slug": "7-persistence-auth-and-tls",
+          "title": "7. Persistence, authentication and TLS",
+          "weight": 1670,
+          "minutes": 10
+        },
+        {
+          "slug": "8-upgrade-and-roll-back",
+          "title": "8. Upgrade and roll back a release",
+          "weight": 1680,
+          "minutes": 8
+        },
+        {
+          "slug": "9-install-the-operator",
+          "title": "9. Install the Valkey operator",
+          "weight": 1690,
+          "minutes": 7
+        },
+        {
+          "slug": "10-declare-a-cluster",
+          "title": "10. Declare a Valkey Cluster",
+          "weight": 1700,
+          "minutes": 9
+        },
+        {
+          "slug": "11-failover-and-scaling",
+          "title": "11. Failover and scaling through the operator",
+          "weight": 1710,
+          "minutes": 10
+        }
+      ],
+      "hero": "/static/img/heroes/15-valkey-on-kubernetes.svg",
+      "summary": "You run Valkey on a local Kubernetes cluster three ways and compare what each one does for you. First you write the objects yourself: a ConfigMap, a headless Service, a StatefulSet of six pods with one volume each, and the command that joins them into a Valkey Cluster. Then the official Helm chart builds a primary with replicas, persistence, ACL users and TLS from a values file, and rolls it forward and back. Last, the Valkey operator runs a cluster you declare in one resource, fails over a deleted primary, and adds a shard when you change one number. 11 lessons, about 1.5 hours. Every step has a terminal tab and a Headlamp tab, the Kubernetes web UI.",
+      "minutes": 91
+    },
+    {
+      "slug": "16-migrate-redis-oss-to-valkey",
+      "title": "Migrate from Redis OSS 7.2 to Valkey",
+      "weight": 1700,
+      "lessons": [
+        {
+          "slug": "1-prepare-the-lab",
+          "title": "1. Prepare the lab",
+          "weight": 1710,
+          "minutes": 9
+        },
+        {
+          "slug": "2-native-replication-standalone",
+          "title": "2. Native replication: standalone",
+          "weight": 1720,
+          "minutes": 10
+        },
+        {
+          "slug": "3-native-replication-sentinel-and-cluster",
+          "title": "3. Native replication: Sentinel and Cluster",
+          "weight": 1730,
+          "minutes": 10
+        },
+        {
+          "slug": "4-rdb-snapshot",
+          "title": "4. RDB snapshot",
+          "weight": 1740,
+          "minutes": 8
+        },
+        {
+          "slug": "5-riot",
+          "title": "5. RIOT",
+          "weight": 1750,
+          "minutes": 10
+        },
+        {
+          "slug": "6-redisshake",
+          "title": "6. RedisShake",
+          "weight": 1760,
+          "minutes": 10
+        },
+        {
+          "slug": "7-large-collections",
+          "title": "7. Large collections",
+          "weight": 1770,
+          "minutes": 10
+        },
+        {
+          "slug": "8-sustained-writes",
+          "title": "8. Sustained writes",
+          "weight": 1780,
+          "minutes": 10
+        },
+        {
+          "slug": "9-choose-a-method",
+          "title": "9. Choose a method, and clean up",
+          "weight": 1790,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/16-migrate-redis-oss-to-valkey.svg",
+      "summary": "Redis OSS 7.2 is the last Redis release under the BSD license. Valkey continues that code line, and every Valkey release from 7.2 to 9.2 reads Redis 7.2 data. The hard part of a migration is not the data format: it is moving a running deployment without losing writes, without blocking clients, and without breaking TLS, ACLs, Sentinel or Cluster. In 9 short lessons (about 1.5 hours) you migrate with five methods in a lab and verify every key after each run.",
+      "minutes": 85
+    },
+    {
+      "slug": "18-performance-testing",
+      "title": "Performance testing: replicate your use case",
+      "weight": 1900,
+      "lessons": [
+        {
+          "slug": "1-measure-your-workload",
+          "title": "1. Measure your workload first",
+          "weight": 1910,
+          "minutes": 10
+        },
+        {
+          "slug": "2-benchmark-your-mix",
+          "title": "2. Benchmark your mix with valkey-benchmark",
+          "weight": 1920,
+          "minutes": 9
+        },
+        {
+          "slug": "3-clients-pipelining-and-threads",
+          "title": "3. Clients, pipelining and threads",
+          "weight": 1930,
+          "minutes": 10
+        },
+        {
+          "slug": "4-latency-percentiles",
+          "title": "4. Latency percentiles, not averages",
+          "weight": 1940,
+          "minutes": 10
+        },
+        {
+          "slug": "5-replay-search-queries",
+          "title": "5. Replay search queries from a file",
+          "weight": 1950,
+          "minutes": 9
+        },
+        {
+          "slug": "6-replay-vector-queries",
+          "title": "6. Replay vector queries with GLIDE",
+          "weight": 1960,
+          "minutes": 8
+        },
+        {
+          "slug": "7-size-the-server",
+          "title": "7. Read the results and size the server",
+          "weight": 1970,
+          "minutes": 9
+        }
+      ],
+      "hero": "/static/img/heroes/18-performance-testing.svg",
+      "summary": "A benchmark is only as good as its resemblance to your traffic. In 7 lessons (about 1 hours) you measure an online shop's traffic on Valkey (the command mix, the time per command, the slow and large commands, the value sizes), replay it with valkey-benchmark using your own commands, sizes and query files, find what limits throughput (one client's round trip, the main thread, the I/O threads), read latency as percentiles at a fixed request rate, replay vector searches with GLIDE, and turn the results into the memory and the number of nodes a server needs.",
+      "minutes": 65
+    },
+    {
+      "slug": "19-data-modeling",
+      "title": "Data modeling: Valkey Search or plain data structures?",
+      "weight": 2000,
+      "lessons": [
+        {
+          "slug": "1-start-from-the-questions",
+          "title": "1. Start from the questions, not the data",
+          "weight": 2010,
+          "minutes": 10
+        },
+        {
+          "slug": "2-lookup-by-id",
+          "title": "2. Lookup by id: a hash",
+          "weight": 2020,
+          "minutes": 8
+        },
+        {
+          "slug": "3-membership-and-tags",
+          "title": "3. Membership and tags: sets or TAG fields",
+          "weight": 2030,
+          "minutes": 10
+        },
+        {
+          "slug": "4-ranking-and-counters",
+          "title": "4. Ranking and counters: sorted sets or FT.AGGREGATE",
+          "weight": 2040,
+          "minutes": 10
+        },
+        {
+          "slug": "5-filters-text-and-vectors",
+          "title": "5. When you need Search: filters, text and vectors",
+          "weight": 2050,
+          "minutes": 10
+        },
+        {
+          "slug": "6-the-price-of-each-way",
+          "title": "6. The price of each way: memory and writes",
+          "weight": 2060,
+          "minutes": 9
+        },
+        {
+          "slug": "7-decide-and-clean-up",
+          "title": "7. Decide, then clean up",
+          "weight": 2070,
+          "minutes": 8
+        }
+      ],
+      "hero": "/static/img/heroes/19-data-modeling.svg",
+      "summary": "Valkey answers a question with a key, a set, a sorted set, or a query over an index, and the choice decides the speed, the memory and the code you maintain. In 7 lessons (about 1 hours) you load one streaming service (10,000 movies and 344,162 watches) and answer the same questions both ways: lookup by id, membership, tags, a live ranking, filters on several fields, and \"movies like this one\". For each you run the plain structure and the Search query, compare the answers and the latency, add up the memory and the cost of writes, and end with a decision guide.",
+      "minutes": 65
+    },
+    {
+      "slug": "summary",
+      "title": "Summary",
+      "weight": 9999,
+      "lessons": [],
+      "summary": "Congratulations on exploring the Valkey Workshops! These hands-on labs teach you how to build reliable, high-performance, cost-optimized, and low-latency applications using Valkey.",
+      "minutes": null
+    }
+  ]
+}

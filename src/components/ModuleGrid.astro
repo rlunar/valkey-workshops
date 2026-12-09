@@ -1,0 +1,35 @@
+---
+// Module cards for the home page, in guide order, from src/data/modules.json.
+import data from '../data/modules.json';
+
+const levels: Record<string, string> = {
+  '00-getting-started': '100',
+  '01-data-structures': '100–200',
+  '03-valkey-search': '300',
+  '05-caching': '200',
+  '06-sessions': '200',
+  '07-leaderboards': '200',
+  '11-jdbc-remote-cache': '300',
+  '12-prompt-caching': '300',
+  '13-semantic-caching': '300',
+  '15-valkey-on-kubernetes': '300',
+  '16-migrate-redis-oss-to-valkey': '300',
+  '18-performance-testing': '400',
+  '19-data-modeling': '300',
+};
+const modules = data.modules.filter((m) => m.lessons.length);
+---
+<div class="vk-modules not-content">
+  {modules.map((m) => (
+    <a class="vk-module" href={`/${m.slug}/`}>
+      {m.hero && <img src={m.hero} alt="" loading="lazy" decoding="async" />}
+      <div class="vk-module-body">
+        <strong>{m.title}</strong>
+        <p class="vk-module-meta">
+          {m.lessons.length} lessons{m.minutes ? ` · about ${m.minutes} minutes` : ''}{levels[m.slug] ? ` · level ${levels[m.slug]}` : ''}
+        </p>
+        {m.summary && <p class="vk-module-summary">{m.summary}</p>}
+      </div>
+    </a>
+  ))}
+</div>

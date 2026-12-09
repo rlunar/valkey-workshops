@@ -1,1 +1,70 @@
-# valkey-workshops
+# Valkey Workshops (Astro)
+
+The Valkey workshop guide as an Astro + Starlight site, styled like the new
+valkey.io mockup (`valkey-sandbox/valkey.io`): Valkey brand palette, Open Sans,
+Play and Cascadia Code, light and dark themes.
+
+The content is not written here. `WorkshopStudio/valkey-workshops` stays the
+source of truth, and `scripts/import-workshop.mjs` converts it.
+
+## Run
+
+Needs Node 22+ and pnpm (`corepack pnpm …` works without installing it).
+
+```sh
+pnpm install
+pnpm import            # convert the guide and copy its media into public/static/
+pnpm dev               # http://localhost:4321
+```
+
+Build and check:
+
+```sh
+pnpm build
+node scripts/check-links.mjs   # every same-site href/src in dist/ must exist
+pnpm test                      # converter unit tests
+```
+
+## How the import works
+
+| Workshop Studio | Here |
+|---|---|
+| `content/<module>/<lesson>/index.en.md` | `src/content/docs/<module>/<lesson>/index.md` (same URLs, so relative links keep working) |
+| `weight` frontmatter | sidebar order, through `src/data/modules.json` |
+| `:::code{language=…}` | fenced code (Expressive Code; `showLineNumbers=true` keeps line numbers) |
+| `::::expand{header=…}` | `<details class="vk-expand">` |
+| `::::::tabs` / `:::::tab` | `<div class="vk-tabs">`; `public/vk-tabs.js` adds the Browser/CLI tab bar and remembers the choice |
+| `::alert` / `:::alert` | Starlight asides |
+| `:image[alt]{src}` | lazy-loaded `<img>` |
+| `:param{key=webAssetsUrl}`, `:assetUrl{path}` | `/static/…` on this site |
+| `static/diagrams`, `img`, `recordings`, `vendor` | `public/static/` (gitignored, about 430 MB) |
+| `TENETS.md` | `/about/tenets/` |
+
+The importer fails on a directive it does not know, so a new Workshop Studio
+feature cannot slip through as raw text.
+
+The source path defaults to the sibling checkout
+`../../valkey/WorkshopStudio/valkey-workshops`; set `WORKSHOP_SRC` or pass
+`--src <path>` to use another one.
+
+Hand-written: the home page (`src/content/docs/index.mdx`), the module cards
+(`src/components/ModuleGrid.astro`) and the styles in `src/styles/`.
+
+## Not done yet
+
+- Hosting (S3 + CloudFront like the mockup) and the Workshop Studio guide
+  linking its diagrams and recordings here instead of shipping them as assets.
+- The media is copied, not committed, so a build needs the Workshop Studio
+  checkout.
+- Pages say "your `.cloudfront.net` address" and "Join the event": they still
+  describe the Workshop Studio environment.
+
+## License
+
+- The site, its scripts and the guide text: [MIT](LICENSE).
+- The workshop code the lessons run (`valkey-workshops-code`): BSD-3-Clause.
+- Brand fonts in `public/brand/fonts/`: SIL Open Font License (the `OFL.txt` next to each font).
+- The Valkey name and logo are trademarks of LF Projects, LLC; use them under the [LF Projects trademark policy](https://lfprojects.org/policies/trademark-policy/).
+
+`scripts/import-workshop.mjs` stops if a source page carries an AWS proprietary
+copyright notice, so none is copied into this repository.

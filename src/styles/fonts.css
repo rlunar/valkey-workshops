@@ -1,0 +1,5 @@
+/* Valkey brand fonts (valkey-shareable-content/valkey-brand, SIL OFL; licences next to each file). */
+@font-face { font-family: 'Open Sans'; src: url('/brand/fonts/open-sans/OpenSans-Variable.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Play'; src: url('/brand/fonts/play/Play-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Play'; src: url('/brand/fonts/play/Play-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Cascadia Code'; src: url('/brand/fonts/cascadia-code/CascadiaCode-Variable.woff2') format('woff2'); font-weight: 200 700; font-display: swap; }

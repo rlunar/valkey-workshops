@@ -1,0 +1,51 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import fs from 'node:fs';
+
+// The sidebar follows the module order of the Workshop Studio guide (weights),
+// read from src/data/modules.json, which scripts/import-workshop.mjs writes.
+const { modules } = JSON.parse(fs.readFileSync(new URL('./src/data/modules.json', import.meta.url), 'utf8'));
+const sidebar = [
+  { label: 'Home', link: '/' },
+  ...modules.map((m) =>
+    m.lessons.length
+      ? {
+          label: m.title,
+          collapsed: true,
+          items: [{ label: 'Overview', link: `/${m.slug}/` }, ...m.lessons.map((l) => ({ label: l.title, link: `/${m.slug}/${l.slug}/` }))],
+        }
+      : { label: m.title, link: `/${m.slug}/` },
+  ),
+  { label: 'About', items: [{ label: 'Workshop tenets', link: '/about/tenets/' }] },
+];
+
+export default defineConfig({
+  site: process.env.SITE_URL || 'http://localhost:4321',
+  output: 'static',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [
+    starlight({
+      title: 'Valkey Workshops',
+      description: 'Hands-on Valkey workshops: data structures, caching, search, sessions, leaderboards, Kubernetes and migration.',
+      logo: { light: './src/assets/valkey-horizontal-color.svg', dark: './src/assets/valkey-horizontal-color-light.svg', alt: 'Valkey' },
+      favicon: '/favicon-32x32.png',
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rlunar/valkey-workshops' }],
+      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css'],
+      head: [
+        { tag: 'script', attrs: { src: '/vk-tabs.js', defer: true } },
+        // Not indexed while this is a preview (same rule as the valkey.io mockup).
+        { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+      ],
+      expressiveCode: {
+        themes: ['github-dark-default', 'github-light'],
+        plugins: [pluginLineNumbers()],
+        defaultProps: { showLineNumbers: false },
+        styleOverrides: { codeFontFamily: "'Cascadia Code', ui-monospace, Menlo, Consolas, monospace", borderRadius: '10px' },
+      },
+      pagefind: true,
+      sidebar,
+    }),
+  ],
+});

@@ -1,0 +1,55 @@
+/* Design tokens from the valkey.io mockup (valkey-sandbox/valkey.io/src/styles/tokens.css
+   and starlight.css), mapped onto Starlight. Colours are the Valkey brand palette:
+   BlueAura #6983FF, PurpleIndigo #30176E, BlackDenim #1A2026, BestWhite #FFFDFA. */
+:root {
+  --purple: #6983ff;
+  --purple-deep: #30176e;
+  --footer: #1a2026;
+  --radius: 14px;
+  --font: 'Open Sans', Helvetica, Arial, sans-serif;
+  --heading: 'Play', 'Open Sans', sans-serif;
+  --mono: 'Cascadia Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --ink: #10131b;
+  --ink-2: #2d3748;
+  --muted: #647782;
+  --paper: #f7f8fb;
+  --paper-2: #edf2ff;
+  --card: #ffffff;
+  --line: #dfe3eb;
+  --tag-bg: #e9edff;
+  --accent-ink: #30176e;
+  --code-bg: #eef0f7;
+  --link: #4258c7;
+  --shadow: rgba(48, 24, 110, 0.08);
+
+  --sl-font: var(--font);
+  --sl-font-mono: var(--mono);
+  --sl-color-accent-low: #e3e8ff;
+  --sl-color-accent: #4258c7;
+  --sl-color-accent-high: #30176e;
+}
+:root[data-theme='dark'] {
+  --ink: #e7eaf3;
+  --ink-2: #c9cfdc;
+  --muted: #9aa6b8;
+  --paper: #0e1117;
+  --paper-2: #121726;
+  --card: #161b24;
+  --line: #273041;
+  --tag-bg: #252052;
+  --accent-ink: #c9d2ff;
+  --code-bg: #1f2532;
+  --link: #9fb0ff;
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  --sl-color-accent-low: #1d1550;
+  --sl-color-accent: #6983ff;
+  --sl-color-accent-high: #c9d2ff;
+  --sl-color-black: #0e1117;
+  --sl-color-gray-6: #161b24;
+  --sl-color-gray-7: #12161e;
+  --sl-color-bg-nav: #161b24;
+  --sl-color-bg-sidebar: #12161e;
+  --sl-color-hairline: #273041;
+}

@@ -1,0 +1,380 @@
+---
+title: 27. Lua scripts
+sidebar:
+  order: 470
+---
+
+## Outcome
+
+You can run a check-and-write as one Lua script on the server with `EVAL`, pass it keys and arguments, and call it by its SHA1 digest with `EVALSHA`.
+
+**Time:** 8 minutes
+
+## Real-life use case
+
+The "one more stream?" check from the last lesson needs a read, a decision and two writes. As a script, it runs on the server in one round trip and nothing else runs in between, so there is no conflict and no retry. Rate limiters, inventory holds and idempotent updates are written the same way.
+
+## Diagram
+
+![The script checks streams-left, decrements it and adds the device in one step; the third device is refused](/static/diagrams/lessons/01-data-structures/lua-scripts.svg)
+
+[Open the animated diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts): one step per command in this lesson.
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart TD
+    s1["SET ds:account:42:streams-left 2<br/>→ OK"]
+    s2["DEL ds:account:42:devices<br/>→ (integer) 1"]
+    s3["EVAL 'return {KEYS[1], ARGV[1], ARGV[2]}' 1 ds:k a b<br/>→ 1) 'ds:k'"]
+    s4["EVAL 'local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1' 2 ds:account:42:streams-left ds:account:42:devices tv<br/>→ (integer) 1"]
+    s5["EVAL 'local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1' 2 ds:account:42:streams-left ds:account:42:devices phone<br/>→ (integer) 1"]
+    s6["EVAL 'local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1' 2 ds:account:42:streams-left ds:account:42:devices laptop<br/>→ (integer) 0"]
+    s7["SCRIPT LOAD 'local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1'<br/>→ 'af9379b8543978edbcabec62e9e5f34f36902307'"]
+    s8["SET ds:account:42:streams-left 1<br/>→ OK"]
+    s9["DEL ds:account:42:devices<br/>→ (integer) 1"]
+    s10["EVALSHA af9379b8543978edbcabec62e9e5f34f36902307 2 ds:account:42:streams-left ds:account:42:devices tv<br/>→ (integer) 1"]
+    s11["EVALSHA 0000000000000000000000000000000000000000 0<br/>→ (error) NOSCRIPT No matching script."]
+    s1 --> s2
+    s2 --> s3
+    s3 --> s4
+    s4 --> s5
+    s5 --> s6
+    s6 --> s7
+    s7 --> s8
+    s8 --> s9
+    s9 --> s10
+    s10 --> s11
+```
+
+</details>
+
+**In time order**
+
+![Without a script the client makes three round trips and another client can take the last stream in between; EVAL runs the whole check-and-write on the server in one round trip, with nothing in between](/static/diagrams/lessons/01-data-structures/lua-scripts-sequence.svg)
+
+[Open the animated sequence diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts-sequence)
+
+<details class="vk-expand"><summary>Mermaid sequence diagram</summary>
+
+```mermaid
+sequenceDiagram
+    participant w1 as worker A
+    participant valkey as Valkey
+    participant w2 as worker B
+    Note over w1,w2: Without a script: 3 round trips, and a race
+    w1->>valkey: GET ds:account:42:streams-left
+    valkey-->>w1: "1"
+    w2->>valkey: DECR ds:account:42:streams-left
+    valkey-->>w2: (integer) 0
+    Note over valkey: now 0 left
+    w1->>valkey: DECR ds:account:42:streams-left
+    valkey-->>w1: (integer) -1
+    w1->>valkey: SADD ds:account:42:devices phone
+    valkey-->>w1: (integer) 1
+    Note over w1,w2: With EVAL: 1 round trip, atomic
+    w1->>valkey: EVAL "if left>0 then DECR, SADD end" 2 …left …devices phone
+    valkey-->>w1: (integer) 1
+    valkey->>valkey: runs as one command
+    Note over valkey: no other command in between
+```
+
+</details>
+
+## Do it
+
+1. Open a console on the Workshop connection.
+
+<div class="vk-tabs">
+
+<div class="vk-tab" data-id="browser" data-label="Browser">
+
+In Valkey Admin (`/proxy/8082/` after your `.cloudfront.net` address), open the **Workshop** connection and choose **Send Command** (the `>_` icon). Paste one command at a time and choose **Send**.
+
+<details class="vk-expand"><summary>Recording: this lesson in Valkey Admin</summary>
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts.gif" alt="Valkey Admin Send Command running each command of this lesson in order" width="800" loading="lazy" decoding="async" />
+
+[Watch it as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts.mp4). Recorded with rrweb on the workshop instance.
+
+</details>
+
+</div>
+
+<div class="vk-tab" data-id="cli" data-label="CLI">
+
+```bash
+docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli'
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+127.0.0.1:6379>
+```
+
+</details>
+
+Paste one command at a time at the prompt.
+
+</div>
+
+</div>
+
+2. Reset the account to two streams:
+
+```bash
+SET ds:account:42:streams-left 2
+```
+
+![What SET does: Two streams allowed](/static/diagrams/lessons/01-data-structures/lua-scripts/step-01.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+OK
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/01.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/01.mp4)
+
+[Watch SET in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=1)
+
+</details>
+
+```bash
+DEL ds:account:42:devices
+```
+
+![What DEL does: No device streaming (0 if the set did not exist)](/static/diagrams/lessons/01-data-structures/lua-scripts/step-02.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 1
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/02.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/02.mp4)
+
+[Watch DEL in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=2)
+
+</details>
+
+3. See how a script receives its input. `1` is the number of key names; the rest are arguments:
+
+```bash
+EVAL "return {KEYS[1], ARGV[1], ARGV[2]}" 1 ds:k a b
+```
+
+![What EVAL does: KEYS holds the key names, ARGV the other arguments](/static/diagrams/lessons/01-data-structures/lua-scripts/step-03.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+1) "ds:k"
+2) "a"
+3) "b"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/03.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/03.mp4)
+
+[Watch EVAL in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=3)
+
+</details>
+
+4. Run the check-and-start script for three devices. It returns 1 if the device started and 0 if no stream was left:
+
+```bash
+EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1" 2 ds:account:42:streams-left ds:account:42:devices tv
+```
+
+![What EVAL for tv does: 2 streams left: decrement and add tv, in one step](/static/diagrams/lessons/01-data-structures/lua-scripts/step-04.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 1
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/04.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/04.mp4)
+
+[Watch EVAL for tv in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=4)
+
+</details>
+
+```bash
+EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1" 2 ds:account:42:streams-left ds:account:42:devices phone
+```
+
+![What EVAL for phone does: 1 left: phone starts](/static/diagrams/lessons/01-data-structures/lua-scripts/step-05.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 1
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/05.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/05.mp4)
+
+[Watch EVAL for phone in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=5)
+
+</details>
+
+```bash
+EVAL "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1" 2 ds:account:42:streams-left ds:account:42:devices laptop
+```
+
+![What EVAL for laptop does: 0 left: the script returns 0 and writes nothing](/static/diagrams/lessons/01-data-structures/lua-scripts/step-06.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 0
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/06.gif" alt="Valkey Admin sending EVAL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVAL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/06.mp4)
+
+[Watch EVAL for laptop in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=6)
+
+</details>
+
+5. Load the script once and call it by its SHA1 digest, so the client sends 40 bytes instead of the whole script:
+
+```bash
+SCRIPT LOAD "local left = tonumber(server.call('GET', KEYS[1]) or '0') if left <= 0 then return 0 end server.call('DECR', KEYS[1]) server.call('SADD', KEYS[2], ARGV[1]) return 1"
+```
+
+![What SCRIPT does: SCRIPT LOAD caches the script and returns its SHA1](/static/diagrams/lessons/01-data-structures/lua-scripts/step-07.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+"af9379b8543978edbcabec62e9e5f34f36902307"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/07.gif" alt="Valkey Admin sending SCRIPT and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch SCRIPT in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/07.mp4)
+
+[Watch SCRIPT in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=7)
+
+</details>
+
+```bash
+SET ds:account:42:streams-left 1
+```
+
+![What SET does: Give the account one stream back](/static/diagrams/lessons/01-data-structures/lua-scripts/step-08.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+OK
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/08.gif" alt="Valkey Admin sending SET and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch SET in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/08.mp4)
+
+[Watch SET in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=8)
+
+</details>
+
+```bash
+DEL ds:account:42:devices
+```
+
+![What DEL does: Clear the devices](/static/diagrams/lessons/01-data-structures/lua-scripts/step-09.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 1
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/09.gif" alt="Valkey Admin sending DEL and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch DEL in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/09.mp4)
+
+[Watch DEL in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=9)
+
+</details>
+
+```bash
+EVALSHA af9379b8543978edbcabec62e9e5f34f36902307 2 ds:account:42:streams-left ds:account:42:devices tv
+```
+
+![What EVALSHA does: EVALSHA runs the cached script](/static/diagrams/lessons/01-data-structures/lua-scripts/step-10.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(integer) 1
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/10.gif" alt="Valkey Admin sending EVALSHA and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVALSHA in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/10.mp4)
+
+[Watch EVALSHA in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=10)
+
+</details>
+
+```bash
+EVALSHA 0000000000000000000000000000000000000000 0
+```
+
+![What EVALSHA does: An unknown digest fails with NOSCRIPT; clients then send EVAL](/static/diagrams/lessons/01-data-structures/lua-scripts/step-11.svg)
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+(error) NOSCRIPT No matching script.
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/11.gif" alt="Valkey Admin sending EVALSHA and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch EVALSHA in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/11.mp4)
+
+[Watch EVALSHA in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts&step=11)
+
+</details>
+
+## Check
+
+Only the TV is streaming:
+
+```bash
+SMEMBERS ds:account:42:devices
+```
+
+<details class="vk-expand"><summary>Expected response</summary>
+
+```text
+1) "tv"
+```
+
+<img src="/static/recordings/lessons/01-data-structures/lua-scripts/12.gif" alt="Valkey Admin sending SMEMBERS and showing the response" width="800" loading="lazy" decoding="async" />
+
+[Watch SMEMBERS in Valkey Admin as a video (MP4)](/static/recordings/lessons/01-data-structures/lua-scripts/12.mp4)
+
+</details>
+
+## Why it works
+
+A script runs inside the server as one command: no other client's command runs until it returns, so the read and the writes cannot interleave, and there is nothing to retry. Pass every key it touches in `KEYS` (a cluster uses them to route the script; they must share a hash slot) and everything else in `ARGV`. Keep scripts short, because the server does nothing else while one runs. Valkey caches scripts in memory only; after a restart, `EVALSHA` returns `NOSCRIPT`, and clients such as GLIDE send the script again. Functions (next lesson) are stored with the data instead.
+
+## Next
+
+[28. Functions](../28-functions/)

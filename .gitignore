@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Astro / Node ---
+node_modules/
+.astro/
+# Media copied from the Workshop Studio repository by scripts/import-workshop.mjs (~430 MB).
+public/static/

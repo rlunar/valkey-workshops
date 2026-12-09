@@ -1,0 +1,89 @@
+/* Lesson elements produced by scripts/convert.mjs, in the valkey.io mockup style. */
+
+.sl-markdown-content :is(h1, h2, h3), h1#_top { font-family: var(--heading); letter-spacing: -0.01em; }
+.sl-markdown-content a:not([class]) { color: var(--link); }
+.sl-markdown-content img { max-width: 100%; height: auto; border-radius: 10px; }
+/* Diagram posters are fixed light cards (workshop tenet 15); keep them readable on dark pages. */
+:root[data-theme='dark'] .sl-markdown-content img[src$='.svg'] { background: #fffdfa; }
+
+/* Collapsed expanders (Workshop Studio ::::expand) */
+.sl-markdown-content details.vk-expand {
+  margin-block: 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--purple);
+  border-radius: 10px;
+  background: var(--card);
+}
+.sl-markdown-content details.vk-expand > summary {
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.sl-markdown-content details.vk-expand[open] > summary { border-bottom: 1px solid var(--line); }
+.sl-markdown-content details.vk-expand > :not(summary) { margin-inline: 0.9rem; }
+.sl-markdown-content details.vk-expand > :last-child { margin-bottom: 0.9rem; }
+
+/* Browser / CLI tabs (Workshop Studio ::::::tabs). Without JavaScript every tab
+   shows, each under its label; public/vk-tabs.js adds the tab bar. */
+.sl-markdown-content .vk-tabs {
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 1px 2px var(--shadow);
+  overflow: hidden;
+}
+.sl-markdown-content .vk-tab { padding: 0.25rem 1rem 1rem; }
+.sl-markdown-content .vk-tabs:not(.is-ready) .vk-tab::before {
+  content: attr(data-label);
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font: 700 0.75rem var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sl-markdown-content .vk-tabs.is-ready .vk-tab[hidden] { display: none; }
+.sl-markdown-content .vk-tablist {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 !important;
+  padding: 0.4rem 0.5rem 0;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+.sl-markdown-content .vk-tablist button {
+  padding: 0.45rem 1rem;
+  font: 600 0.9rem var(--font);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+.sl-markdown-content .vk-tablist button[aria-selected='true'] { color: var(--accent-ink); border-bottom-color: var(--purple); }
+.sl-markdown-content .vk-tablist button:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+
+/* Home page module cards */
+.vk-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.vk-module {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.vk-module:hover { transform: translateY(-2px); border-color: var(--purple); }
+.vk-module img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: 0 !important; margin: 0 !important; }
+.vk-module-body { padding: 0.9rem 1rem 1rem; }
+.vk-module-body strong { display: block; font: 700 1.05rem var(--heading); color: var(--ink); }
+.vk-module-meta { margin: 0.35rem 0 0 !important; font-size: 0.8rem; color: var(--muted); }
+.vk-module-summary { margin: 0.5rem 0 0 !important; font-size: 0.9rem; color: var(--ink-2); line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) { .vk-module { transition: none; } .vk-module:hover { transform: none; } }

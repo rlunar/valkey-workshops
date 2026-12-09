@@ -1,0 +1,38 @@
+---
+title: Valkey Workshops
+description: Hands-on Valkey workshops in short lessons of ten minutes or less.
+template: splash
+hero:
+  tagline: Hands-on labs for building fast, reliable applications with Valkey. Every lesson takes ten minutes or less, and every command shows its real reply.
+  image:
+    file: ../../assets/valkey-icon-periwinkle.svg
+  actions:
+    - text: Get started
+      link: /00-getting-started/
+      icon: right-arrow
+    - text: Workshop tenets
+      link: /about/tenets/
+      variant: minimal
+---
+
+import ModuleGrid from '../../components/ModuleGrid.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+## Modules
+
+Start with **Getting started**: every later module uses the connections it sets up. Each module stands alone after that, so pick the ones that match your work.
+
+<ModuleGrid />
+
+## Who should attend
+
+Developers, software engineers and solutions architects who build or run applications and want to use Valkey for caching, sessions, leaderboards, search and data modeling.
+
+## Prerequisites
+
+- Experience with a database and with the terminal
+- Basic Python
+
+<Aside type="caution" title="Cost">
+At an AWS-hosted event the AWS account is provided for you. If you deploy the workshop CloudFormation template in your own account, you pay for what it creates until you delete the stack: an Amazon EC2 instance (c8g.2xlarge by default) with a 100 GB Amazon EBS volume, an Amazon CloudFront distribution, and small AWS Lambda and AWS Secrets Manager usage.
+</Aside>
