@@ -49,6 +49,7 @@ sequenceDiagram
     Note left of svc: t = 0 s
     svc->>valkey: XREAD COUNT 2 STREAMS ds:events:playback 0
     valkey-->>svc: 2 entries
+    Note over valkey: 3 entries, unchanged
     Note left of svc: t = 1 s
     svc->>valkey: XREAD STREAMS ds:events:playback 1800000020000-0
     valkey-->>svc: 1 entry
@@ -60,6 +61,9 @@ sequenceDiagram
     valkey-->>player: "1800000040000-0"
     Note left of svc: t = 4 s
     valkey->>svc: 1800000040000-0 user 9 …
+    Note left of svc: t = 5 s
+    svc->>valkey: XREAD BLOCK 60000 STREAMS ds:events:playback 1800000040000-0
+    Note over valkey: reader waiting after 1800000040000-0
 ```
 
 </details>
@@ -108,11 +112,13 @@ Paste one command at a time at the prompt.
 
 2. Read from the start, and then only after an ID you already processed:
 
+`0` means every entry with an ID above `0-0`, so this reads from the start; `COUNT 2` returns the oldest two entries that lesson 20 left in the stream. The reply is a list with one item per stream, holding the key and its entries. Valkey keeps nothing about this client, so reading removes nothing and records no position.
+
 ```bash
 XREAD COUNT 2 STREAMS ds:events:playback 0
 ```
 
-![What XREAD does: 0 means from the beginning; COUNT 2 returns the first two](/static/diagrams/lessons/01-data-structures/streams-read/step-01.svg)
+![What XREAD does: 0 means from the beginning; COUNT 2 returns the oldest two; nothing is removed](/static/diagrams/lessons/01-data-structures/streams-read/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -136,11 +142,13 @@ XREAD COUNT 2 STREAMS ds:events:playback 0
 
 </details>
 
+`XREAD` returns only entries with an ID strictly greater than the one you pass. The client keeps the last ID it processed and sends it with the next call, so here only the newest entry comes back. If nothing is newer, the reply is nil.
+
 ```bash
 XREAD STREAMS ds:events:playback 1800000020000-0
 ```
 
-![What XREAD does: Only entries after 1800000020000-0: the client keeps that ID as its position](/static/diagrams/lessons/01-data-structures/streams-read/step-02.svg)
+![What XREAD does: Only entries with an ID above 1800000020000-0: the client keeps that ID as its position](/static/diagrams/lessons/01-data-structures/streams-read/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -158,11 +166,13 @@ XREAD STREAMS ds:events:playback 1800000020000-0
 
 </details>
 
+All keys are listed after `STREAMS`, followed by one starting ID for each key in the same order. `COUNT 1` applies to each stream, so the reply holds one entry from each.
+
 ```bash
 XREAD COUNT 1 STREAMS ds:events:playback ds:events:demo 0 0
 ```
 
-![What XREAD does: One call reads several streams, each from its own ID](/static/diagrams/lessons/01-data-structures/streams-read/step-03.svg)
+![What XREAD does: Several streams in one call, each from its own ID; COUNT 1 applies to each stream](/static/diagrams/lessons/01-data-structures/streams-read/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -183,6 +193,8 @@ XREAD COUNT 1 STREAMS ds:events:playback ds:events:demo 0 0
 
 3. In a second terminal tab, wait for the next new entry. `$` means "only entries added from now on"; the command waits up to 60 seconds. A waiting reader keeps its connection busy, so it runs in a terminal:
 
+`BLOCK 60000` parks the connection on the server for up to 60000 ms until an entry arrives, and the reply is nil if the time runs out. `$` is replaced by the stream's last ID when the command arrives, so only entries added after that count. Without `BLOCK`, `$` returns nil at once. The backslash keeps the inner shell from expanding `$`.
+
 ```bash
 docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli XREAD BLOCK 60000 STREAMS ds:events:playback \$'
 ```
@@ -197,11 +209,13 @@ docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valk
 
 4. Back in your first console, append an event within the 60 seconds:
 
+This append goes to the waiting reader as soon as it is written, with no polling. The reader's next call should pass this ID instead of `$`, so entries added between two calls are not missed. The reply here is only the new ID.
+
 ```bash
 XADD ds:events:playback 1800000040000-0 user 9 movie 155 action play position 0
 ```
 
-![What XADD does: The new entry wakes the waiting reader at once](/static/diagrams/lessons/01-data-structures/streams-read/step-05.svg)
+![What XADD does: The new entry wakes the waiting reader, which receives it at once](/static/diagrams/lessons/01-data-structures/streams-read/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

@@ -119,11 +119,13 @@ Paste one command at a time at the prompt.
 
 2. Rent two movies for 48 hours (172,800 seconds) and add one without a TTL:
 
+`HSETEX` writes two rentals and gives both fields a 48-hour TTL (`EX 172800`, in seconds) in one command, so a field is never stored without its expiry. The reply `1` means all fields were set; the hash key itself gets no TTL.
+
 ```bash
 HSETEX ds:user:42:rentals EX 172800 FIELDS 2 movie:603 HD movie:604 4K
 ```
 
-![What HSETEX does: HSETEX writes both fields and their TTL in one step; 1 means all were set](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-01.svg)
+![What HSETEX does: HSETEX writes both fields and a 48-hour TTL together; 1 means all were set](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -139,11 +141,13 @@ HSETEX ds:user:42:rentals EX 172800 FIELDS 2 movie:603 HD movie:604 4K
 
 </details>
 
+A plain `HSET` adds `movie:605` with no TTL, so this rental would stay until something deletes it. The same plain `HSET` on an existing field also clears that field's TTL, so rewrite a rental with `HSETEX ... KEEPTTL` if it must keep its expiry.
+
 ```bash
 HSET ds:user:42:rentals movie:605 SD
 ```
 
-![What HSET does: A plain HSET adds a field with no TTL](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-02.svg)
+![What HSET does: A plain HSET adds movie:605 with no TTL, so it never expires](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -159,11 +163,13 @@ HSET ds:user:42:rentals movie:605 SD
 
 </details>
 
+`HTTL` reads the remaining seconds of several fields in one call, in the order you list them. `-1` means the field exists without a TTL, and `-2` would mean the field does not exist; the first two values are 172800 only because they were just set, and they count down from there.
+
 ```bash
 HTTL ds:user:42:rentals FIELDS 3 movie:603 movie:604 movie:605
 ```
 
-![What HTTL does: HTTL returns each field's seconds left; -1 means no TTL](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-03.svg)
+![What HTTL does: HTTL returns each field's seconds left; -1 means the field has no TTL](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -183,11 +189,13 @@ HTTL ds:user:42:rentals FIELDS 3 movie:603 movie:604 movie:605
 
 3. Change field lifetimes: give `movie:605` 60 seconds, keep `movie:603` forever, end `movie:604` now (1 millisecond):
 
+`HEXPIRE` sets a TTL on fields that already exist and replies with one code per field: `1` means the TTL was set, `-2` means the field is missing. From now on `movie:605` is deleted 60 seconds later while the rest of the hash stays.
+
 ```bash
 HEXPIRE ds:user:42:rentals 60 FIELDS 1 movie:605
 ```
 
-![What HEXPIRE does: HEXPIRE sets one field's TTL](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-04.svg)
+![What HEXPIRE does: HEXPIRE gives movie:605 a 60 s TTL; only this field is affected](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -203,11 +211,13 @@ HEXPIRE ds:user:42:rentals 60 FIELDS 1 movie:605
 
 </details>
 
+`HGETEX` returns the value and changes the TTL in the same step; `PERSIST` removes the expiry, so `movie:603` becomes a permanent rental. The reply is the value, `HD`, not a status code.
+
 ```bash
 HGETEX ds:user:42:rentals PERSIST FIELDS 1 movie:603
 ```
 
-![What HGETEX does: HGETEX reads a field and changes its TTL; PERSIST removes it](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-05.svg)
+![What HGETEX does: HGETEX PERSIST returns HD and removes the TTL: movie:603 is kept for good](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -223,11 +233,13 @@ HGETEX ds:user:42:rentals PERSIST FIELDS 1 movie:603
 
 </details>
 
+`HPEXPIRE` is `HEXPIRE` in milliseconds, so a 1 ms TTL ends the rental of `movie:604` almost immediately. The reply `1` only says the TTL was set; the deletion happens right after, when the field is next touched or by the background expiry.
+
 ```bash
 HPEXPIRE ds:user:42:rentals 1 FIELDS 1 movie:604
 ```
 
-![What HPEXPIRE does: HPEXPIRE in milliseconds: the rental ends now](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-06.svg)
+![What HPEXPIRE does: HPEXPIRE 1 ms ends movie:604 at once; the other fields are untouched](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -243,11 +255,13 @@ HPEXPIRE ds:user:42:rentals 1 FIELDS 1 movie:604
 
 </details>
 
+`HGETALL` shows the hash after the expiry: `movie:604` is gone and `movie:603` and `movie:605` remain. An expired field is never returned, even if the background job has not freed it yet, and the hash is not deleted while other fields remain.
+
 ```bash
 HGETALL ds:user:42:rentals
 ```
 
-![What HGETALL does: The expired field is gone; the other two stay](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-07.svg)
+![What HGETALL does: The expired field is not returned; movie:603 and movie:605 stay](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -268,11 +282,13 @@ HGETALL ds:user:42:rentals
 
 4. Check that the key itself has no TTL:
 
+`TTL` on the hash key replies `-1`: the key has no expiry, because only fields carry one. The key is removed on its own only when its last field expires or is deleted.
+
 ```bash
 TTL ds:user:42:rentals
 ```
 
-![What TTL does: The hash never expires; only its fields do](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-08.svg)
+![What TTL does: TTL is -1: the hash has no expiry, only its fields do](/static/diagrams/lessons/01-data-structures/hash-field-expiration/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

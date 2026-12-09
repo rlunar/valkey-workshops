@@ -121,11 +121,13 @@ Paste one command at a time at the prompt.
 
 2. Create a key and copy it:
 
+Creates the movie title that the rest of the lesson copies and renames. It is a plain string with no TTL.
+
 ```bash
 SET ds:movie:603:title "The Matrix"
 ```
 
-![What SET does: The original key](/static/diagrams/lessons/01-data-structures/key-operations/step-01.svg)
+![What SET does: SET creates the title as a plain string with no expiry](/static/diagrams/lessons/01-data-structures/key-operations/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -141,11 +143,13 @@ OK
 
 </details>
 
+Duplicates the value on the server under a backup name, so the value never travels to the client. The reply 1 means the copy was made; 0 would mean the target already existed (`REPLACE` overwrites it). A TTL on the source would be copied as well.
+
 ```bash
 COPY ds:movie:603:title ds:movie:603:title:backup
 ```
 
-![What COPY does: COPY writes the same value under a second name; 1 means it copied](/static/diagrams/lessons/01-data-structures/key-operations/step-02.svg)
+![What COPY does: COPY writes the same value under a second name on the server; 1 means it copied](/static/diagrams/lessons/01-data-structures/key-operations/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -163,11 +167,13 @@ COPY ds:movie:603:title ds:movie:603:title:backup
 
 3. Rename the copy, and see that `RENAMENX` refuses to overwrite an existing key:
 
+Moves the backup to a new name in one step: the old name stops existing and the key keeps its value and its TTL. `RENAME` replaces a key that already has the new name without asking, which the next command guards against.
+
 ```bash
 RENAME ds:movie:603:title:backup ds:movie:603:title:old
 ```
 
-![What RENAME does: RENAME moves the value to a new name; the old name disappears](/static/diagrams/lessons/01-data-structures/key-operations/step-03.svg)
+![What RENAME does: RENAME moves the value to a new name in one step; the old name disappears](/static/diagrams/lessons/01-data-structures/key-operations/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -183,11 +189,13 @@ OK
 
 </details>
 
+Tries to rename the old key back onto the live title. That name is taken, so `NX` refuses: the reply is 0 and both keys are unchanged. Plain `RENAME` here would have overwritten the live title.
+
 ```bash
 RENAMENX ds:movie:603:title:old ds:movie:603:title
 ```
 
-![What RENAMENX does: RENAMENX renames only if the target does not exist; it does, so nothing changes](/static/diagrams/lessons/01-data-structures/key-operations/step-04.svg)
+![What RENAMENX does: RENAMENX refuses because the target exists: 0, and both keys stay as they were](/static/diagrams/lessons/01-data-structures/key-operations/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -205,11 +213,13 @@ RENAMENX ds:movie:603:title:old ds:movie:603:title
 
 4. Expire the old key at a fixed time (1 January 2030, as a Unix timestamp) instead of after a number of seconds:
 
+Sets an absolute expiry: Unix time 1893456000 is 1 January 2030, 00:00 UTC. Unlike `EXPIRE`, the deadline does not depend on when the command runs. The reply 1 means the TTL was set.
+
 ```bash
 EXPIREAT ds:movie:603:title:old 1893456000
 ```
 
-![What EXPIREAT does: EXPIREAT stores an absolute expiry time](/static/diagrams/lessons/01-data-structures/key-operations/step-05.svg)
+![What EXPIREAT does: EXPIREAT stores an absolute expiry time: 1 January 2030, 00:00 UTC](/static/diagrams/lessons/01-data-structures/key-operations/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -225,11 +235,13 @@ EXPIREAT ds:movie:603:title:old 1893456000
 
 </details>
 
+Returns the stored deadline itself, not the seconds left; `TTL` gives the seconds left. -1 would mean the key has no expiry and -2 that it does not exist.
+
 ```bash
 EXPIRETIME ds:movie:603:title:old
 ```
 
-![What EXPIRETIME does: EXPIRETIME returns that time; TTL would return the seconds left](/static/diagrams/lessons/01-data-structures/key-operations/step-06.svg)
+![What EXPIRETIME does: EXPIRETIME returns that moment; TTL would return the seconds left](/static/diagrams/lessons/01-data-structures/key-operations/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -247,11 +259,13 @@ EXPIRETIME ds:movie:603:title:old
 
 5. See when keys were last used. `TOUCH` counts as a use without reading the value:
 
+Marks keys as just used without reading their values. The reply counts the keys that exist, 2 of the 3 names, because the movie 999 key was never created.
+
 ```bash
 TOUCH ds:movie:603:title ds:movie:603:title:old ds:movie:999:title
 ```
 
-![What TOUCH does: TOUCH updates the last-access time of the keys that exist: 2 of 3](/static/diagrams/lessons/01-data-structures/key-operations/step-07.svg)
+![What TOUCH does: TOUCH resets the idle time of the 2 keys that exist without reading their values](/static/diagrams/lessons/01-data-structures/key-operations/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -267,11 +281,13 @@ TOUCH ds:movie:603:title ds:movie:603:title:old ds:movie:999:title
 
 </details>
 
+Returns the seconds since the key was last read or written. Right after the `TOUCH` it is 0 or 1. With an LRU `maxmemory-policy`, eviction removes the keys with the highest idle time first.
+
 ```bash
 OBJECT IDLETIME ds:movie:603:title
 ```
 
-![What OBJECT does: Seconds since the key was last read or written; eviction uses it to find cold keys](/static/diagrams/lessons/01-data-structures/key-operations/step-08.svg)
+![What OBJECT does: OBJECT IDLETIME is the seconds since the last access, the number LRU eviction uses](/static/diagrams/lessons/01-data-structures/key-operations/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -289,11 +305,13 @@ OBJECT IDLETIME ds:movie:603:title
 
 6. Find keys of one type. `SCAN … TYPE` filters on the server:
 
+Creates a hash named `ds:movie:603`, next to the string keys that start with the same text. The reply 1 is the number of fields added. The next two scans must tell the types apart.
+
 ```bash
 HSET ds:movie:603 title "The Matrix"
 ```
 
-![What HSET does: A hash under a similar name](/static/diagrams/lessons/01-data-structures/key-operations/step-09.svg)
+![What HSET does: HSET adds a hash whose name matches the same pattern as the two strings](/static/diagrams/lessons/01-data-structures/key-operations/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -309,11 +327,13 @@ HSET ds:movie:603 title "The Matrix"
 
 </details>
 
+Returns a cursor and the matching keys; cursor 0 means the scan is complete. `MATCH` filters by name and `TYPE string` keeps only strings, so the hash is left out although its name fits the pattern.
+
 ```bash
 SCAN 0 MATCH ds:movie:603* TYPE string COUNT 1000
 ```
 
-![What SCAN does: Only the string keys match](/static/diagrams/lessons/01-data-structures/key-operations/step-10.svg)
+![What SCAN does: TYPE string keeps the two strings; the hash is skipped even though its name matches](/static/diagrams/lessons/01-data-structures/key-operations/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -331,11 +351,13 @@ SCAN 0 MATCH ds:movie:603* TYPE string COUNT 1000
 
 </details>
 
+The same pattern with `TYPE hash` returns only `ds:movie:603`. Both scans still walk the whole keyspace in batches; the filter only decides what is returned.
+
 ```bash
 SCAN 0 MATCH ds:movie:603* TYPE hash COUNT 1000
 ```
 
-![What SCAN does: Only the hash matches](/static/diagrams/lessons/01-data-structures/key-operations/step-11.svg)
+![What SCAN does: TYPE hash keeps only ds:movie:603](/static/diagrams/lessons/01-data-structures/key-operations/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

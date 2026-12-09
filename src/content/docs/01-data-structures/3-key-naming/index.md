@@ -83,11 +83,13 @@ Paste one command at a time at the prompt.
 
 2. Create keys for two entity types:
 
+Starts the naming scheme: prefix `ds:`, entity type `movie`, id `603`, attribute `title`, joined by `:`. Valkey does not interpret the colons; the convention is for people and for tools such as the Key Browser.
+
 ```bash
 SET ds:movie:603:title "The Matrix"
 ```
 
-![What SET does: prefix ds, type movie, id 603, field title](/static/diagrams/lessons/01-data-structures/key-naming/step-01.svg)
+![What SET does: The name carries the structure: prefix ds, type movie, id 603, field title](/static/diagrams/lessons/01-data-structures/key-naming/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -103,11 +105,13 @@ OK
 
 </details>
 
+A second movie with the same pattern and a different id. Both keys now match `ds:movie:*`, and one `SET` per attribute keeps each value independent.
+
 ```bash
 SET ds:movie:604:title "The Matrix Reloaded"
 ```
 
-![What SET does: Same pattern, another id](/static/diagrams/lessons/01-data-structures/key-naming/step-02.svg)
+![What SET does: Same pattern, another id: keys of one type share a prefix](/static/diagrams/lessons/01-data-structures/key-naming/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -123,11 +127,13 @@ OK
 
 </details>
 
+A different entity type under the same application prefix. Only the type segment differs, so one pattern can select movies and another can select users.
+
 ```bash
 SET ds:user:42:plan premium
 ```
 
-![What SET does: Another entity type under the same prefix](/static/diagrams/lessons/01-data-structures/key-naming/step-03.svg)
+![What SET does: Another entity type under the same prefix; only the type segment differs](/static/diagrams/lessons/01-data-structures/key-naming/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -145,11 +151,13 @@ OK
 
 3. Find the movie keys by pattern. `SCAN` walks the keyspace a few keys at a time; `KEYS ds:*` would block the server while it reads every key.
 
+Walks the keyspace in batches and returns the names that match `ds:movie:*`, so the user key is left out. `COUNT 1000` is a hint for the work per call, not a limit on results, and the cursor 0 in the reply means the scan is complete.
+
 ```bash
 SCAN 0 MATCH ds:movie:* COUNT 1000
 ```
 
-![What SCAN does: SCAN returns a cursor (0: done) and the names that match](/static/diagrams/lessons/01-data-structures/key-naming/step-04.svg)
+![What SCAN does: SCAN returns a cursor (0: done) and only the names that match the pattern](/static/diagrams/lessons/01-data-structures/key-naming/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -173,11 +181,13 @@ In Valkey Admin, choose **Key Browser** (the key icon) and expand **ds**. The br
 
 4. Compare the memory of a long and a short name:
 
+Reports the bytes used by the key: its name, its value and the bookkeeping for the key itself. The name counts, because Valkey stores the full key string for every key.
+
 ```bash
 MEMORY USAGE ds:user:42:plan
 ```
 
-![What MEMORY does: 40 bytes: the name, the value and the key's header](/static/diagrams/lessons/01-data-structures/key-naming/step-05.svg)
+![What MEMORY does: MEMORY USAGE counts the key name, the value and the key's overhead: 40 bytes](/static/diagrams/lessons/01-data-structures/key-naming/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -193,11 +203,13 @@ MEMORY USAGE ds:user:42:plan
 
 </details>
 
+Stores the same value under a 7-byte name instead of the 15-byte one. The value is identical, so any difference in size comes from the name.
+
 ```bash
 SET ds:u42p premium
 ```
 
-![What SET does: The same value under a shorter name](/static/diagrams/lessons/01-data-structures/key-naming/step-06.svg)
+![What SET does: The same value under a 7-byte name instead of 15 bytes](/static/diagrams/lessons/01-data-structures/key-naming/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -213,11 +225,13 @@ OK
 
 </details>
 
+The reply is 8 bytes smaller than before, the same as the 8 bytes dropped from the name. At a few keys this is nothing; at millions it adds up, which is why readable beats clever until scale demands otherwise.
+
 ```bash
 MEMORY USAGE ds:u42p
 ```
 
-![What MEMORY does: 8 bytes less](/static/diagrams/lessons/01-data-structures/key-naming/step-07.svg)
+![What MEMORY does: The shorter name saves exactly the 8 bytes it dropped](/static/diagrams/lessons/01-data-structures/key-naming/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -233,11 +247,13 @@ MEMORY USAGE ds:u42p
 
 </details>
 
+Removes the experiment key so that only the readable names remain. The reply 1 is the number of keys deleted.
+
 ```bash
 DEL ds:u42p
 ```
 
-![What DEL does: Remove the experiment](/static/diagrams/lessons/01-data-structures/key-naming/step-08.svg)
+![What DEL does: DEL removes the experiment; the readable names stay](/static/diagrams/lessons/01-data-structures/key-naming/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

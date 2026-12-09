@@ -52,12 +52,17 @@ sequenceDiagram
     p2-->>prod: "1800000200000-0"
     prod->>p2: XADD …:{p2} 1800000200200-0 user 42 … pause
     p2-->>prod: "1800000200200-0"
+    g->>p2: XGROUP CREATE ds:events:plays:{p2} analytics 0
+    p2-->>g: OK
     g->>p2: XREADGROUP GROUP analytics a1 COUNT 10 … >
     p2-->>g: 2 entries
     g->>p2: XINFO GROUPS ds:events:plays:{p2}
     p2-->>g: lag 0
+    g->>p2: XRANGE …:{p2} 1800000200100 +
+    p2-->>g: 1 entry
     prod->>p2: XTRIM …:{p2} MINID 1800000200100
     p2-->>prod: (integer) 1
+    Note over p2: 1 entry left
 ```
 
 </details>
@@ -104,11 +109,13 @@ Paste one command at a time at the prompt.
 
 2. Partition the stream like a topic: one key per partition, chosen by a hash of the user id. The hash tag `{p2}` decides the cluster slot:
 
+A cluster hashes the key to one of 16384 slots, and when the key has a `{tag}` only the text inside the braces is hashed. Keys with the same tag share a slot, and `p0` gives slot 15882 on its own, so each partition key lives in its own slot and can sit on a different shard.
+
 ```bash
 CLUSTER KEYSLOT ds:events:plays:{p0}
 ```
 
-![What CLUSTER does: Each partition key maps to a slot; in a cluster, different slots can live on different shards](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-01.svg)
+![What CLUSTER does: Only the {p0} tag is hashed, so each partition key gets its own slot](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -122,11 +129,13 @@ CLUSTER KEYSLOT ds:events:plays:{p0}
 
 </details>
 
+The producer hashes the user ID to choose a partition key, and user 42 maps to `{p2}`. All of that user's events go to the same stream, so their order is kept.
+
 ```bash
 XADD ds:events:plays:{p2} 1800000200000-0 user 42 movie 603 action play
 ```
 
-![What XADD does: User 42 always goes to p2, so the user's events stay in order](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-02.svg)
+![What XADD does: User 42 maps to p2, so that user's events always land in the same stream](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -140,11 +149,13 @@ XADD ds:events:plays:{p2} 1800000200000-0 user 42 movie 603 action play
 
 </details>
 
+User 7 maps to `{p3}`, a different key with its own entries and IDs. IDs are ordered inside one key only, as offsets are inside one Kafka partition.
+
 ```bash
 XADD ds:events:plays:{p3} 1800000200100-0 user 7 movie 27205 action play
 ```
 
-![What XADD does: User 7 goes to p3](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-03.svg)
+![What XADD does: User 7 maps to p3: its own key and its own sequence of IDs](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -158,11 +169,13 @@ XADD ds:events:plays:{p3} 1800000200100-0 user 7 movie 27205 action play
 
 </details>
 
+User 42 again, so the pause goes to `{p2}` with a higher ID. The stream now has two entries for this user, in order.
+
 ```bash
 XADD ds:events:plays:{p2} 1800000200200-0 user 42 movie 603 action pause
 ```
 
-![What XADD does: User 42 again: p2](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-04.svg)
+![What XADD does: User 42 again: p2 gets a second entry with a higher ID, order kept](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -178,11 +191,13 @@ XADD ds:events:plays:{p2} 1800000200200-0 user 42 movie 603 action pause
 
 3. Consume a partition with a group, and read the lag, like a Kafka consumer group's offset and lag:
 
+A group belongs to one stream key, so a consumer group over all partitions needs the same group created on each key. This one starts at `0`, the beginning of `{p2}`.
+
 ```bash
 XGROUP CREATE ds:events:plays:{p2} analytics 0
 ```
 
-![What XGROUP does: One group per partition key](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-05.svg)
+![What XGROUP does: The group is created on one partition key and starts at 0, the beginning](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -196,11 +211,13 @@ OK
 
 </details>
 
+a1 receives both entries in ID order and the group's last-delivered ID moves to the second. Nothing is committed yet, since this lesson does not call `XACK`, so both entries stay pending for a1.
+
 ```bash
 XREADGROUP GROUP analytics a1 COUNT 10 STREAMS ds:events:plays:{p2} >
 ```
 
-![What XREADGROUP does: Both entries, in order](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-06.svg)
+![What XREADGROUP does: a1 reads both entries in ID order; they stay pending until acknowledged](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -216,11 +233,13 @@ XREADGROUP GROUP analytics a1 COUNT 10 STREAMS ds:events:plays:{p2} >
 
 </details>
 
+`last-delivered-id` plays the part of the offset, and `entries-read` is 2. `lag` is 0, so the group has caught up with the partition.
+
 ```bash
 XINFO GROUPS ds:events:plays:{p2}
 ```
 
-![What XINFO does: last-delivered-id is the group's offset; lag 0 means it is caught up](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-07.svg)
+![What XINFO does: last-delivered-id is the group's offset; entries read 2, lag 0: caught up](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -244,11 +263,13 @@ XINFO GROUPS ds:events:plays:{p2}
 
 4. Replay from a point in time and apply time-based retention, like seeking to a timestamp and `retention.ms`:
 
+The ID is a timestamp, so a bare millisecond value seeks by time: this returns only entries from that millisecond onward. It reads the stream directly and does not move the group.
+
 ```bash
 XRANGE ds:events:plays:{p2} 1800000200100 +
 ```
 
-![What XRANGE does: Every entry from a millisecond timestamp on: a seek by time](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-08.svg)
+![What XRANGE does: XRANGE from a ms timestamp seeks by time; the group is not moved](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -265,11 +286,13 @@ XRANGE ds:events:plays:{p2} 1800000200100 +
 
 </details>
 
+`MINID` removes entries older than the timestamp, which is what `retention.ms` does for a topic. Valkey has no background retention setting, so you run the trim yourself or add `MINID` or `MAXLEN` to `XADD`. One entry is older than the limit, so the reply is 1.
+
 ```bash
 XTRIM ds:events:plays:{p2} MINID 1800000200100
 ```
 
-![What XTRIM does: Drop entries older than a timestamp: retention by age](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-09.svg)
+![What XTRIM does: MINID drops the entry older than the timestamp: retention by age, run by you](/static/diagrams/lessons/01-data-structures/streams-and-kafka-commands/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

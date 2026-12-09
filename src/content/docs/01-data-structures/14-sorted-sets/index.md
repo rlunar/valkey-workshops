@@ -43,6 +43,37 @@ flowchart TD
 
 </details>
 
+**How the sorted set is stored**
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-sequence" title="Equal scores sort by name; a sorted set is a listpack up to 128 members of 64 bytes and a btree beyond" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sorted-sets-sequence">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid sequence diagram</summary>
+
+```mermaid
+sequenceDiagram
+    participant app as Application
+    participant valkey as Valkey
+    Note over app,valkey: Order for equal scores
+    app->>valkey: ZADD ds:demo:ties 5 b 5 a 5 c
+    valkey-->>app: (integer) 3
+    Note over valkey: listpack
+    app->>valkey: ZRANGE ds:demo:ties 0 -1 WITHSCORES
+    valkey-->>app: a, 5, b, 5, c, 5
+    Note over valkey: order: a, b, c
+    Note over app,valkey: Growing
+    app->>valkey: ZADD ds:demo:board (128 members)
+    valkey-->>app: (integer) 128
+    Note over valkey: listpack
+    app->>valkey: ZADD ds:demo:board (member 129)
+    valkey-->>app: (integer) 1
+    Note over valkey: btree
+    app->>valkey: ZADD ds:demo:long (65-byte member)
+    valkey-->>app: (integer) 1
+    Note over valkey: btree
+```
+
+</details>
+
 ## Do it
 
 1. Open a console on the Workshop connection.
@@ -85,11 +116,13 @@ Paste one command at a time at the prompt.
 
 2. Load this week's play counts and read the top three:
 
+`ZADD` takes score and member pairs, score first, and replies with how many members were new. Each member is stored once with its score and kept in score order, so the application never sorts. A small sorted set is a `listpack`; past 128 members, or with a member over 64 bytes, it becomes a `btree` (see the second diagram).
+
 ```bash
 ZADD ds:top:week 120 603 95 604 80 605 310 27205 260 157336 150 155
 ```
 
-![What ZADD does: Six members, kept in score order](/static/diagrams/lessons/01-data-structures/sorted-sets/step-01.svg)
+![What ZADD does: ZADD keeps members ordered by score; the table lists them from the highest, as REV reads](/static/diagrams/lessons/01-data-structures/sorted-sets/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -105,11 +138,13 @@ ZADD ds:top:week 120 603 95 604 80 605 310 27205 260 157336 150 155
 
 </details>
 
+`ZRANGE` reads by rank, and `REV` counts from the highest score, so ranks 0 to 2 are the three most played movies. `WITHSCORES` makes the reply alternate member and score. The cost is O(log N) to find the start plus the members returned.
+
 ```bash
 ZRANGE ds:top:week 0 2 REV WITHSCORES
 ```
 
-![What ZRANGE does: REV reads from the highest score: ranks 0 to 2](/static/diagrams/lessons/01-data-structures/sorted-sets/step-02.svg)
+![What ZRANGE does: ZRANGE REV 0 2 reads ranks 0 to 2, counted from the highest score](/static/diagrams/lessons/01-data-structures/sorted-sets/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -132,11 +167,13 @@ ZRANGE ds:top:week 0 2 REV WITHSCORES
 
 3. Movie 605 gets 50 more plays. Read its score and its rank (0 is the top):
 
+`ZINCRBY` adds to a score in one step, creates the member at the increment if it is missing, and replies with the new score as text. 605 goes from 80 to 130 and moves past 604 and 603 without any sorting in the application. Decimal and negative increments work too.
+
 ```bash
 ZINCRBY ds:top:week 50 605
 ```
 
-![What ZINCRBY does: ZINCRBY adds to the score and moves 605 past 603 and 604](/static/diagrams/lessons/01-data-structures/sorted-sets/step-03.svg)
+![What ZINCRBY does: ZINCRBY adds 50: 605 goes from 80 to 130 and moves up past 604 and 603](/static/diagrams/lessons/01-data-structures/sorted-sets/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -152,11 +189,13 @@ ZINCRBY ds:top:week 50 605
 
 </details>
 
+`ZREVRANK` returns the position counted from the highest score, where 0 is the top. Three movies score higher than 605, so the reply is 3. `ZRANK` counts from the lowest score instead, and both reply nil for a member that is not in the set.
+
 ```bash
 ZREVRANK ds:top:week 605
 ```
 
-![What ZREVRANK does: Rank 3 from the top: fourth place](/static/diagrams/lessons/01-data-structures/sorted-sets/step-04.svg)
+![What ZREVRANK does: ZREVRANK counts from the top: three movies score higher than 605, so its rank is 3](/static/diagrams/lessons/01-data-structures/sorted-sets/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -174,11 +213,13 @@ ZREVRANK ds:top:week 605
 
 4. Read by score instead of by rank:
 
+`BYSCORE` makes the two numbers score bounds, both included, instead of ranks, and the reply runs from the lowest score to the highest. Here that is every movie with 100 to 200 plays. Write `(100` to exclude a bound.
+
 ```bash
 ZRANGE ds:top:week 100 200 BYSCORE WITHSCORES
 ```
 
-![What ZRANGE does: BYSCORE: members with scores from 100 to 200, lowest first](/static/diagrams/lessons/01-data-structures/sorted-sets/step-05.svg)
+![What ZRANGE does: BYSCORE returns the members scoring 100 to 200, lowest first, whatever their rank](/static/diagrams/lessons/01-data-structures/sorted-sets/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -199,11 +240,13 @@ ZRANGE ds:top:week 100 200 BYSCORE WITHSCORES
 
 </details>
 
+`ZCOUNT` counts the members in a score range and returns only the number, so no members cross the network. `+inf` means no upper bound. Five movies have 100 plays or more.
+
 ```bash
 ZCOUNT ds:top:week 100 +inf
 ```
 
-![What ZCOUNT does: ZCOUNT counts a score range without reading it](/static/diagrams/lessons/01-data-structures/sorted-sets/step-06.svg)
+![What ZCOUNT does: ZCOUNT counts the members scoring 100 or more, five of them, without returning them](/static/diagrams/lessons/01-data-structures/sorted-sets/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -221,11 +264,13 @@ ZCOUNT ds:top:week 100 +inf
 
 5. Only raise a score, never lower it (`GT`):
 
+`GT` makes `ZADD` update an existing member only when the new score is higher. 100 is below 120, so nothing changes and the reply is 0. It keeps a best score safe when updates arrive out of order.
+
 ```bash
 ZADD ds:top:week GT 100 603
 ```
 
-![What ZADD does: 100 is lower than 120, so GT keeps 120](/static/diagrams/lessons/01-data-structures/sorted-sets/step-07.svg)
+![What ZADD does: GT only accepts a higher score: 100 is below 120, so 603 keeps 120](/static/diagrams/lessons/01-data-structures/sorted-sets/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -241,11 +286,13 @@ ZADD ds:top:week GT 100 603
 
 </details>
 
+140 is higher than 120, so 603 is updated and moves up one place, past 605. The reply is still 0 because `ZADD` counts only new members by default; add `CH` to count changed scores as well.
+
 ```bash
 ZADD ds:top:week GT 140 603
 ```
 
-![What ZADD does: 140 is higher: 603 moves up (0 because no member was added)](/static/diagrams/lessons/01-data-structures/sorted-sets/step-08.svg)
+![What ZADD does: 140 is above 120, so GT updates 603; the reply is 0 because no member was added](/static/diagrams/lessons/01-data-structures/sorted-sets/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -261,11 +308,13 @@ ZADD ds:top:week GT 140 603
 
 </details>
 
+`ZREM` deletes members by name, needs no score, and replies with how many it removed. Removing the last member of a sorted set deletes the key.
+
 ```bash
 ZREM ds:top:week 604
 ```
 
-![What ZREM does: ZREM removes a member](/static/diagrams/lessons/01-data-structures/sorted-sets/step-09.svg)
+![What ZREM does: ZREM deletes 604 by member name; its score is not needed](/static/diagrams/lessons/01-data-structures/sorted-sets/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -303,7 +352,7 @@ ZCARD ds:top:week
 
 ## Why it works
 
-A sorted set keeps a hash table (member to score) and a skip list ordered by score, so reading a score is constant-time, and finding a rank or a range costs `O(log N)` plus the members returned. Members with the same score sort by name. A small sorted set is a `listpack`; past 128 members it converts. Scores are 64-bit floats, so they are exact for integers up to 2^53.
+A sorted set keeps every member with its score in score order, so reading a score is a lookup and finding a rank or a range costs `O(log N)` plus the members returned. Members with the same score sort by name, byte by byte. A small sorted set is a `listpack`; in Valkey 9.2 it converts to a `btree` past 128 members or when a member is longer than 64 bytes. Scores are 64-bit floats, so they are exact for integers up to 2^53.
 
 ## Next
 

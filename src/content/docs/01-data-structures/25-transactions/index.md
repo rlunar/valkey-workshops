@@ -129,11 +129,13 @@ Paste one command at a time at the prompt.
 
 2. Set up the three keys a play updates:
 
+Creates the view counter for movie 603 at 10. A number written with `SET` is stored as an integer, so the `INCR` that is queued later can add to it directly.
+
 ```bash
 SET ds:views:movie:603 10
 ```
 
-![What SET does: The view counter](/static/diagrams/lessons/01-data-structures/transactions/step-01.svg)
+![What SET does: SET stores 10 as an integer: the counter as it is before the play](/static/diagrams/lessons/01-data-structures/transactions/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -145,11 +147,13 @@ OK
 
 </details>
 
+Creates the movie hash with a title and a views field. `HSET` replies with the number of fields it created, not the number it wrote, so `0` means both fields already existed and were overwritten. A hash this small is a `listpack`.
+
 ```bash
 HSET ds:movie:603 title "The Matrix" views 10
 ```
 
-![What HSET does: The movie hash (0: the fields may already exist from lesson 7)](/static/diagrams/lessons/01-data-structures/transactions/step-02.svg)
+![What HSET does: HSET creates the hash; 0 new fields means title and views already existed](/static/diagrams/lessons/01-data-structures/transactions/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -161,11 +165,13 @@ HSET ds:movie:603 title "The Matrix" views 10
 
 </details>
 
+Puts movie 603 on this week's top list with a score of 120. `ZADD` replies with the number of members it added, so `0` means 603 was already on the list from [lesson 14](../14-sorted-sets/) and only its score was set.
+
 ```bash
 ZADD ds:top:week 120 603
 ```
 
-![What ZADD does: The weekly board](/static/diagrams/lessons/01-data-structures/transactions/step-03.svg)
+![What ZADD does: ZADD puts movie 603 on the weekly board with score 120](/static/diagrams/lessons/01-data-structures/transactions/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -179,11 +185,13 @@ ZADD ds:top:week 120 603
 
 3. Queue the three updates and run them together:
 
+Starts a transaction on this connection. From here Valkey does not run your commands: it appends each one to a queue that belongs to this connection and answers `QUEUED`. Other clients are not affected and keep reading and writing as usual.
+
 ```bash
 MULTI
 ```
 
-![What MULTI does: MULTI: from now on this connection queues commands](/static/diagrams/lessons/01-data-structures/transactions/step-04.svg)
+![What MULTI does: MULTI opens an empty queue on this connection; no key is touched](/static/diagrams/lessons/01-data-structures/transactions/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -195,11 +203,13 @@ OK
 
 </details>
 
+Queues the play count. `QUEUED` only says the command was accepted and parsed; the counter is still 10 and nothing has been counted yet.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: Queued, not run](/static/diagrams/lessons/01-data-structures/transactions/step-05.svg)
+![What INCR does: INCR is queued, not run: the counter is still 10](/static/diagrams/lessons/01-data-structures/transactions/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -211,11 +221,13 @@ QUEUED
 
 </details>
 
+Queues the same play on the movie hash. Queuing changes no key, so the three updates of a play stay invisible until `EXEC`.
+
 ```bash
 HINCRBY ds:movie:603 views 1
 ```
 
-![What HINCRBY does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-06.svg)
+![What HINCRBY does: HINCRBY joins the queue; still nothing is applied](/static/diagrams/lessons/01-data-structures/transactions/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -227,11 +239,13 @@ QUEUED
 
 </details>
 
+Queues a +1 on the weekly score of movie 603, the last of the three updates a play needs. A client that reads any of the three keys now still sees the values from before the play.
+
 ```bash
 ZINCRBY ds:top:week 1 603
 ```
 
-![What ZINCRBY does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-07.svg)
+![What ZINCRBY does: ZINCRBY is the third queued command; the keys still hold their old values](/static/diagrams/lessons/01-data-structures/transactions/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -243,11 +257,13 @@ QUEUED
 
 </details>
 
+Runs the queue in order as one unit, and no command from another client runs between the three. The reply has one entry per queued command: the new counter, the new hash field, and the new score, which `ZINCRBY` returns as quoted text.
+
 ```bash
 EXEC
 ```
 
-![What EXEC does: EXEC runs all three back to back and returns one reply per command](/static/diagrams/lessons/01-data-structures/transactions/step-08.svg)
+![What EXEC does: EXEC runs the queue back to back: counter, hash field and score all move to 11, 11, 121](/static/diagrams/lessons/01-data-structures/transactions/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -263,11 +279,13 @@ EXEC
 
 4. Cancel a transaction with `DISCARD`:
 
+Starts a second queue. `EXEC` emptied the first one and left queuing mode, so every transaction needs its own `MULTI`.
+
 ```bash
 MULTI
 ```
 
-![What MULTI does: Start a new queue](/static/diagrams/lessons/01-data-structures/transactions/step-09.svg)
+![What MULTI does: EXEC emptied the old queue, so MULTI starts a fresh one](/static/diagrams/lessons/01-data-structures/transactions/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -279,11 +297,13 @@ OK
 
 </details>
 
+Queues one `INCR` so there is something to cancel. It has not run, so the counter is still 11.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-10.svg)
+![What INCR does: INCR is queued: it has not run, so the counter is still 11](/static/diagrams/lessons/01-data-structures/transactions/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -295,11 +315,13 @@ QUEUED
 
 </details>
 
+Throws the queue away and leaves queuing mode. Nothing in it ever ran, so no key changed. Use it when the application decides halfway not to go ahead.
+
 ```bash
 DISCARD
 ```
 
-![What DISCARD does: DISCARD drops the queue; nothing ran](/static/diagrams/lessons/01-data-structures/transactions/step-11.svg)
+![What DISCARD does: DISCARD drops the queue unrun: no key changes](/static/diagrams/lessons/01-data-structures/transactions/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -311,11 +333,13 @@ OK
 
 </details>
 
+Reads the counter outside any transaction. It is still 11, which shows that the queued `INCR` never ran.
+
 ```bash
 GET ds:views:movie:603
 ```
 
-![What GET does: Still 11](/static/diagrams/lessons/01-data-structures/transactions/step-12.svg)
+![What GET does: GET still returns 11: the discarded INCR never ran](/static/diagrams/lessons/01-data-structures/transactions/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -329,11 +353,13 @@ GET ds:views:movie:603
 
 5. A command that fails while running does not stop the others, and nothing is rolled back:
 
+Starts a queue to show what happens when a command fails while it runs, as opposed to while it is queued.
+
 ```bash
 MULTI
 ```
 
-![What MULTI does: Start a queue](/static/diagrams/lessons/01-data-structures/transactions/step-13.svg)
+![What MULTI does: A new queue, to see what a failing command does](/static/diagrams/lessons/01-data-structures/transactions/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -345,11 +371,13 @@ OK
 
 </details>
 
+Queues an increment that will work. It is the first of two `INCR`s on either side of a command that cannot.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-14.svg)
+![What INCR does: The first INCR is queued](/static/diagrams/lessons/01-data-structures/transactions/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -361,11 +389,13 @@ QUEUED
 
 </details>
 
+Queues a hash command on a key that holds a string. Valkey checks the syntax now but the key's type only when the command runs, so it answers `QUEUED` even though this will fail.
+
 ```bash
 HSET ds:views:movie:603 field value
 ```
 
-![What HSET does: Queued: the server does not check types until the command runs](/static/diagrams/lessons/01-data-structures/transactions/step-15.svg)
+![What HSET does: HSET on a string key is queued: types are checked only when a command runs](/static/diagrams/lessons/01-data-structures/transactions/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -377,11 +407,13 @@ QUEUED
 
 </details>
 
+Queues a second increment after the bad command. The next step shows whether it still runs.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-16.svg)
+![What INCR does: The second INCR is queued after the bad command](/static/diagrams/lessons/01-data-structures/transactions/step-16.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -393,11 +425,13 @@ QUEUED
 
 </details>
 
+Runs all three. The `HSET` fails with `WRONGTYPE`, and its error is the second entry of the reply, while both `INCR`s ran and stay applied: the counter goes from 11 to 13. There is no rollback, so read every entry of the reply.
+
 ```bash
 EXEC
 ```
 
-![What EXEC does: The HSET fails on a string key; both INCRs still ran](/static/diagrams/lessons/01-data-structures/transactions/step-17.svg)
+![What EXEC does: HSET fails with WRONGTYPE, but both INCRs ran: 13, and nothing is rolled back](/static/diagrams/lessons/01-data-structures/transactions/step-17.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -413,11 +447,13 @@ EXEC
 
 6. A command with a syntax error is rejected while queuing, and then `EXEC` runs nothing:
 
+Starts a queue to show the other kind of error, one that Valkey catches while the command is being queued.
+
 ```bash
 MULTI
 ```
 
-![What MULTI does: Start a queue](/static/diagrams/lessons/01-data-structures/transactions/step-18.svg)
+![What MULTI does: A new queue, to see an error that appears while queuing](/static/diagrams/lessons/01-data-structures/transactions/step-18.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -429,11 +465,13 @@ OK
 
 </details>
 
+Queues a valid command first. It will be dropped along with the rest of the queue.
+
 ```bash
 INCR ds:views:movie:603
 ```
 
-![What INCR does: Queued](/static/diagrams/lessons/01-data-structures/transactions/step-19.svg)
+![What INCR does: The valid INCR is queued](/static/diagrams/lessons/01-data-structures/transactions/step-19.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -445,11 +483,13 @@ QUEUED
 
 </details>
 
+`INCRBY` needs an amount and this one has none. Valkey finds the wrong argument count while queuing and answers with an error at once instead of `QUEUED`. The transaction is now marked as failed.
+
 ```bash
 INCRBY ds:views:movie:603
 ```
 
-![What INCRBY does: INCRBY without an amount is rejected at once](/static/diagrams/lessons/01-data-structures/transactions/step-20.svg)
+![What INCRBY does: INCRBY without an amount is rejected at once and spoils the transaction](/static/diagrams/lessons/01-data-structures/transactions/step-20.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -461,11 +501,13 @@ INCRBY ds:views:movie:603
 
 </details>
 
+Because a command was rejected while queuing, `EXEC` runs nothing and replies `EXECABORT`. The valid `INCR` before it is dropped too, so the counter keeps the value it had.
+
 ```bash
 EXEC
 ```
 
-![What EXEC does: EXECABORT: the whole queue is dropped](/static/diagrams/lessons/01-data-structures/transactions/step-21.svg)
+![What EXEC does: EXECABORT: after a queuing error, EXEC drops the whole queue and nothing runs](/static/diagrams/lessons/01-data-structures/transactions/step-21.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

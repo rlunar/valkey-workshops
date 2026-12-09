@@ -70,15 +70,19 @@ sequenceDiagram
     participant home as Home page
     player->>valkey: LPUSH ds:user:42:recent 603 604 605
     valkey-->>player: (integer) 3
+    Note over valkey: head 605, 604, 603 tail
     player->>valkey: LPUSH ds:user:42:recent 27205
     valkey-->>player: (integer) 4
+    Note over valkey: head 27205, 605, 604, 603 tail
     player->>valkey: LREM ds:user:42:recent 0 603
     valkey-->>player: (integer) 1
+    Note over valkey: head 27205, 605, 604 tail
     player->>valkey: LPUSH ds:user:42:recent 603
     valkey-->>player: (integer) 4
+    Note over valkey: head 603, 27205, 605, 604 tail
     player->>valkey: LTRIM ds:user:42:recent 0 2
     valkey-->>player: OK
-    Note over valkey: 603, 27205, 605
+    Note over valkey: head 603, 27205, 605 tail
     home->>valkey: LRANGE ds:user:42:recent 0 -1
     valkey-->>home: 603, 27205, 605
 ```
@@ -127,11 +131,13 @@ Paste one command at a time at the prompt.
 
 2. Push four plays. Each `LPUSH` adds at the head (the left):
 
+Each play is pushed at the head of the user's list, one id at a time, so the ids end up in the reverse order of the arguments and 605 is first. The first push creates the key. The reply is the new length of the list, not the ids.
+
 ```bash
 LPUSH ds:user:42:recent 603 604 605
 ```
 
-![What LPUSH does: LPUSH pushes one id at a time, so 605 ends up at the head](/static/diagrams/lessons/01-data-structures/lists/step-01.svg)
+![What LPUSH does: LPUSH pushes each id at the head in turn, so the last one, 605, ends up first](/static/diagrams/lessons/01-data-structures/lists/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -147,11 +153,13 @@ LPUSH ds:user:42:recent 603 604 605
 
 </details>
 
+The newest play goes to the head and the older ones shift one position towards the tail. A push at either end is O(1) and does not touch the other items, so it stays cheap however long the list grows.
+
 ```bash
 LPUSH ds:user:42:recent 27205
 ```
 
-![What LPUSH does: The newest play goes to the head](/static/diagrams/lessons/01-data-structures/lists/step-02.svg)
+![What LPUSH does: LPUSH puts the newest play, 27205, at the head and the older ones shift right](/static/diagrams/lessons/01-data-structures/lists/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -167,11 +175,13 @@ LPUSH ds:user:42:recent 27205
 
 </details>
 
+`LRANGE` reads positions from the head to the tail without removing anything, and `-1` means the last element, so `0 -1` is the whole list. The reply is newest first, the order the home page shows. For a long list, ask for a window such as `0 9`.
+
 ```bash
 LRANGE ds:user:42:recent 0 -1
 ```
 
-![What LRANGE does: LRANGE 0 -1 reads from the head to the tail (-1 is the last element)](/static/diagrams/lessons/01-data-structures/lists/step-03.svg)
+![What LRANGE does: LRANGE 0 -1 reads from head to tail, newest first, and changes nothing](/static/diagrams/lessons/01-data-structures/lists/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -192,11 +202,13 @@ LRANGE ds:user:42:recent 0 -1
 
 3. The user plays 603 again: remove the old entry, push it to the front, and keep only the three newest:
 
+The user played 603 before, so the old entry has to go before 603 is pushed again, or it would show twice. With count `0`, `LREM` walks the whole list and removes every match, which is O(N) in the length of the list. The reply is how many entries it removed.
+
 ```bash
 LREM ds:user:42:recent 0 603
 ```
 
-![What LREM does: LREM removes every 603 (count 0 means all)](/static/diagrams/lessons/01-data-structures/lists/step-04.svg)
+![What LREM does: LREM 0 walks the list and deletes every 603; the count 0 means all of them](/static/diagrams/lessons/01-data-structures/lists/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -212,11 +224,13 @@ LREM ds:user:42:recent 0 603
 
 </details>
 
+603 goes back to the head and is the newest play again. Removing and pushing are two commands, so another client could read the list between them; a transaction makes them one step (see [lesson 25](../25-transactions/)).
+
 ```bash
 LPUSH ds:user:42:recent 603
 ```
 
-![What LPUSH does: 603 is now the newest](/static/diagrams/lessons/01-data-structures/lists/step-05.svg)
+![What LPUSH does: LPUSH puts 603 back at the head: it is the newest play again](/static/diagrams/lessons/01-data-structures/lists/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -232,11 +246,13 @@ LPUSH ds:user:42:recent 603
 
 </details>
 
+`LTRIM` keeps only positions 0 to 2 and deletes the rest, here 604 at the tail. Positions count from the head, so the trim drops the oldest plays. Run after every push, it caps the list at three items and keeps the memory per user fixed.
+
 ```bash
 LTRIM ds:user:42:recent 0 2
 ```
 
-![What LTRIM does: LTRIM keeps positions 0 to 2; 604 falls off the tail](/static/diagrams/lessons/01-data-structures/lists/step-06.svg)
+![What LTRIM does: LTRIM 0 2 keeps three positions and drops 604 off the tail, so the list stays capped](/static/diagrams/lessons/01-data-structures/lists/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -252,11 +268,13 @@ OK
 
 </details>
 
+One read returns the three plays that are left, newest first, which is the whole Continue watching row. 604 is gone and 603 sits at the head.
+
 ```bash
 LRANGE ds:user:42:recent 0 -1
 ```
 
-![What LRANGE does: Three items, newest first](/static/diagrams/lessons/01-data-structures/lists/step-07.svg)
+![What LRANGE does: Three items, newest first: one LRANGE is the whole home-page row](/static/diagrams/lessons/01-data-structures/lists/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -276,11 +294,13 @@ LRANGE ds:user:42:recent 0 -1
 
 4. Insert at the tail, before a value, or at a position. A second list, the user's queue, gets the movies to watch next:
 
+This starts a second list, the movies the user wants to watch next. `RPUSH` adds at the tail, so items keep their arrival order and 157336 is first in line. The reply is the new length.
+
 ```bash
 RPUSH ds:user:42:queue 157336 155
 ```
 
-![What RPUSH does: RPUSH adds at the tail (the right)](/static/diagrams/lessons/01-data-structures/lists/step-08.svg)
+![What RPUSH does: RPUSH adds at the tail, so the queue keeps arrival order: 157336 is first in line](/static/diagrams/lessons/01-data-structures/lists/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -296,11 +316,13 @@ RPUSH ds:user:42:queue 157336 155
 
 </details>
 
+`LPUSH` on the queue puts 603 in front of the items already waiting, so it is served first. Use `RPUSH` to join the back of the line and `LPUSH` to jump ahead.
+
 ```bash
 LPUSH ds:user:42:queue 603
 ```
 
-![What LPUSH does: LPUSH adds at the head](/static/diagrams/lessons/01-data-structures/lists/step-09.svg)
+![What LPUSH does: LPUSH adds 603 at the head, so it jumps ahead of the items already waiting](/static/diagrams/lessons/01-data-structures/lists/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -316,11 +338,13 @@ LPUSH ds:user:42:queue 603
 
 </details>
 
+`LINSERT` walks from the head to the first 155 and inserts 27205 just before it, so it is O(N). The reply is the new length. It is `-1` when the pivot is not in the list and `0` when the key does not exist.
+
 ```bash
 LINSERT ds:user:42:queue BEFORE 155 27205
 ```
 
-![What LINSERT does: LINSERT finds 155 and inserts in front of it](/static/diagrams/lessons/01-data-structures/lists/step-10.svg)
+![What LINSERT does: LINSERT BEFORE walks from the head to 155 and inserts 27205 in front of it](/static/diagrams/lessons/01-data-structures/lists/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -336,11 +360,13 @@ LINSERT ds:user:42:queue BEFORE 155 27205
 
 </details>
 
+`LSET` replaces the item at an index in place, here the head 603 with 604, and the length does not change. An index past the end is an error, not a silent no-op, and so is a missing key.
+
 ```bash
 LSET ds:user:42:queue 0 604
 ```
 
-![What LSET does: LSET overwrites position 0](/static/diagrams/lessons/01-data-structures/lists/step-11.svg)
+![What LSET does: LSET replaces the item at position 0 in place; the length stays the same](/static/diagrams/lessons/01-data-structures/lists/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -356,11 +382,13 @@ OK
 
 </details>
 
+`LMOVE` pops the head of the queue (the first `LEFT`) and pushes it onto the head of the recent list (the second `LEFT`) as one step, so no other client sees the item in both lists or in neither. The reply is the moved item: 604 leaves the queue and becomes the newest play.
+
 ```bash
 LMOVE ds:user:42:queue ds:user:42:recent LEFT LEFT
 ```
 
-![What LMOVE does: LMOVE pops the queue's head and pushes it to the recent list's head, in one step](/static/diagrams/lessons/01-data-structures/lists/step-12.svg)
+![What LMOVE does: LMOVE pops the queue's head and pushes it to the head of recent, as one step](/static/diagrams/lessons/01-data-structures/lists/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -376,11 +404,13 @@ LMOVE ds:user:42:queue ds:user:42:recent LEFT LEFT
 
 </details>
 
+With a count, `LPOP` removes that many items from the head and returns them head first: 157336, then 27205. If the list holds fewer items it returns what is there. Only 155 is left in the queue.
+
 ```bash
 LPOP ds:user:42:queue 2
 ```
 
-![What LPOP does: LPOP with a count removes and returns several items](/static/diagrams/lessons/01-data-structures/lists/step-13.svg)
+![What LPOP does: LPOP with a count removes two items from the head and returns them head first](/static/diagrams/lessons/01-data-structures/lists/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -399,11 +429,13 @@ LPOP ds:user:42:queue 2
 
 5. Read single positions and take the oldest item:
 
+`LINDEX` reads one position without removing it: 0 is the head and `-1` is the tail. Both ends are cheap to reach; an index in the middle of a long list is O(N). An index past the end replies nil.
+
 ```bash
 LINDEX ds:user:42:recent 0
 ```
 
-![What LINDEX does: LINDEX reads one position](/static/diagrams/lessons/01-data-structures/lists/step-14.svg)
+![What LINDEX does: LINDEX 0 reads the head without removing it](/static/diagrams/lessons/01-data-structures/lists/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -419,11 +451,13 @@ LINDEX ds:user:42:recent 0
 
 </details>
 
+`LPOS` scans from the head and returns the index of the first match, 2 here, or nil when the value is not in the list. The `RANK` and `COUNT` options find later matches or all of them. Like `LREM`, it reads the list item by item.
+
 ```bash
 LPOS ds:user:42:recent 27205
 ```
 
-![What LPOS does: LPOS finds the position of a value](/static/diagrams/lessons/01-data-structures/lists/step-15.svg)
+![What LPOS does: LPOS walks from the head and returns the index of the first match: 2](/static/diagrams/lessons/01-data-structures/lists/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -439,11 +473,13 @@ LPOS ds:user:42:recent 27205
 
 </details>
 
+`RPOP` removes the tail, which is the oldest play, and returns it. A push at one end with a pop at the other makes a queue, and a push and a pop at the same end make a stack. A list that loses its last item is deleted.
+
 ```bash
 RPOP ds:user:42:recent
 ```
 
-![What RPOP does: RPOP removes and returns the tail](/static/diagrams/lessons/01-data-structures/lists/step-16.svg)
+![What RPOP does: RPOP removes the tail, which is the oldest item: 605](/static/diagrams/lessons/01-data-structures/lists/step-16.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

@@ -83,6 +83,8 @@ Paste one command at a time at the prompt.
 
 2. Add viewers. Adding the same one twice does not change the count:
 
+`PFADD` hashes each member and updates one of 16,384 registers; it never stores the member. The second `user:2` hashes to the same register and changes nothing, so three viewers count. Reply `1` means the estimate changed (`0` means it did not). A counter this small is kept in the sparse form, 27 bytes here.
+
 ```bash
 PFADD ds:uniq:movie:603:2026-11-27 user:1 user:2 user:3 user:2
 ```
@@ -103,11 +105,13 @@ PFADD ds:uniq:movie:603:2026-11-27 user:1 user:2 user:3 user:2
 
 </details>
 
+`PFCOUNT` computes the estimate from the registers. With three viewers the answer is exact; the 0.81% standard error shows only at larger counts. A missing key counts as 0, and several keys give the count of their union without storing anything.
+
 ```bash
 PFCOUNT ds:uniq:movie:603:2026-11-27
 ```
 
-![What PFCOUNT does: Three distinct viewers; user:2 counted once](/static/diagrams/lessons/01-data-structures/hyperloglog/step-02.svg)
+![What PFCOUNT does: PFCOUNT reads the estimate from the registers: 3 viewers, user:2 counted once](/static/diagrams/lessons/01-data-structures/hyperloglog/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -125,11 +129,13 @@ PFCOUNT ds:uniq:movie:603:2026-11-27
 
 3. Add 100,000 viewers to a HyperLogLog and to a set. A short Lua script loops on the server, so each command takes well under a second:
 
+The Lua script runs on the server and adds 100,000 distinct viewers, so there are no round trips. Past 3,000 bytes (`hll-sparse-max-bytes`) the sparse form is converted to the dense one, a fixed 12,304 bytes. The reply is an estimate, a little below 100,000, and not an exact count.
+
 ```bash
 EVAL "for i = 1, 100000 do server.call('PFADD', KEYS[1], 'user:' .. i) end return server.call('PFCOUNT', KEYS[1])" 1 ds:uniq:movie:27205:2026-11-27
 ```
 
-![What the PFADD loop does: The estimate for 100,000 distinct viewers: 0.5% low](/static/diagrams/lessons/01-data-structures/hyperloglog/step-03.svg)
+![What the PFADD loop does: 100,000 viewers estimated as 99,471 (0.5% low); the string is now dense and fixed in size](/static/diagrams/lessons/01-data-structures/hyperloglog/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -145,11 +151,13 @@ EVAL "for i = 1, 100000 do server.call('PFADD', KEYS[1], 'user:' .. i) end retur
 
 </details>
 
+The same 100,000 viewers go into a set for comparison. A set stores each member in full, so `SCARD` is exact. With this many members it uses the `hashtable` encoding.
+
 ```bash
 EVAL "for i = 1, 100000 do server.call('SADD', KEYS[1], 'user:' .. i) end return server.call('SCARD', KEYS[1])" 1 ds:viewers:movie:27205:2026-11-27
 ```
 
-![What the SADD loop does: The set stores every member, so its count is exact](/static/diagrams/lessons/01-data-structures/hyperloglog/step-04.svg)
+![What the SADD loop does: The set keeps every member, so its count is exact: 100,000](/static/diagrams/lessons/01-data-structures/hyperloglog/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -165,11 +173,13 @@ EVAL "for i = 1, 100000 do server.call('SADD', KEYS[1], 'user:' .. i) end return
 
 </details>
 
+`MEMORY USAGE` reports the bytes the key takes, including allocator and key overhead on top of the 12,304-byte value. The exact figure varies a little with the key name and version. It does not grow with more viewers.
+
 ```bash
 MEMORY USAGE ds:uniq:movie:27205:2026-11-27
 ```
 
-![What MEMORY does: 14 KB for the HyperLogLog](/static/diagrams/lessons/01-data-structures/hyperloglog/step-05.svg)
+![What MEMORY does: The HyperLogLog costs 14 KB of memory, whatever the number of viewers](/static/diagrams/lessons/01-data-structures/hyperloglog/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -185,11 +195,13 @@ MEMORY USAGE ds:uniq:movie:27205:2026-11-27
 
 </details>
 
+The set takes about 2.9 MB for the same viewers, roughly 200 times the HyperLogLog. A set also grows with every new viewer; the HyperLogLog does not.
+
 ```bash
 MEMORY USAGE ds:viewers:movie:27205:2026-11-27
 ```
 
-![What MEMORY does: 2.9 MB for the set: about 200 times more](/static/diagrams/lessons/01-data-structures/hyperloglog/step-06.svg)
+![What MEMORY does: The set costs 2.9 MB: about 200 times more](/static/diagrams/lessons/01-data-structures/hyperloglog/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -207,11 +219,13 @@ MEMORY USAGE ds:viewers:movie:27205:2026-11-27
 
 4. A second day has users 50,001 to 150,000. 50,000 of them watched on both days, so the true weekly count is 150,000:
 
+Day two is a separate HyperLogLog with 100,000 distinct viewers, 50,000 of whom also watched on day one. Each counter knows nothing about the other, and its estimate is slightly high this time, which is the error at work in both directions.
+
 ```bash
 EVAL "for i = 50001, 150000 do server.call('PFADD', KEYS[1], 'user:' .. i) end return server.call('PFCOUNT', KEYS[1])" 1 ds:uniq:movie:27205:2026-11-28
 ```
 
-![What the second PFADD loop does: Day two: 100,000 viewers, estimate 100,329](/static/diagrams/lessons/01-data-structures/hyperloglog/step-07.svg)
+![What the second PFADD loop does: Day two: 100,000 viewers, estimate 100,329 (0.3% high)](/static/diagrams/lessons/01-data-structures/hyperloglog/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -226,6 +240,8 @@ EVAL "for i = 50001, 150000 do server.call('PFADD', KEYS[1], 'user:' .. i) end r
 [Watch the second PFADD loop in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hyperloglog&step=7)
 
 </details>
+
+`PFMERGE` writes a new HyperLogLog whose registers are the larger of each pair, so it counts the union of the two days and the 50,000 repeat viewers count once. Adding the two daily `PFCOUNT` values would give about 200,000 and be wrong. The reply is just `OK`; count the result in the Check below.
 
 ```bash
 PFMERGE ds:uniq:movie:27205:week ds:uniq:movie:27205:2026-11-27 ds:uniq:movie:27205:2026-11-28

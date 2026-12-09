@@ -97,11 +97,13 @@ Paste one command at a time at the prompt.
 
 2. Start from a fresh chart (the last lesson changed it), load this week's and last week's charts, and read two scores at once:
 
+The previous lesson changed `ds:top:week`, so this lesson starts from a clean key. `DEL` replies with the number of keys it removed; 0 means you skipped lesson 14, which does no harm.
+
 ```bash
 DEL ds:top:week
 ```
 
-![What DEL does: Remove the previous lesson's chart (0 if you skipped it)](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-01.svg)
+![What DEL does: DEL removes the previous lesson's chart; the reply is 0 if the key was not there](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -117,11 +119,13 @@ DEL ds:top:week
 
 </details>
 
+This week's chart is loaded again so the numbers below match: 605 already has its extra 50 plays. The reply counts the new members, six.
+
 ```bash
 ZADD ds:top:week 120 603 95 604 130 605 310 27205 260 157336 150 155
 ```
 
-![What ZADD does: This week](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-02.svg)
+![What ZADD does: ZADD loads this week's play counts: six movies](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -137,11 +141,13 @@ ZADD ds:top:week 120 603 95 604 130 605 310 27205 260 157336 150 155
 
 </details>
 
+Last week's chart has four movies with different scores, and 604 was the leader. 157336 and 155 were not in it, which matters for the union and the difference below.
+
 ```bash
 ZADD ds:top:lastweek 200 603 300 604 50 605 90 27205
 ```
 
-![What ZADD does: Last week](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-03.svg)
+![What ZADD does: ZADD loads last week's chart: four movies with different scores](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -157,11 +163,13 @@ ZADD ds:top:lastweek 200 603 300 604 50 605 90 27205
 
 </details>
 
+`ZMSCORE` reads the scores of several members in one call. The reply has one entry per member, in the order asked, and nil for a member that is not in the set: 603 has 120 plays and 999 is not in the chart.
+
 ```bash
 ZMSCORE ds:top:week 603 999
 ```
 
-![What ZMSCORE does: ZMSCORE reads several scores; nil for a missing member](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-04.svg)
+![What ZMSCORE does: ZMSCORE reads two scores in one call; 999 is not a member, so it gives nil](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -180,11 +188,13 @@ ZMSCORE ds:top:week 603 999
 
 3. Save the top three as their own key:
 
+`ZRANGESTORE` runs a `ZRANGE` and saves the result as a new sorted set instead of returning it. The reply is the number of members stored, 3, and each score is copied with its member. Use it to freeze a top-N for a page that is read many times.
+
 ```bash
 ZRANGESTORE ds:top:3 ds:top:week 0 2 REV
 ```
 
-![What ZRANGESTORE does: ZRANGESTORE saves a slice of the chart](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-05.svg)
+![What ZRANGESTORE does: ZRANGESTORE copies the top three by rank into ds:top:3 and returns only a count](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -202,11 +212,13 @@ ZRANGESTORE ds:top:3 ds:top:week 0 2 REV
 
 4. Combine the two weeks. Last week counts half:
 
+`ZUNIONSTORE` merges the charts into `ds:top:fortnight`. The `2` is the number of input keys, and `WEIGHTS 1 0.5` multiplies this week's scores by 1 and last week's by 0.5 before the scores of a member found in both are added (the default `SUM`). Movie 604 gets 95 + 300 × 0.5 = 245. The reply is the size of the result, six.
+
 ```bash
 ZUNIONSTORE ds:top:fortnight 2 ds:top:week ds:top:lastweek WEIGHTS 1 0.5
 ```
 
-![What ZUNIONSTORE does: Each score is week × 1 + last week × 0.5; 604 jumps from 95 to 245](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-06.svg)
+![What ZUNIONSTORE does: ZUNIONSTORE: score = this week × 1 + last week × 0.5; 604 goes from 95 to 245](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -222,11 +234,13 @@ ZUNIONSTORE ds:top:fortnight 2 ds:top:week ds:top:lastweek WEIGHTS 1 0.5
 
 </details>
 
+The merged chart is an ordinary sorted set, so the usual range commands work on it. 27205 leads with 310 + 90 × 0.5 = 355, and 604 climbs into the top three on last week's strength.
+
 ```bash
 ZRANGE ds:top:fortnight 0 2 REV WITHSCORES
 ```
 
-![What ZRANGE does: The fortnight's top three](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-07.svg)
+![What ZRANGE does: The fortnight chart's top three: 27205, 157336 and 604](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -247,11 +261,13 @@ ZRANGE ds:top:fortnight 0 2 REV WITHSCORES
 
 </details>
 
+`ZINTER` returns only the members present in both charts and stores nothing. `AGGREGATE MAX` keeps the higher of the two scores instead of adding them. The reply runs from the lowest score to the highest.
+
 ```bash
 ZINTER 2 ds:top:week ds:top:lastweek AGGREGATE MAX WITHSCORES
 ```
 
-![What ZINTER does: ZINTER keeps members in both charts; AGGREGATE MAX takes the higher score](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-08.svg)
+![What ZINTER does: ZINTER keeps members found in both charts; AGGREGATE MAX takes the higher score](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -274,11 +290,13 @@ ZINTER 2 ds:top:week ds:top:lastweek AGGREGATE MAX WITHSCORES
 
 </details>
 
+`ZDIFF` returns the members of the first chart that are missing from the others: the two movies that are new this week. Scores are not compared, and the reply holds members only unless you add `WITHSCORES`.
+
 ```bash
 ZDIFF 2 ds:top:week ds:top:lastweek
 ```
 
-![What ZDIFF does: ZDIFF: in this week's chart only](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-09.svg)
+![What ZDIFF does: ZDIFF returns the members only in this week's chart: 155 and 157336](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -295,11 +313,13 @@ ZDIFF 2 ds:top:week ds:top:lastweek
 
 </details>
 
+`ZREMRANGEBYSCORE` deletes every member whose score is in a range, here from `-inf` up to 160 inclusive, and replies with how many it removed. That cuts the tail of the fortnight chart, 605 at 155 and 155 at 150, and leaves four movies.
+
 ```bash
 ZREMRANGEBYSCORE ds:top:fortnight -inf 160
 ```
 
-![What ZREMRANGEBYSCORE does: Remove everything scoring 160 or less](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-10.svg)
+![What ZREMRANGEBYSCORE does: ZREMRANGEBYSCORE deletes scores up to 160: 605 and 155 leave the fortnight chart](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -317,11 +337,13 @@ ZREMRANGEBYSCORE ds:top:fortnight -inf 160
 
 5. Pop the highest and the two lowest entries, like a priority queue:
 
+`ZPOPMAX` removes the member with the highest score and returns it with its score: the most played movie of the week, 27205. Because it is one command, two workers never receive the same member. The blocking forms are `BZPOPMAX` and `BZPOPMIN`.
+
 ```bash
 ZPOPMAX ds:top:week
 ```
 
-![What ZPOPMAX does: ZPOPMAX removes and returns the highest score](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-11.svg)
+![What ZPOPMAX does: ZPOPMAX removes and returns the member with the highest score](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -338,11 +360,13 @@ ZPOPMAX ds:top:week
 
 </details>
 
+`ZPOPMIN` with a count removes that many members from the low end and returns them lowest first, with their scores: 604 (95), then 603 (120). On a missing or empty key the reply is empty.
+
 ```bash
 ZPOPMIN ds:top:week 2
 ```
 
-![What ZPOPMIN does: ZPOPMIN with a count removes the two lowest](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-12.svg)
+![What ZPOPMIN does: ZPOPMIN 2 removes and returns the two lowest, lowest first](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -363,11 +387,13 @@ ZPOPMIN ds:top:week 2
 
 6. Autocomplete titles. With every score 0, members sort by name, so a prefix is a range:
 
+Every title has score 0, so the score gives no order and Valkey sorts the titles by name, byte by byte. The titles are stored in lower case because an upper-case letter sorts before every lower-case one, so "The Matrix" would not sit next to "the matrix". The reply counts the new members, six.
+
 ```bash
 ZADD ds:titles 0 "inception" 0 "interstellar" 0 "the dark knight" 0 "the matrix" 0 "the matrix reloaded" 0 "the matrix revolutions"
 ```
 
-![What ZADD does: Six titles, all with score 0](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-13.svg)
+![What ZADD does: With score 0 everywhere, order depends only on the member names](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -383,11 +409,13 @@ ZADD ds:titles 0 "inception" 0 "interstellar" 0 "the dark knight" 0 "the matrix"
 
 </details>
 
+`BYLEX` takes name bounds instead of ranks or scores. `[the m` includes names from that point and `(the n` stops before the next prefix, so every title starting with `the m` comes back. It costs O(log N) plus the matches, and it only works because all scores are equal.
+
 ```bash
 ZRANGE ds:titles "[the m" "(the n" BYLEX
 ```
 
-![What ZRANGE does: BYLEX: from "the m" (included) to "the n" (excluded), every title starting with "the m"](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-14.svg)
+![What ZRANGE does: BYLEX with [ and ( bounds returns names from "the m" up to, not including, "the n"](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -405,11 +433,13 @@ ZRANGE ds:titles "[the m" "(the n" BYLEX
 
 </details>
 
+`ZLEXCOUNT` counts the names in the same kind of range without returning them, so a search box can show how many suggestions exist. `[i` up to, not including, `(j` covers every name that starts with `i`: inception and interstellar.
+
 ```bash
 ZLEXCOUNT ds:titles "[i" "(j"
 ```
 
-![What ZLEXCOUNT does: Count the titles that start with i](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-15.svg)
+![What ZLEXCOUNT does: ZLEXCOUNT counts names from "i" up to, not including, "j": inception and interstellar](/static/diagrams/lessons/01-data-structures/sorted-sets-combine/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

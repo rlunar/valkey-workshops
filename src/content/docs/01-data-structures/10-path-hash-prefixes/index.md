@@ -79,11 +79,13 @@ Paste one command at a time at the prompt.
 
 2. Rebuild the premium branch from the last lesson (skip this if you did not delete it):
 
+`PHMSET` writes one path per level of the tree in a single command: the defaults in `/movies`, the premium tier, the 4K tier, and the settings of movie 603. Writing a path that already exists overwrites only the fields you name, so running this again after the previous lesson is safe.
+
 ```bash
 PHMSET ds:playback /movies FIELDS 3 quality HD subtitles off autoplay on /movies/premium FIELDS 1 quality 4K /movies/premium/4k FIELDS 1 hdr dolby-vision /movies/premium/4k/603 FIELDS 1 subtitles en
 ```
 
-![What PHMSET does: Four paths, one per level of the tree](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-01.svg)
+![What PHMSET does: PHMSET rewrites the four levels of the tree in one command](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -101,11 +103,13 @@ OK
 
 3. List every stored ancestor of movie 603, deepest first, then with their fields:
 
+`PHPREFIXES` takes a path and returns every stored path that is a prefix of it, deepest first, so the most specific setting for movie 603 comes before the general one. Valkey walks the tree once from the root along your path; it does not scan the other paths in the key.
+
 ```bash
 PHPREFIXES ds:playback /movies/premium/4k/603
 ```
 
-![What PHPREFIXES does: Every stored path that is a prefix of the query, deepest first](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-02.svg)
+![What PHPREFIXES does: PHPREFIXES lists the stored ancestors of the path, deepest first](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -124,11 +128,13 @@ PHPREFIXES ds:playback /movies/premium/4k/603
 
 </details>
 
+`WITHVALUES` adds each path's fields to the reply, so one call returns the whole chain of settings that apply to movie 603. The reply is a nested list: for each path, its name and then a flat list of field and value. The application keeps the first value it sees for each field name, which is the deepest one.
+
 ```bash
 PHPREFIXES ds:playback /movies/premium/4k/603 WITHVALUES
 ```
 
-![What PHPREFIXES does: WITHVALUES adds each ancestor's fields: one call for the whole chain](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-03.svg)
+![What PHPREFIXES does: WITHVALUES adds each ancestor's fields: the whole chain in one call](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -154,11 +160,13 @@ Valkey Admin shows nested replies with numbered paths: `0.0` is the first ancest
 
 4. Ask only for the fields you need. Each ancestor returns one value per field, or `nil`:
 
+`FIELDS 2 quality subtitles` returns only these two fields for every ancestor, in that order, and `nil` where the path does not have the field. Reading the chain from the movie upwards, the first non-nil value wins: `en` for subtitles at the movie, `4K` for quality at the premium tier.
+
 ```bash
 PHPREFIXES ds:playback /movies/premium/4k/603 FIELDS 2 quality subtitles
 ```
 
-![What PHPREFIXES does: First non-nil value wins: quality 4K from /movies/premium, subtitles en from the movie](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-04.svg)
+![What PHPREFIXES does: From the movie upwards, the first non-nil value of each field wins](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -187,11 +195,13 @@ PHPREFIXES ds:playback /movies/premium/4k/603 FIELDS 2 quality subtitles
 
 5. Look up a movie that has no path of its own, and a path outside the tree:
 
+Movie 27205 has no path of its own, but `PHPREFIXES` still answers with the closest stored ancestor, `/movies/premium/4k`: this is the longest-prefix match. `COUNT 1` stops after the first, deepest, match, so you get only the most specific settings and not the whole chain.
+
 ```bash
 PHPREFIXES ds:playback /movies/premium/4k/27205 COUNT 1 WITHVALUES
 ```
 
-![What PHPREFIXES does: No path for 27205: the deepest match is the 4K tier; COUNT 1 stops there](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-05.svg)
+![What PHPREFIXES does: 27205 has no path: COUNT 1 returns only the deepest ancestor, the 4K tier](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -209,11 +219,13 @@ PHPREFIXES ds:playback /movies/premium/4k/27205 COUNT 1 WITHVALUES
 
 </details>
 
+No stored path is a prefix of `/shows/1399`, so the reply is an empty array, not an error and not nil. Treat an empty reply as "no configuration for this branch" and fall back to your built-in defaults.
+
 ```bash
 PHPREFIXES ds:playback /shows/1399
 ```
 
-![What PHPREFIXES does: Nothing under /shows matches](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-06.svg)
+![What PHPREFIXES does: No stored path is a prefix of /shows/1399, so the reply is empty](/static/diagrams/lessons/01-data-structures/path-hash-prefixes/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -253,7 +265,7 @@ PHPREFIXES ds:playback /movies/premium/4k/603 EXCLUDESELF
 
 ## Why it works
 
-`PHPREFIXES` walks the radix tree once from the root to the query path and returns each stored path it passes, so its cost grows mainly with the length of the path, not with the number of paths in the key. With one hash key per level, the same lookup needs one `HGETALL` per ancestor and the application has to build every ancestor name. Matching is by bytes: `/movies/kidsroom` also matches `/movies/kids`. If paths must match whole segments only, end every stored path and every query with `/`. `LENGTHS` returns prefix lengths instead of paths, and `MAXPATHLEN` caps the depth.
+`PHPREFIXES` walks the radix tree once from the root to the query path and returns each stored path it passes, so its cost grows mainly with the length of the path, not with the number of paths in the key. With one hash key per level, the same lookup needs one `HGETALL` per ancestor and the application has to build every ancestor name. Matching is by bytes: `/movies/kidsroom` also matches `/movies/kids`. If paths must match whole segments only, end every stored path and every query with `/`. `LENGTHS` returns prefix lengths instead of paths, and `MAXPATHLEN` skips stored paths longer than the given number of bytes.
 
 ## Next
 

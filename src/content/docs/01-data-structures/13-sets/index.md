@@ -57,6 +57,37 @@ flowchart TD
 
 </details>
 
+**How the set is stored**
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets-sequence" title="A set stays an intset for up to 512 integers, becomes a listpack for a few text members and a hashtable past 128 members, 64 bytes or 512 integers" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/sets-sequence">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid sequence diagram</summary>
+
+```mermaid
+sequenceDiagram
+    participant app as Application
+    participant valkey as Valkey
+    Note over app,valkey: Integers only
+    app->>valkey: SADD ds:ids 603 604 605
+    valkey-->>app: (integer) 3
+    Note over valkey: intset: integers only, up to 512
+    app->>valkey: SADD ds:ids (integer 513)
+    valkey-->>app: (integer) 1
+    Note over valkey: hashtable
+    Note over app,valkey: Text members
+    app->>valkey: SADD ds:tags noir classic
+    valkey-->>app: (integer) 2
+    Note over valkey: listpack: up to 128 members of 64 bytes
+    app->>valkey: SADD ds:tags (member 129)
+    valkey-->>app: (integer) 1
+    Note over valkey: hashtable
+    app->>valkey: SADD ds:tags2 (65-byte member)
+    valkey-->>app: (integer) 1
+    Note over valkey: hashtable
+```
+
+</details>
+
 ## Do it
 
 1. Open a console on the Workshop connection.
@@ -99,11 +130,13 @@ Paste one command at a time at the prompt.
 
 2. Create two genre sets. Adding a member twice has no effect:
 
+`SADD` creates the sci-fi set from five movie ids and replies with how many members were new. Every member is an integer, so Valkey stores the set as an `intset`, a sorted array that holds up to 512 members. That is why the replies below list the ids in numeric order, but a set has no promised order.
+
 ```bash
 SADD ds:genre:scifi 603 604 605 157336 27205
 ```
 
-![What SADD does: Five members added](/static/diagrams/lessons/01-data-structures/sets/step-01.svg)
+![What SADD does: SADD creates the set; every member is an integer, so Valkey stores it as an intset](/static/diagrams/lessons/01-data-structures/sets/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -119,11 +152,13 @@ SADD ds:genre:scifi 603 604 605 157336 27205
 
 </details>
 
+A second genre set that shares four ids with the first. The reply counts the members added, five. A movie can be in many sets and appears once in each.
+
 ```bash
 SADD ds:genre:action 603 604 605 155 27205
 ```
 
-![What SADD does: A second set](/static/diagrams/lessons/01-data-structures/sets/step-02.svg)
+![What SADD does: A second set; it shares 603, 604, 605 and 27205 with the first](/static/diagrams/lessons/01-data-structures/sets/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -139,11 +174,13 @@ SADD ds:genre:action 603 604 605 155 27205
 
 </details>
 
+603 is already a member, so nothing is added and the reply is 0. A set holds each member once, which makes `SADD` safe to repeat and suits tags and "already seen" markers.
+
 ```bash
 SADD ds:genre:scifi 603
 ```
 
-![What SADD does: 603 is already a member, so nothing is added](/static/diagrams/lessons/01-data-structures/sets/step-03.svg)
+![What SADD does: 603 is already a member, so SADD adds nothing and replies 0](/static/diagrams/lessons/01-data-structures/sets/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -161,11 +198,13 @@ SADD ds:genre:scifi 603
 
 3. Check membership:
 
+`SISMEMBER` asks whether one member is in the set. The reply is 1 or 0, never nil, and 155 is an action movie, so it is 0. It is one lookup however large the set is.
+
 ```bash
 SISMEMBER ds:genre:scifi 155
 ```
 
-![What SISMEMBER does: 155 is not sci-fi](/static/diagrams/lessons/01-data-structures/sets/step-04.svg)
+![What SISMEMBER does: SISMEMBER is one lookup and replies 0: 155 is not in the sci-fi set](/static/diagrams/lessons/01-data-structures/sets/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -181,11 +220,13 @@ SISMEMBER ds:genre:scifi 155
 
 </details>
 
+`SMISMEMBER` asks about several members in one round trip. It replies with a 1 or 0 for each, in the order asked: 603 yes, 155 no, 157336 yes.
+
 ```bash
 SMISMEMBER ds:genre:scifi 603 155 157336
 ```
 
-![What SMISMEMBER does: SMISMEMBER checks several members at once](/static/diagrams/lessons/01-data-structures/sets/step-05.svg)
+![What SMISMEMBER does: SMISMEMBER checks three members in one call: yes, no, yes](/static/diagrams/lessons/01-data-structures/sets/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -205,11 +246,13 @@ SMISMEMBER ds:genre:scifi 603 155 157336
 
 4. Combine the sets:
 
+`SINTER` returns the members found in every named set: here the movies that are both sci-fi and action. Valkey computes it on the server and stores nothing. The order of the reply is not guaranteed.
+
 ```bash
 SINTER ds:genre:scifi ds:genre:action
 ```
 
-![What SINTER does: SINTER: in both sets](/static/diagrams/lessons/01-data-structures/sets/step-06.svg)
+![What SINTER does: SINTER keeps the members found in both sets: four of them](/static/diagrams/lessons/01-data-structures/sets/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -228,11 +271,13 @@ SINTER ds:genre:scifi ds:genre:action
 
 </details>
 
+`SUNION` returns the members of either set, each once, so the four shared ids appear a single time and the total is six. Nothing is stored.
+
 ```bash
 SUNION ds:genre:scifi ds:genre:action
 ```
 
-![What SUNION does: SUNION: in either set, each member once](/static/diagrams/lessons/01-data-structures/sets/step-07.svg)
+![What SUNION does: SUNION returns every member of either set once: six in total](/static/diagrams/lessons/01-data-structures/sets/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -253,11 +298,13 @@ SUNION ds:genre:scifi ds:genre:action
 
 </details>
 
+`SDIFF` returns the members of the first set that are in none of the others, so the order of the arguments matters: swapping them would return 155 instead of 157336.
+
 ```bash
 SDIFF ds:genre:scifi ds:genre:action
 ```
 
-![What SDIFF does: SDIFF: in the first set but not the second](/static/diagrams/lessons/01-data-structures/sets/step-08.svg)
+![What SDIFF does: SDIFF keeps what is only in the first set: 157336](/static/diagrams/lessons/01-data-structures/sets/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -275,11 +322,13 @@ SDIFF ds:genre:scifi ds:genre:action
 
 5. Recommend sci-fi movies that user 42 has not watched yet:
 
+A set per user records the movies already watched. The reply counts the new members, two. Adding the same movie again later changes nothing, so the player can call `SADD` on every play.
+
 ```bash
 SADD ds:user:42:watched 603 604
 ```
 
-![What SADD does: The user's watched set](/static/diagrams/lessons/01-data-structures/sets/step-09.svg)
+![What SADD does: The watched set for user 42 holds the two movies already seen](/static/diagrams/lessons/01-data-structures/sets/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -295,11 +344,13 @@ SADD ds:user:42:watched 603 604
 
 </details>
 
+The first set is the one you keep and the others are subtracted from it, so this returns the sci-fi movies user 42 has not seen. One command replaces a loop in the application.
+
 ```bash
 SDIFF ds:genre:scifi ds:user:42:watched
 ```
 
-![What SDIFF does: Sci-fi minus watched: three left to recommend](/static/diagrams/lessons/01-data-structures/sets/step-10.svg)
+![What SDIFF does: SDIFF takes the watched ids out of sci-fi: three movies left to recommend](/static/diagrams/lessons/01-data-structures/sets/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -319,11 +370,13 @@ SDIFF ds:genre:scifi ds:user:42:watched
 
 6. Move members, save results, and sample:
 
+`SMOVE` removes 157336 from sci-fi and adds it to drama, creating drama on the way. No other client can see it in both sets or in neither. The reply is 1 when the member was moved and 0 when it was not in the source set.
+
 ```bash
 SMOVE ds:genre:scifi ds:genre:drama 157336
 ```
 
-![What SMOVE does: SMOVE removes the member from one set and adds it to another, atomically](/static/diagrams/lessons/01-data-structures/sets/step-11.svg)
+![What SMOVE does: SMOVE takes 157336 out of sci-fi and puts it in drama as one atomic step](/static/diagrams/lessons/01-data-structures/sets/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -339,11 +392,13 @@ SMOVE ds:genre:scifi ds:genre:drama 157336
 
 </details>
 
+`SINTERSTORE` computes the intersection and saves it under a new key, replacing any value already there. The reply is the size of the result, 4: sci-fi lost 157336 in the last step, so all four of its members are also action. Storing a result you read often, with a TTL, works as a cache.
+
 ```bash
 SINTERSTORE ds:genre:scifi-action ds:genre:scifi ds:genre:action
 ```
 
-![What SINTERSTORE does: SINTERSTORE saves the intersection as a new set](/static/diagrams/lessons/01-data-structures/sets/step-12.svg)
+![What SINTERSTORE does: SINTERSTORE saves the intersection under a new key instead of returning it](/static/diagrams/lessons/01-data-structures/sets/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -359,11 +414,13 @@ SINTERSTORE ds:genre:scifi-action ds:genre:scifi ds:genre:action
 
 </details>
 
+`SUNIONSTORE` does the same for a union and accepts any number of source sets. The three genres together cover six movies. The stored set is a copy: changing a source later does not update it.
+
 ```bash
 SUNIONSTORE ds:genre:any ds:genre:scifi ds:genre:action ds:genre:drama
 ```
 
-![What SUNIONSTORE does: SUNIONSTORE saves the union of three sets](/static/diagrams/lessons/01-data-structures/sets/step-13.svg)
+![What SUNIONSTORE does: SUNIONSTORE saves the union of three sets, six members, under one key](/static/diagrams/lessons/01-data-structures/sets/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -379,11 +436,13 @@ SUNIONSTORE ds:genre:any ds:genre:scifi ds:genre:action ds:genre:drama
 
 </details>
 
+`SSCAN` walks a set in batches instead of returning it whole, so a huge set does not block the server. The reply is a cursor and a batch of members; cursor `0` means the walk is complete, and a set this small comes back in one call. `COUNT` is a hint, not an exact batch size.
+
 ```bash
 SSCAN ds:genre:scifi 0 COUNT 100
 ```
 
-![What SSCAN does: SSCAN walks a large set in steps; 157336 moved to drama](/static/diagrams/lessons/01-data-structures/sets/step-14.svg)
+![What SSCAN does: SSCAN returns a cursor and a batch; cursor 0 means the walk is complete](/static/diagrams/lessons/01-data-structures/sets/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -403,11 +462,13 @@ SSCAN ds:genre:scifi 0 COUNT 100
 
 </details>
 
+`SRANDMEMBER` picks random members and leaves them in the set, which still holds six. A positive count returns distinct members; a negative count may repeat the same member. Your reply will differ from the one shown.
+
 ```bash
 SRANDMEMBER ds:genre:any 2
 ```
 
-![What SRANDMEMBER does: SRANDMEMBER returns random members and keeps them; yours can differ](/static/diagrams/lessons/01-data-structures/sets/step-15.svg)
+![What SRANDMEMBER does: SRANDMEMBER 2 returns two random members and leaves the set unchanged](/static/diagrams/lessons/01-data-structures/sets/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -424,11 +485,13 @@ SRANDMEMBER ds:genre:any 2
 
 </details>
 
+`SPOP` removes a random member and returns it, for example to draw a winner or to hand out work items exactly once. The set shrinks to five members. Your reply will differ from the one shown.
+
 ```bash
 SPOP ds:genre:any
 ```
 
-![What SPOP does: SPOP removes and returns a random member; yours can differ](/static/diagrams/lessons/01-data-structures/sets/step-16.svg)
+![What SPOP does: SPOP removes one random member and returns it: the set shrinks to five](/static/diagrams/lessons/01-data-structures/sets/step-16.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

@@ -66,15 +66,17 @@ sequenceDiagram
     participant w2 as worker-2
     w1->>valkey: XREADGROUP GROUP resume worker-1 COUNT 1 … >
     valkey-->>w1: 1800000100000-0
-    Note over valkey: pending: 100000 → worker-1
+    Note over valkey: pending: w1 100000
     w2->>valkey: XREADGROUP GROUP resume worker-2 COUNT 2 … >
     valkey-->>w2: 101000, 102000
-    Note over valkey: pending: 101000, 102000 → worker-2
+    Note over valkey: pending: w1 100000 · w2 101000, 102000
     w1->>valkey: XACK ds:events:views resume 1800000100000-0
     valkey-->>w1: (integer) 1
-    Note over valkey: pending: 101000, 102000
+    Note over valkey: pending: w2 101000, 102000
     w1->>valkey: XPENDING ds:events:views resume
     valkey-->>w1: 2 pending · worker-2
+    w1->>valkey: XINFO GROUPS ds:events:views
+    valkey-->>w1: last-delivered 102000 · lag 1
 ```
 
 </details>
@@ -121,11 +123,13 @@ Paste one command at a time at the prompt.
 
 2. Create the group first, with `MKSTREAM` so the stream does not have to exist, and `$` so the group starts at the stream's end:
 
+`MKSTREAM` creates the empty stream because it does not exist yet. `$` sets the group's last-delivered ID to the stream's current last ID, so the group will only see entries added from now on; on a stream that already has entries, use `0` to include them. The group's state is kept with the stream key.
+
 ```bash
 XGROUP CREATE ds:events:views resume $ MKSTREAM
 ```
 
-![What XGROUP does: A group named resume, starting after the last entry](/static/diagrams/lessons/01-data-structures/streams-groups/step-01.svg)
+![What XGROUP does: The group starts at the stream's end ($); MKSTREAM created the empty stream](/static/diagrams/lessons/01-data-structures/streams-groups/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -143,11 +147,13 @@ OK
 
 3. Append four view events (fixed IDs, as in the last lessons):
 
+This is the first view event. `XADD` does not move the group, so the entry waits until a consumer asks for it.
+
 ```bash
 XADD ds:events:views 1800000100000-0 user 42 movie 603 action play
 ```
 
-![What XADD does: First event](/static/diagrams/lessons/01-data-structures/streams-groups/step-02.svg)
+![What XADD does: XADD does not move the group: the first event waits, undelivered](/static/diagrams/lessons/01-data-structures/streams-groups/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -163,11 +169,13 @@ XADD ds:events:views 1800000100000-0 user 42 movie 603 action play
 
 </details>
 
+A second event, from user 7. The stream grows while the group's position stays where it was.
+
 ```bash
 XADD ds:events:views 1800000101000-0 user 7 movie 27205 action play
 ```
 
-![What XADD does: Second](/static/diagrams/lessons/01-data-structures/streams-groups/step-03.svg)
+![What XADD does: Second event added; still nothing is delivered](/static/diagrams/lessons/01-data-structures/streams-groups/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -183,11 +191,13 @@ XADD ds:events:views 1800000101000-0 user 7 movie 27205 action play
 
 </details>
 
+A third event, from user 9. Nothing has been delivered yet.
+
 ```bash
 XADD ds:events:views 1800000102000-0 user 9 movie 155 action play
 ```
 
-![What XADD does: Third](/static/diagrams/lessons/01-data-structures/streams-groups/step-04.svg)
+![What XADD does: Third event, from user 9; the group position stays at 0-0](/static/diagrams/lessons/01-data-structures/streams-groups/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -203,11 +213,13 @@ XADD ds:events:views 1800000102000-0 user 9 movie 155 action play
 
 </details>
 
+The fourth event completes the set that the workers and the second group read below.
+
 ```bash
 XADD ds:events:views 1800000103000-0 user 42 movie 604 action play
 ```
 
-![What XADD does: Fourth](/static/diagrams/lessons/01-data-structures/streams-groups/step-05.svg)
+![What XADD does: Fourth event: four entries wait for the group](/static/diagrams/lessons/01-data-structures/streams-groups/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -223,11 +235,13 @@ XADD ds:events:views 1800000103000-0 user 42 movie 604 action play
 
 </details>
 
+`last-delivered-id` is still `0-0` because no consumer has read, and `lag` is 4: the entries the group has not delivered yet. This is the stream version of consumer lag.
+
 ```bash
 XINFO GROUPS ds:events:views
 ```
 
-![What XINFO does: lag 4: four entries the group has not delivered yet](/static/diagrams/lessons/01-data-structures/streams-groups/step-06.svg)
+![What XINFO does: lag 4: last-delivered-id is still 0-0, so no entry has been delivered](/static/diagrams/lessons/01-data-structures/streams-groups/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -252,11 +266,13 @@ XINFO GROUPS ds:events:views
 
 4. Two workers read from the group. `>` means "entries never delivered to this group":
 
+`>` means entries never delivered to any consumer of this group. worker-1 does not exist yet and is created by this read. The group's last-delivered ID moves to the entry, and the entry is added to worker-1's pending list with a delivery count of 1. It stays in the stream.
+
 ```bash
 XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
 ```
 
-![What XREADGROUP does: worker-1 gets the first entry; it is now pending for worker-1](/static/diagrams/lessons/01-data-structures/streams-groups/step-07.svg)
+![What XREADGROUP does: > gives worker-1 the next undelivered entry; it joins worker-1's pending list](/static/diagrams/lessons/01-data-structures/streams-groups/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -276,11 +292,13 @@ XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
 
 </details>
 
+worker-2 receives the next two entries, because the first is already delivered. An entry goes to one consumer of a group, never two, which is how the work is split. The fourth entry is still undelivered.
+
 ```bash
 XREADGROUP GROUP resume worker-2 COUNT 2 STREAMS ds:events:views >
 ```
 
-![What XREADGROUP does: worker-2 gets the next two: each entry goes to one worker](/static/diagrams/lessons/01-data-structures/streams-groups/step-08.svg)
+![What XREADGROUP does: worker-2 gets the next two: an entry never goes to two workers of one group](/static/diagrams/lessons/01-data-structures/streams-groups/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -300,11 +318,13 @@ XREADGROUP GROUP resume worker-2 COUNT 2 STREAMS ds:events:views >
 
 5. worker-1 finishes and acknowledges. Then look at what is still pending:
 
+`XACK` tells the group that worker-1 finished the entry, and Valkey deletes its pending record. The entry itself stays in the stream for other groups and for `XRANGE`. The reply is the number of records removed, and 0 if the entry was not pending.
+
 ```bash
 XACK ds:events:views resume 1800000100000-0
 ```
 
-![What XACK does: XACK removes the entry from the pending list](/static/diagrams/lessons/01-data-structures/streams-groups/step-09.svg)
+![What XACK does: XACK removes the entry from the pending list; it stays in the stream](/static/diagrams/lessons/01-data-structures/streams-groups/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -320,11 +340,13 @@ XACK ds:events:views resume 1800000100000-0
 
 </details>
 
+The summary form returns the number of pending entries, the lowest and highest pending ID, and a count per consumer. worker-1 is missing because it has nothing pending, and worker-2 holds both entries.
+
 ```bash
 XPENDING ds:events:views resume
 ```
 
-![What XPENDING does: Summary: 2 pending, both held by worker-2](/static/diagrams/lessons/01-data-structures/streams-groups/step-10.svg)
+![What XPENDING does: 2 pending (101000 and 102000), both held by worker-2](/static/diagrams/lessons/01-data-structures/streams-groups/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -344,11 +366,13 @@ XPENDING ds:events:views resume
 
 </details>
 
+The extended form lists one row per pending entry: its ID, the consumer, the milliseconds since its last delivery (idle time) and the delivery count. The idle value differs from the one shown, and the next lesson uses it to find stuck work.
+
 ```bash
 XPENDING ds:events:views resume - + 10
 ```
 
-![What XPENDING does: Per entry: consumer, milliseconds since delivery (yours differs), delivery count](/static/diagrams/lessons/01-data-structures/streams-groups/step-11.svg)
+![What XPENDING does: Per entry: owner, ms since delivery (yours differs), delivery count](/static/diagrams/lessons/01-data-structures/streams-groups/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -371,11 +395,13 @@ XPENDING ds:events:views resume - + 10
 
 </details>
 
+This shows each consumer's pending count and idle time. worker-1 is still listed with 0 pending after it acknowledged its only entry, because consumers stay until you delete them.
+
 ```bash
 XINFO CONSUMERS ds:events:views resume
 ```
 
-![What XINFO does: Per consumer: pending count and idle time](/static/diagrams/lessons/01-data-structures/streams-groups/step-12.svg)
+![What XINFO does: worker-1 has 0 pending and is still listed; worker-2 has 2](/static/diagrams/lessons/01-data-structures/streams-groups/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -402,11 +428,13 @@ XINFO CONSUMERS ds:events:views resume
 
 6. A second service gets its own group and reads every entry, independently of the first:
 
+A second group on the same stream, created at `0` so it starts at the first entry. Each group has its own last-delivered ID and its own pending lists, so billing does not depend on what resume has done.
+
 ```bash
 XGROUP CREATE ds:events:views billing 0
 ```
 
-![What XGROUP does: billing starts at 0: from the beginning of the stream](/static/diagrams/lessons/01-data-structures/streams-groups/step-13.svg)
+![What XGROUP does: billing is a second group, created at 0: the start of the stream](/static/diagrams/lessons/01-data-structures/streams-groups/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -422,11 +450,13 @@ OK
 
 </details>
 
+biller-1 gets all four entries, including the one resume already acknowledged. They become pending in billing's list only, and acknowledging them there will not touch resume.
+
 ```bash
 XREADGROUP GROUP billing biller-1 COUNT 10 STREAMS ds:events:views >
 ```
 
-![What XREADGROUP does: billing receives all four entries, even those resume already handled](/static/diagrams/lessons/01-data-structures/streams-groups/step-14.svg)
+![What XREADGROUP does: billing receives all four entries: each group has its own position and pending list](/static/diagrams/lessons/01-data-structures/streams-groups/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

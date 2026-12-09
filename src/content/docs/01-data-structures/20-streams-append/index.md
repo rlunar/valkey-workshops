@@ -70,15 +70,22 @@ sequenceDiagram
     participant reader as Analytics
     player->>valkey: XADD ds:events:playback 1800000000000-0 …
     valkey-->>player: "1800000000000-0"
+    Note over valkey: 1 entry
     player->>valkey: XADD … 1800000005000-0 … 1800000020000-0
     valkey-->>player: IDs in order
-    Note over valkey: 5 entries
+    Note over valkey: 5 entries, in ID order
     reader->>valkey: XRANGE … 1800000005000 1800000012000
     valkey-->>reader: 3 entries
+    Note over valkey: still 5 entries
     player->>valkey: XDEL ds:events:playback 1800000009000-0
     valkey-->>player: (integer) 1
+    Note over valkey: 4 entries
     player->>valkey: XTRIM ds:events:playback MAXLEN 3
     valkey-->>player: (integer) 1
+    Note over valkey: 3 entries
+    player->>valkey: XADD … MAXLEN ~ 1000 1800000030000-0 …
+    valkey-->>player: "1800000030000-0"
+    Note over valkey: 4 entries
     player->>valkey: XTRIM … MINID 1800000012000
     valkey-->>player: (integer) 1
     Note over valkey: 3 entries left
@@ -128,11 +135,13 @@ Paste one command at a time at the prompt.
 
 2. Let Valkey choose an ID, and see that IDs only grow:
 
+`*` asks Valkey to build the ID: the server clock in milliseconds, a dash, and a sequence number that counts up when several entries share a millisecond. The key does not exist, so this creates it as a stream (encoding `stream`, a radix tree of small blocks of entries). The reply is the new ID, and yours differs from the one shown.
+
 ```bash
 XADD ds:events:demo * hello world
 ```
 
-![What XADD * does: * means: use the current time in milliseconds, then a sequence number; yours differs](/static/diagrams/lessons/01-data-structures/streams-append/step-01.svg)
+![What XADD * does: * builds the ID from the clock in ms plus a sequence number; yours differs](/static/diagrams/lessons/01-data-structures/streams-append/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -148,11 +157,13 @@ XADD ds:events:demo * hello world
 
 </details>
 
+An explicit ID must be greater than the last ID in the stream, and `0-0` is never allowed. This one is far lower than the clock-based ID above, so Valkey returns an error and the stream does not change. That rule is what keeps entries in ID order even when producers disagree about the time.
+
 ```bash
 XADD ds:events:demo 1-0 hello again
 ```
 
-![What the rejected XADD does: An ID lower than the last one is refused](/static/diagrams/lessons/01-data-structures/streams-append/step-02.svg)
+![What the rejected XADD does: ID 1-0 is lower than the last ID, so XADD is refused and the stream is unchanged](/static/diagrams/lessons/01-data-structures/streams-append/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -170,11 +181,13 @@ XADD ds:events:demo 1-0 hello again
 
 3. Append five playback events with explicit IDs. This lesson uses fixed IDs, so your replies match the ones shown; an application normally lets Valkey choose the ID with `*`.
 
+Each playback event is one entry: an ID and a list of field-value pairs. This first `XADD` creates `ds:events:playback`, and the reply repeats the ID you chose.
+
 ```bash
 XADD ds:events:playback 1800000000000-0 user 42 movie 603 action play position 0
 ```
 
-![What XADD does: The first event: user 42 plays 603](/static/diagrams/lessons/01-data-structures/streams-append/step-03.svg)
+![What XADD does: First event: the key is created as a stream; user 42 plays movie 603](/static/diagrams/lessons/01-data-structures/streams-append/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -190,11 +203,13 @@ XADD ds:events:playback 1800000000000-0 user 42 movie 603 action play position 0
 
 </details>
 
+The pause comes five seconds later, so its ID is higher and the entry goes to the end of the stream. A new entry can only be appended, never inserted between existing ones.
+
 ```bash
 XADD ds:events:playback 1800000005000-0 user 42 movie 603 action pause position 1835
 ```
 
-![What XADD does: Pause at 1835 seconds](/static/diagrams/lessons/01-data-structures/streams-append/step-04.svg)
+![What XADD does: Appended after the last ID: user 42 pauses at second 1835](/static/diagrams/lessons/01-data-structures/streams-append/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -210,11 +225,13 @@ XADD ds:events:playback 1800000005000-0 user 42 movie 603 action pause position 
 
 </details>
 
+Events from different users share the same stream and are ordered by ID, not by user. A service that wants one user's events filters on the `user` field itself, because a stream has no index on its fields.
+
 ```bash
 XADD ds:events:playback 1800000009000-0 user 7 movie 27205 action play position 0
 ```
 
-![What XADD does: Another user](/static/diagrams/lessons/01-data-structures/streams-append/step-05.svg)
+![What XADD does: Different users share one stream; the order is the ID order](/static/diagrams/lessons/01-data-structures/streams-append/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -230,11 +247,13 @@ XADD ds:events:playback 1800000009000-0 user 7 movie 27205 action play position 
 
 </details>
 
+User 42 resumes at second 1835, the position of the earlier pause. A "continue watching" reader looks for this kind of entry.
+
 ```bash
 XADD ds:events:playback 1800000012000-0 user 42 movie 603 action play position 1835
 ```
 
-![What XADD does: User 42 resumes](/static/diagrams/lessons/01-data-structures/streams-append/step-06.svg)
+![What XADD does: User 42 resumes at second 1835 with a higher ID than every earlier entry](/static/diagrams/lessons/01-data-structures/streams-append/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -250,11 +269,13 @@ XADD ds:events:playback 1800000012000-0 user 42 movie 603 action play position 1
 
 </details>
 
+User 7 stops, which completes the five events the rest of the lesson reads and trims.
+
 ```bash
 XADD ds:events:playback 1800000020000-0 user 7 movie 27205 action stop position 600
 ```
 
-![What XADD does: User 7 stops](/static/diagrams/lessons/01-data-structures/streams-append/step-07.svg)
+![What XADD does: User 7 stops at second 600: the stream now holds 5 entries](/static/diagrams/lessons/01-data-structures/streams-append/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -270,11 +291,13 @@ XADD ds:events:playback 1800000020000-0 user 7 movie 27205 action stop position 
 
 </details>
 
+`XLEN` returns the number of entries in the stream in O(1), without reading them. It counts only entries that are still in the stream, so deleted and trimmed ones drop out of it.
+
 ```bash
 XLEN ds:events:playback
 ```
 
-![What XLEN does: XLEN counts the entries](/static/diagrams/lessons/01-data-structures/streams-append/step-08.svg)
+![What XLEN does: XLEN counts the entries currently in the stream: 5](/static/diagrams/lessons/01-data-structures/streams-append/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -292,11 +315,13 @@ XLEN ds:events:playback
 
 4. Read by ID or by time. A bare number is milliseconds, so it reads a time window:
 
+With no sequence number, the start means `-0` and the end means the highest sequence in that millisecond, so a bare number covers every entry in that millisecond. Both ends are inclusive, which gives three entries in ID order. Reading removes nothing.
+
 ```bash
 XRANGE ds:events:playback 1800000005000 1800000012000
 ```
 
-![What XRANGE does: From 1800000005000 to 1800000012000 ms: three entries](/static/diagrams/lessons/01-data-structures/streams-append/step-09.svg)
+![What XRANGE does: Both ends are inclusive and a bare ms covers any sequence: 3 entries read, none removed](/static/diagrams/lessons/01-data-structures/streams-append/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -323,11 +348,13 @@ XRANGE ds:events:playback 1800000005000 1800000012000
 
 </details>
 
+`(` makes the start exclusive, `+` stands for the highest ID, and `COUNT 2` caps the reply. To page through a stream, start each call with `(` and the last ID of the previous page.
+
 ```bash
 XRANGE ds:events:playback (1800000005000-0 + COUNT 2
 ```
 
-![What XRANGE does: ( excludes the start, so you can page: start after the last ID you saw](/static/diagrams/lessons/01-data-structures/streams-append/step-10.svg)
+![What XRANGE does: ( excludes the start ID, so the next page starts after the last ID seen](/static/diagrams/lessons/01-data-structures/streams-append/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -350,11 +377,13 @@ XRANGE ds:events:playback (1800000005000-0 + COUNT 2
 
 </details>
 
+`XREVRANGE` walks from the newest end, so the arguments are given end first. With `COUNT 1` it returns the latest event without reading the rest of the stream.
+
 ```bash
 XREVRANGE ds:events:playback + - COUNT 1
 ```
 
-![What XREVRANGE does: XREVRANGE reads newest first: the latest event](/static/diagrams/lessons/01-data-structures/streams-append/step-11.svg)
+![What XREVRANGE does: XREVRANGE + - starts at the newest end: the last event, one entry](/static/diagrams/lessons/01-data-structures/streams-append/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -375,11 +404,13 @@ XREVRANGE ds:events:playback + - COUNT 1
 
 5. Delete one entry, and cap the stream by length:
 
+`XDEL` removes the entry with that ID, for example to honor a privacy request, and the other entries keep their IDs. `XLEN` drops to 4, but the stream still remembers that it has received 5 entries. The reply is the number of entries removed, 0 if the ID was not there.
+
 ```bash
 XDEL ds:events:playback 1800000009000-0
 ```
 
-![What XDEL does: XDEL removes one entry, for example a privacy request](/static/diagrams/lessons/01-data-structures/streams-append/step-12.svg)
+![What XDEL does: XDEL removes the entry with that ID; the other entries keep their IDs](/static/diagrams/lessons/01-data-structures/streams-append/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -395,11 +426,13 @@ XDEL ds:events:playback 1800000009000-0
 
 </details>
 
+`MAXLEN 3` removes the oldest entries until 3 remain. The stream holds 4 entries after the delete, so one goes. Without `~` the trim is exact, and the reply is the number of entries removed.
+
 ```bash
 XTRIM ds:events:playback MAXLEN 3
 ```
 
-![What XTRIM does: XTRIM keeps the newest 3 entries; the oldest goes](/static/diagrams/lessons/01-data-structures/streams-append/step-13.svg)
+![What XTRIM does: MAXLEN 3 removes the oldest entries until 3 are left: here one](/static/diagrams/lessons/01-data-structures/streams-append/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -415,11 +448,13 @@ XTRIM ds:events:playback MAXLEN 3
 
 </details>
 
+Putting the cap on `XADD` appends and trims in one command, which is the usual way to bound a stream. With `~` Valkey removes only whole blocks (up to 100 entries each by default), so the stream can stay longer than 1000 and a stream this small loses nothing. Use `~` for a size limit and exact `MAXLEN` when the count must be precise.
+
 ```bash
 XADD ds:events:playback MAXLEN ~ 1000 1800000030000-0 user 42 movie 603 action stop position 2400
 ```
 
-![What XADD does: XADD … MAXLEN ~ caps the length as it appends; ~ trims in whole blocks, which is cheaper](/static/diagrams/lessons/01-data-structures/streams-append/step-14.svg)
+![What XADD does: MAXLEN ~ 1000 appends and trims whole blocks only: 4 entries, nothing trimmed](/static/diagrams/lessons/01-data-structures/streams-append/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -437,11 +472,13 @@ XADD ds:events:playback MAXLEN ~ 1000 1800000030000-0 user 42 movie 603 action s
 
 6. Cap the stream by age, and append only to a stream that exists:
 
+`MINID` removes every entry whose ID is lower than the one given, so it keeps a window of time instead of a count. The IDs are timestamps, which is why this works as retention by age. One entry is older than the limit, so the reply is 1.
+
 ```bash
 XTRIM ds:events:playback MINID 1800000012000
 ```
 
-![What XTRIM does: MINID removes entries older than an ID: time-based retention](/static/diagrams/lessons/01-data-structures/streams-append/step-15.svg)
+![What XTRIM does: MINID drops every entry with a lower ID than 1800000012000: retention by age](/static/diagrams/lessons/01-data-structures/streams-append/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -457,11 +494,13 @@ XTRIM ds:events:playback MINID 1800000012000
 
 </details>
 
+`XADD` normally creates a missing stream. With `NOMKSTREAM` it appends only to an existing one, so a typo in the key name cannot start a new stream. The reply is nil and no key is created.
+
 ```bash
 XADD ds:events:none NOMKSTREAM * a b
 ```
 
-![What XADD does: NOMKSTREAM: append only if the stream exists, so a typo cannot create a new stream](/static/diagrams/lessons/01-data-structures/streams-append/step-16.svg)
+![What XADD does: NOMKSTREAM refuses to create the stream: nil, and no key appears](/static/diagrams/lessons/01-data-structures/streams-append/step-16.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

@@ -115,11 +115,13 @@ Paste one command at a time at the prompt.
 
 2. Cache the movie as JSON for 5 minutes:
 
+Caches the movie page as one JSON string for 5 minutes. Valkey stores the text as opaque bytes and does not parse it. `EX 300` sets the TTL in the same command, so a cache entry never exists without an expiry. The backslashes only escape the quotes inside the command line. The diagram counts the TTL down in real time.
+
 ```bash
 SET ds:cache:movie:603 "{\"id\":603,\"title\":\"The Matrix\"}" EX 300
 ```
 
-![What SET does: The whole JSON document is one string value with a TTL](/static/diagrams/lessons/01-data-structures/strings-caching/step-01.svg)
+![What SET does: SET EX stores the JSON as one string and its TTL in the same command](/static/diagrams/lessons/01-data-structures/strings-caching/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -135,11 +137,13 @@ OK
 
 </details>
 
+A cache hit: the stored text comes back unchanged, and reading does not touch the TTL. After the TTL runs out the reply is `(nil)`, which the application treats as a miss and reloads from the database.
+
 ```bash
 GET ds:cache:movie:603
 ```
 
-![What GET does: GET returns the document in one round trip](/static/diagrams/lessons/01-data-structures/strings-caching/step-02.svg)
+![What GET does: GET returns the document in one round trip; reading does not change the TTL](/static/diagrams/lessons/01-data-structures/strings-caching/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -157,11 +161,13 @@ GET ds:cache:movie:603
 
 3. Read the page and extend its lifetime in the same command, then make it permanent:
 
+Returns the page and resets its TTL to 600 seconds in one command, a sliding expiration. The new 600 replaces the 300 seconds that were left; it is not added to them. A page that keeps being read stays cached.
+
 ```bash
 GETEX ds:cache:movie:603 EX 600
 ```
 
-![What GETEX does: GETEX returns the value and sets a new TTL: a hot page stays cached](/static/diagrams/lessons/01-data-structures/strings-caching/step-03.svg)
+![What GETEX does: GETEX returns the value and resets the TTL to 600 s: a hot page stays cached](/static/diagrams/lessons/01-data-structures/strings-caching/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -177,11 +183,13 @@ GETEX ds:cache:movie:603 EX 600
 
 </details>
 
+Confirms the new lifetime. The reply is 600 or a few seconds below it, not 300 plus anything, which shows `GETEX` replaced the TTL.
+
 ```bash
 TTL ds:cache:movie:603
 ```
 
-![What TTL does: 600 seconds left](/static/diagrams/lessons/01-data-structures/strings-caching/step-04.svg)
+![What TTL does: TTL confirms the new lifetime: 600 s replaced the 300 s, it was not added to them](/static/diagrams/lessons/01-data-structures/strings-caching/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -197,11 +205,13 @@ TTL ds:cache:movie:603
 
 </details>
 
+Reads the page and removes its TTL, so the entry is permanent from now on. `TTL` would now return -1. Use this for an entry that should stop expiring, such as a page you pin.
+
 ```bash
 GETEX ds:cache:movie:603 PERSIST
 ```
 
-![What GETEX does: GETEX PERSIST reads and removes the TTL](/static/diagrams/lessons/01-data-structures/strings-caching/step-05.svg)
+![What GETEX does: GETEX PERSIST reads the value and removes the TTL: the entry is now permanent](/static/diagrams/lessons/01-data-structures/strings-caching/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -219,11 +229,13 @@ GETEX ds:cache:movie:603 PERSIST
 
 4. Write several keys at once with `MSET`, or only if none of them exists with `MSETNX`:
 
+Writes both view counters in one atomic command, so no other client can see one key set and the other not. The reply is always `OK`, and existing keys are overwritten. Whole numbers are stored as `int`.
+
 ```bash
 MSET ds:views:movie:604 7 ds:views:movie:605 3
 ```
 
-![What MSET does: MSET writes both keys in one command](/static/diagrams/lessons/01-data-structures/strings-caching/step-06.svg)
+![What MSET does: MSET writes both keys in one atomic command: no client sees only one of them](/static/diagrams/lessons/01-data-structures/strings-caching/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -238,6 +250,8 @@ OK
 [Watch MSET in the diagram](/static/diagrams/kit/index.html?scene=lessons/01-data-structures/strings-caching&step=6)
 
 </details>
+
+Writes only if none of the keys exists. `ds:views:movie:605` was just created, so the whole command is refused and the reply is 0. The other key, 606, is not written either.
 
 ```bash
 MSETNX ds:views:movie:605 9 ds:views:movie:606 1
@@ -259,11 +273,13 @@ MSETNX ds:views:movie:605 9 ds:views:movie:606 1
 
 </details>
 
+Reads three keys in one round trip. Replies come in the order of the names, and a missing key gives nil in its place: here 606, which confirms that `MSETNX` wrote nothing.
+
 ```bash
 MGET ds:views:movie:604 ds:views:movie:605 ds:views:movie:606
 ```
 
-![What MGET does: MGET reads all three in one round trip; nil for the missing key](/static/diagrams/lessons/01-data-structures/strings-caching/step-08.svg)
+![What MGET does: MGET reads all three in one round trip, in order; nil marks 606, which was never written](/static/diagrams/lessons/01-data-structures/strings-caching/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -283,11 +299,13 @@ MGET ds:views:movie:604 ds:views:movie:605 ds:views:movie:606
 
 5. Reset a value and get the old one back in the same command:
 
+Sets the counter to 0 and returns the old value, 7, as one atomic step. This is how a worker can take the count and reset it without losing an increment in between. On a missing key the reply is `(nil)`. A plain `SET` clears a TTL, with or without `GET`; this key has none.
+
 ```bash
 SET ds:views:movie:604 0 GET
 ```
 
-![What SET does: SET … GET writes the new value and returns the old one](/static/diagrams/lessons/01-data-structures/strings-caching/step-09.svg)
+![What SET does: SET … GET writes 0 and returns the old 7 in one step; nothing can change it in between](/static/diagrams/lessons/01-data-structures/strings-caching/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

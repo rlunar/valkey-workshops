@@ -82,6 +82,8 @@ sequenceDiagram
 
 1. In a code-server terminal, go to the module's Python project and install its locked dependencies:
 
+Installs the lab's Python dependencies exactly as pinned in its lockfile; `--locked` fails instead of changing the lockfile. This prepares the client programs and sends nothing to Valkey.
+
 ```bash
 cd ~/workshop/workshops/valkey-data-structures && uv sync --locked
 ```
@@ -160,6 +162,8 @@ if __name__ == "__main__":
 ```
 
 </details>
+
+Runs the program you just read. It writes `.env` once and leaves an existing one alone, so running it twice is safe. The reply says whether it created the file or found one; no Valkey command is sent.
 
 ```bash
 uv run --locked python setup_env.py
@@ -312,6 +316,8 @@ def key(*parts: str) -> str:
 
 4. Run the benchmark. While it runs, the **Dashboard** of the Workshop connection in Valkey Admin shows the burst of commands.
 
+Runs the same 500 `INCR`s on one counter two ways, five times each, and prints the median. The server executes the same 500 commands either way; one by one costs 500 round trips and batches of 50 cost 10, so the saving is waiting time, not server work. The final `GET` confirms the counter is exactly 500, so the faster path lost nothing. Your timings will differ from the expected response, the ratio should be similar.
+
 ```bash
 uv run --locked python benchmark.py
 ```
@@ -339,11 +345,13 @@ Checkpoint: 500 increments per run; both paths agree.
 
 5. Clean up. Open a console on the Workshop connection (Valkey Admin's Send Command, or the CLI command from lesson 1) and delete every key that starts with `ds:`. The script scans 1,000 keys at a time and unlinks each match. The reply is the number of keys deleted: 49 if you ran every lesson in the CLI, 48 in Valkey Admin (the binary value in lesson 6 is CLI only), fewer if you skipped lessons.
 
+Deletes every key that starts with `ds:`. `SCAN` walks the keyspace one page of about 1,000 keys at a time, and `UNLINK` frees each key's memory in the background. The loop runs on the server as one command, so there is one round trip instead of one per key, and the server serves nothing else until it finishes. The reply is the number of keys deleted.
+
 ```bash
 EVAL "local cursor, n = '0', 0 repeat local r = server.call('SCAN', cursor, 'MATCH', 'ds:*', 'COUNT', 1000) cursor = r[1] for _, k in ipairs(r[2]) do server.call('UNLINK', k) n = n + 1 end until cursor == '0' return n" 0
 ```
 
-![What the cleanup does: Every ds: key is unlinked; the reply is how many](/static/diagrams/lessons/01-data-structures/batch-commands/step-03.svg)
+![What the cleanup does: SCAN pages through the keyspace and UNLINK frees each ds: key; the reply counts them](/static/diagrams/lessons/01-data-structures/batch-commands/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

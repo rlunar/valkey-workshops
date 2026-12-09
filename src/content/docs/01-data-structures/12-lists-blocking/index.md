@@ -45,19 +45,31 @@ flowchart TD
 sequenceDiagram
     participant up as Uploader
     participant valkey as Valkey
-    participant worker as Encoder
+    participant w1 as Encoder 1
+    participant w2 as Encoder 2
     Note left of up: t = 0 s
-    worker->>valkey: BLPOP ds:jobs:encode 0
-    Note over valkey: worker blocked, no CPU used
+    w1->>valkey: BLPOP ds:jobs:encode 0
+    Note over valkey: waiting: Encoder 1, no CPU used
+    Note left of up: t = 1 s
+    w2->>valkey: BLPOP ds:jobs:encode 0
+    Note over valkey: waiting: Encoder 1, Encoder 2
     Note left of up: t = 4 s
     up->>valkey: RPUSH ds:jobs:encode 603
     valkey-->>up: (integer) 1
     Note left of up: t = 4 s
-    valkey->>worker: ds:jobs:encode, 603
-    Note left of up: t = 5 s
-    worker->>valkey: BLPOP ds:jobs:encode 2
+    valkey->>w1: ds:jobs:encode, 603
+    Note over valkey: waiting: Encoder 2
+    Note left of up: t = 6 s
+    up->>valkey: RPUSH ds:jobs:encode 604
+    valkey-->>up: (integer) 1
+    Note left of up: t = 6 s
+    valkey->>w2: ds:jobs:encode, 604
+    Note over valkey: waiting: nobody
     Note left of up: t = 7 s
-    valkey->>worker: (nil)
+    w1->>valkey: BLPOP ds:jobs:encode 2
+    Note left of up: t = 9 s
+    valkey->>w1: (nil)
+    Note over valkey: waiting: nobody
 ```
 
 </details>
@@ -104,11 +116,13 @@ Paste one command at a time at the prompt.
 
 2. Queue two uploads, then take one with a 2-second timeout:
 
+Two uploads wait to be encoded. `RPUSH` adds them at the tail, so 603 is at the head and is served first. The push creates the key.
+
 ```bash
 RPUSH ds:jobs:encode 603 604
 ```
 
-![What RPUSH does: Two jobs at the tail](/static/diagrams/lessons/01-data-structures/lists-blocking/step-01.svg)
+![What RPUSH does: RPUSH adds both jobs at the tail, so 603 is at the head and will be served first](/static/diagrams/lessons/01-data-structures/lists-blocking/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -124,11 +138,13 @@ RPUSH ds:jobs:encode 603 604
 
 </details>
 
+The list has items, so `BLPOP` does not wait: it pops the head and replies at once. The reply carries the key name as well as the item, because `BLPOP` can watch several keys. The `2` is the longest it will wait, in seconds.
+
 ```bash
 BLPOP ds:jobs:encode 2
 ```
 
-![What BLPOP does: The list has an item, so BLPOP returns at once with the key and the item](/static/diagrams/lessons/01-data-structures/lists-blocking/step-02.svg)
+![What BLPOP does: The list has an item, so BLPOP does not wait: it pops the head, 603, with its key](/static/diagrams/lessons/01-data-structures/lists-blocking/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -147,11 +163,13 @@ BLPOP ds:jobs:encode 2
 
 3. Move the next job to an in-progress list in one step:
 
+`BLMOVE` pops the tail of the queue (`RIGHT`) and pushes it onto the head of the in-progress list (`LEFT`) as one step, waiting up to 2 seconds if the queue is empty. The job is always in exactly one of the two lists, so a worker that crashes leaves it in `ds:jobs:encoding`. Because `RPUSH` also writes at the tail, this takes the newest job; use `LEFT` as the source to take the oldest.
+
 ```bash
 BLMOVE ds:jobs:encode ds:jobs:encoding RIGHT LEFT 2
 ```
 
-![What BLMOVE does: BLMOVE pops the tail of one list and pushes it to the head of the other](/static/diagrams/lessons/01-data-structures/lists-blocking/step-03.svg)
+![What BLMOVE does: BLMOVE takes the tail, 604, and puts it at the head of the in-progress list, atomically](/static/diagrams/lessons/01-data-structures/lists-blocking/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -169,11 +187,13 @@ BLMOVE ds:jobs:encode ds:jobs:encoding RIGHT LEFT 2
 
 4. Pop up to five items from the first of two lists that has any:
 
+`LMPOP` takes the number of keys, then the keys, and pops from the first one that is not empty. `ds:jobs:encode` was deleted when its last item left, so it counts as empty and the pop comes from `ds:jobs:encoding`. The reply names that list before the items, because the caller cannot tell which key answered otherwise. `COUNT 5` is a maximum.
+
 ```bash
 LMPOP 2 ds:jobs:encode ds:jobs:encoding LEFT COUNT 5
 ```
 
-![What LMPOP does: encode is empty, so LMPOP pops from encoding and names the list](/static/diagrams/lessons/01-data-structures/lists-blocking/step-04.svg)
+![What LMPOP does: LMPOP checks the keys in order and pops from the first non-empty one, naming it](/static/diagrams/lessons/01-data-structures/lists-blocking/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -192,11 +212,13 @@ LMPOP 2 ds:jobs:encode ds:jobs:encoding LEFT COUNT 5
 
 5. Wait on an empty list. The command blocks for 2 seconds and then returns nil:
 
+The key does not exist, so the client is parked on the server for 2 seconds and uses no CPU while it waits. A push to the list during that time would wake it at once, as the sequence diagram shows. Here nothing arrives, so the reply is nil after the timeout; a timeout of `0` would wait forever.
+
 ```bash
 BLPOP ds:jobs:encode 2
 ```
 
-![What BLPOP does: Nothing arrived within the timeout](/static/diagrams/lessons/01-data-structures/lists-blocking/step-05.svg)
+![What BLPOP does: The list is empty, so BLPOP parks this client for 2 s, then returns nil](/static/diagrams/lessons/01-data-structures/lists-blocking/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

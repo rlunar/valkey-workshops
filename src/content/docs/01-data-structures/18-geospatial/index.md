@@ -85,11 +85,13 @@ Paste one command at a time at the prompt.
 
 2. Add seven airports. The order is longitude, then latitude:
 
+Each airport is longitude, latitude, then name. Valkey turns the pair into a 52-bit geohash and stores the airport as a sorted-set member with that number as its score. The reply counts only new members: adding an existing name again moves it and returns 0. An invalid coordinate pair is an error.
+
 ```bash
 GEOADD ds:airports -122.3088 47.4502 SEA -122.3790 37.6213 SFO -118.4085 33.9416 LAX -122.5975 45.5887 PDX -123.1840 49.1939 YVR -73.7781 40.6413 JFK 8.5622 50.0379 FRA
 ```
 
-![What GEOADD does: Each airport becomes a sorted set member scored by its geohash](/static/diagrams/lessons/01-data-structures/geospatial/step-01.svg)
+![What GEOADD does: GEOADD stores each airport as a sorted-set member scored by its 52-bit geohash](/static/diagrams/lessons/01-data-structures/geospatial/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -105,11 +107,13 @@ GEOADD ds:airports -122.3088 47.4502 SEA -122.3790 37.6213 SFO -118.4085 33.9416
 
 </details>
 
+`GEODIST` computes the distance between two members from their stored positions, in the unit you name (metres if you leave it out). The reply is quoted text. A member that does not exist gives nil, not an error.
+
 ```bash
 GEODIST ds:airports SEA PDX km
 ```
 
-![What GEODIST does: GEODIST: the distance between two members](/static/diagrams/lessons/01-data-structures/geospatial/step-02.svg)
+![What GEODIST does: GEODIST computes the distance from the two stored positions, in km](/static/diagrams/lessons/01-data-structures/geospatial/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -127,11 +131,13 @@ GEODIST ds:airports SEA PDX km
 
 3. Find airports within 300 km of downtown Seattle, nearest first:
 
+This searches a 300 km circle around downtown Seattle, a point that is not a member. Valkey reads the few score ranges that cover the circle, then filters by exact distance. `ASC` returns the nearest first and `WITHDIST` adds each distance, so every result is a member and its distance in km.
+
 ```bash
 GEOSEARCH ds:airports FROMLONLAT -122.3321 47.6062 BYRADIUS 300 km ASC WITHDIST
 ```
 
-![What GEOSEARCH does: GEOSEARCH reads the nearby score ranges and returns matches nearest first](/static/diagrams/lessons/01-data-structures/geospatial/step-03.svg)
+![What GEOSEARCH does: GEOSEARCH reads the score ranges around the point, filters by distance, nearest first](/static/diagrams/lessons/01-data-structures/geospatial/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -154,11 +160,13 @@ GEOSEARCH ds:airports FROMLONLAT -122.3321 47.6062 BYRADIUS 300 km ASC WITHDIST
 
 4. Search around a member instead of a point:
 
+`FROMMEMBER` uses the stored position of an existing member as the centre, so you pass no coordinates. The centre is inside its own circle, at distance 0. `COUNT 2` keeps the two nearest, so PDX, about 886 km away and inside the radius, is cut from the reply.
+
 ```bash
 GEOSEARCH ds:airports FROMMEMBER SFO BYRADIUS 1000 km ASC COUNT 2 WITHDIST
 ```
 
-![What GEOSEARCH does: FROMMEMBER uses SFO's position; SFO itself is at distance 0](/static/diagrams/lessons/01-data-structures/geospatial/step-04.svg)
+![What GEOSEARCH does: FROMMEMBER centres on SFO's stored position; COUNT 2 keeps the two nearest](/static/diagrams/lessons/01-data-structures/geospatial/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -179,11 +187,13 @@ GEOSEARCH ds:airports FROMMEMBER SFO BYRADIUS 1000 km ASC COUNT 2 WITHDIST
 
 5. Save a search result, and stop at the first match when any nearby airport will do:
 
+The same kind of search, but the matches are written to a new key and the reply is how many were stored, SEA itself included. With `STOREDIST` the score is the distance in km, so the new sorted set is ordered by distance. Without it the new key keeps the geohash scores and stays a geo key.
+
 ```bash
 GEOSEARCHSTORE ds:airports:near-sea ds:airports FROMMEMBER SEA BYRADIUS 300 km ASC STOREDIST
 ```
 
-![What GEOSEARCHSTORE does: GEOSEARCHSTORE saves the matches as a sorted set; STOREDIST makes the distance the score](/static/diagrams/lessons/01-data-structures/geospatial/step-05.svg)
+![What GEOSEARCHSTORE does: GEOSEARCHSTORE saves the matches as a new sorted set; STOREDIST scores them by km](/static/diagrams/lessons/01-data-structures/geospatial/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -199,11 +209,13 @@ GEOSEARCHSTORE ds:airports:near-sea ds:airports FROMMEMBER SEA BYRADIUS 300 km A
 
 </details>
 
+With `COUNT 1 ANY`, Valkey stops at the first match it finds while scanning, and `ASC` sorts only what it found. The reply is PDX, 208 km away, even though SEA itself is at distance 0. Use `ANY` when any nearby place will do, and leave it out when you need the nearest.
+
 ```bash
 GEOSEARCH ds:airports FROMMEMBER SEA BYRADIUS 300 km ASC COUNT 1 ANY
 ```
 
-![What GEOSEARCH does: ANY returns the first match found, not the nearest: faster, but SEA itself was not first](/static/diagrams/lessons/01-data-structures/geospatial/step-06.svg)
+![What GEOSEARCH does: ANY stops at the first match found, not the nearest: PDX, though SEA is at 0 km](/static/diagrams/lessons/01-data-structures/geospatial/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -219,11 +231,13 @@ GEOSEARCH ds:airports FROMMEMBER SEA BYRADIUS 300 km ASC COUNT 1 ANY
 
 </details>
 
+`GEOHASH` returns each member's position as the standard 11-character geohash string, which other tools understand. Places that share a prefix are close: SEA and PDX both start with `c2`. A shared prefix is a hint, not a distance; two close places can still differ early.
+
 ```bash
 GEOHASH ds:airports SEA PDX
 ```
 
-![What GEOHASH does: GEOHASH returns the standard 11-character geohash: places that share a prefix are close](/static/diagrams/lessons/01-data-structures/geospatial/step-07.svg)
+![What GEOHASH does: GEOHASH returns the standard 11-character string; SEA and PDX share the prefix c2](/static/diagrams/lessons/01-data-structures/geospatial/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -242,11 +256,13 @@ GEOHASH ds:airports SEA PDX
 
 6. Look under the hood:
 
+There is no geo type. `TYPE` answers `zset`, because `GEOADD` wrote a sorted set. With seven short members, `OBJECT ENCODING` says `listpack`; it switches to a skiplist past 128 members or 64-byte names.
+
 ```bash
 TYPE ds:airports
 ```
 
-![What TYPE does: A geo key is a sorted set](/static/diagrams/lessons/01-data-structures/geospatial/step-08.svg)
+![What TYPE does: TYPE says zset: a geo key is an ordinary sorted set](/static/diagrams/lessons/01-data-structures/geospatial/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -262,11 +278,13 @@ zset
 
 </details>
 
+Every sorted-set command works on the key, so `ZSCORE` reads SEA's score: its 52-bit geohash as a whole number. Longitude and latitude bits are interleaved in it, which is why nearby places have nearby scores and `GEOSEARCH` can read ranges of scores.
+
 ```bash
 ZSCORE ds:airports SEA
 ```
 
-![What ZSCORE does: The score is SEA's 52-bit geohash](/static/diagrams/lessons/01-data-structures/geospatial/step-09.svg)
+![What ZSCORE does: ZSCORE returns SEA's 52-bit geohash, the number GEOSEARCH reads ranges of](/static/diagrams/lessons/01-data-structures/geospatial/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

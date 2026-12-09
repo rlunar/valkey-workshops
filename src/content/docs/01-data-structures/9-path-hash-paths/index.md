@@ -89,11 +89,13 @@ Paste one command at a time at the prompt.
 
 2. Store settings at five paths. `PHSET` writes one path; `PHMSET` writes several:
 
+`PHSET` creates the playback key and writes three fields at the path `/movies`, the default settings for every movie. `FIELDS 3` is the number of field-value pairs that follow, and the reply is `OK`; writing the same field again overwrites it.
+
 ```bash
 PHSET ds:playback /movies FIELDS 3 quality HD subtitles off autoplay on
 ```
 
-![What PHSET does: PHSET stores three fields at the path /movies](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-01.svg)
+![What PHSET does: PHSET stores three fields at /movies, the defaults for every movie](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -109,11 +111,13 @@ OK
 
 </details>
 
+A longer path such as `/movies/premium` is a branch under `/movies` with its own fields, not a copy of them. The two paths keep separate settings, and writing one does not touch the other.
+
 ```bash
 PHSET ds:playback /movies/premium FIELDS 1 quality 4K
 ```
 
-![What PHSET does: A longer path is a branch of /movies](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-02.svg)
+![What PHSET does: A longer path is a branch of /movies with its own fields](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -129,11 +133,13 @@ OK
 
 </details>
 
+`PHMSET` writes several paths in one command, each with its own `FIELDS n` group, so you can load a whole subtree in one round trip. The reply is a single `OK` for the whole command.
+
 ```bash
 PHMSET ds:playback /movies/premium/4k FIELDS 1 hdr dolby-vision /movies/premium/4k/603 FIELDS 1 subtitles en /movies/kids FIELDS 2 autoplay off maxrating PG
 ```
 
-![What PHMSET does: PHMSET writes three paths in one command](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-03.svg)
+![What PHMSET does: PHMSET writes three paths in one command, each with its own fields](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -149,11 +155,13 @@ OK
 
 </details>
 
+`TYPE` shows that all these paths live under one key of its own type, `pathhash`. It is a distinct type, not a hash and not a string, so hash commands such as `HGET` do not work on it.
+
 ```bash
 TYPE ds:playback
 ```
 
-![What TYPE does: One key, type pathhash](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-04.svg)
+![What TYPE does: One key of type pathhash holds all five paths](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -171,11 +179,13 @@ pathhash
 
 3. Read and change fields at one path:
 
+`PHGET` reads fields at exactly one path and does not look at its parents or children. The reply lists the values in the order you asked for them; a missing field or a missing path gives nil in that slot.
+
 ```bash
 PHGET ds:playback /movies quality subtitles
 ```
 
-![What PHGET does: PHGET reads fields at one path](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-05.svg)
+![What PHGET does: PHGET reads two fields at /movies only; no parent or child is read](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -192,11 +202,13 @@ PHGET ds:playback /movies quality subtitles
 
 </details>
 
+`PHDEL` removes one field from one path and replies with how many fields it removed. `/movies/kids` keeps `autoplay`; if you removed its last field, the path itself would disappear.
+
 ```bash
 PHDEL ds:playback /movies/kids maxrating
 ```
 
-![What PHDEL does: PHDEL removes one field from one path](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-06.svg)
+![What PHDEL does: PHDEL removes maxrating from /movies/kids; autoplay stays](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -214,11 +226,13 @@ PHDEL ds:playback /movies/kids maxrating
 
 4. List and count paths, for the whole key and for one branch:
 
+`PHPATHCOUNT` without options counts every path in the key. The result is 5 because a path counts only when it holds fields: if you had written only `/a/b/c`, `/a` and `/a/b` would not exist as paths.
+
 ```bash
 PHPATHCOUNT ds:playback
 ```
 
-![What PHPATHCOUNT does: Five paths in the key](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-07.svg)
+![What PHPATHCOUNT does: Five paths hold fields, and the count includes /movies itself](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -234,11 +248,13 @@ PHPATHCOUNT ds:playback
 
 </details>
 
+`PHPATHSCAN` lists the paths in sorted order, parents before their children, and returns a cursor first. A cursor of `0` means the scan is complete, so you only call it again with the returned cursor when it is not `0`.
+
 ```bash
 PHPATHSCAN ds:playback 0
 ```
 
-![What PHPATHSCAN does: PHPATHSCAN lists paths in sorted order with a cursor](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-08.svg)
+![What PHPATHSCAN does: PHPATHSCAN lists the paths in sorted order; cursor 0 means done](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -259,11 +275,13 @@ PHPATHSCAN ds:playback 0
 
 </details>
 
+`PREFIX` limits the count to one branch: the path itself plus everything below it, here `/movies/premium`, `/movies/premium/4k` and `/movies/premium/4k/603`. Because the branch is a contiguous part of the tree, the count does not look at `/movies` or `/movies/kids`.
+
 ```bash
 PHPATHCOUNT ds:playback PREFIX /movies/premium
 ```
 
-![What PHPATHCOUNT does: PREFIX limits the count to one branch](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-09.svg)
+![What PHPATHCOUNT does: PREFIX counts one branch: /movies/premium and the two paths below it](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -279,11 +297,13 @@ PHPATHCOUNT ds:playback PREFIX /movies/premium
 
 </details>
 
+`PHPATHEXISTS` answers 1 or 0 for one path and never reads its fields. `/movies/premium/hd` was never written, so the reply is `0`; asking about a branch that has only children below it is also `0`.
+
 ```bash
 PHPATHEXISTS ds:playback /movies/premium/hd
 ```
 
-![What PHPATHEXISTS does: No such path](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-10.svg)
+![What PHPATHEXISTS does: /movies/premium/hd was never written, so PHPATHEXISTS returns 0](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -301,11 +321,13 @@ PHPATHEXISTS ds:playback /movies/premium/hd
 
 5. Delete the premium branch, including every path under it:
 
+`WITHSUBPATHS` makes the delete cover the whole branch: `/movies/premium` and its two descendants go in one atomic command, and the reply is the number of paths removed. Without it, only `/movies/premium` itself would be removed and its subpaths would stay.
+
 ```bash
 PHPATHDEL ds:playback /movies/premium WITHSUBPATHS
 ```
 
-![What PHPATHDEL does: One command removes the branch and its two subpaths](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-11.svg)
+![What PHPATHDEL does: WITHSUBPATHS removes the branch: three paths in one atomic command](/static/diagrams/lessons/01-data-structures/path-hash-paths/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

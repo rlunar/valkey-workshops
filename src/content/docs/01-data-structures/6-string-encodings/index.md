@@ -97,11 +97,13 @@ Paste one command at a time at the prompt.
 
 2. Store a number and short text, and check how each is stored:
 
+Stores a view count. The text is a whole number that fits in 64 bits, so Valkey keeps it as an integer instead of as bytes.
+
 ```bash
 SET ds:views:movie:27205 12345
 ```
 
-![What SET does: A whole number is stored as an integer](/static/diagrams/lessons/01-data-structures/string-encodings/step-01.svg)
+![What SET does: A whole number is stored as an integer, not as text](/static/diagrams/lessons/01-data-structures/string-encodings/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -117,11 +119,13 @@ OK
 
 </details>
 
+Reports `int`. An integer needs no separate text buffer, which is why `INCR` can add to it directly (see [lesson 5](../5-strings-counters/)).
+
 ```bash
 OBJECT ENCODING ds:views:movie:27205
 ```
 
-![What OBJECT does: int: the number fits in the key's value pointer](/static/diagrams/lessons/01-data-structures/string-encodings/step-02.svg)
+![What OBJECT does: OBJECT ENCODING reports int: the 64-bit number is the value itself](/static/diagrams/lessons/01-data-structures/string-encodings/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -137,11 +141,13 @@ OBJECT ENCODING ds:views:movie:27205
 
 </details>
 
+Stores a 25-byte tagline, replacing any value the key had. Text this short is stored as one allocation that holds the key name and the bytes together.
+
 ```bash
 SET ds:tagline:603 "Welcome to the Real World"
 ```
 
-![What SET does: SET writes 25 bytes, replacing any old value](/static/diagrams/lessons/01-data-structures/string-encodings/step-03.svg)
+![What SET does: SET writes 25 bytes of text, replacing any old value; short text becomes embstr](/static/diagrams/lessons/01-data-structures/string-encodings/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -157,11 +163,13 @@ OK
 
 </details>
 
+Reports `embstr`, the embedded string. Text stays `embstr` up to 99 bytes with this 14-byte key name, and up to 112 bytes with a 1-byte name. Longer text is `raw`.
+
 ```bash
 OBJECT ENCODING ds:tagline:603
 ```
 
-![What OBJECT does: embstr: up to 44 bytes share one allocation with the header](/static/diagrams/lessons/01-data-structures/string-encodings/step-04.svg)
+![What OBJECT does: OBJECT ENCODING reports embstr: the text shares one allocation with the key](/static/diagrams/lessons/01-data-structures/string-encodings/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -179,11 +187,13 @@ OBJECT ENCODING ds:tagline:603
 
 3. Add bytes at the end instead of rewriting the value:
 
+Adds 42 bytes at the end without sending the old value to the server again, and returns the new length. An `embstr` cannot grow, so Valkey moves the 67 bytes into a buffer of their own.
+
 ```bash
 APPEND ds:tagline:603 ". Free your mind and the rest will follow."
 ```
 
-![What APPEND does: APPEND adds 42 bytes at the end and returns the new length](/static/diagrams/lessons/01-data-structures/string-encodings/step-05.svg)
+![What APPEND does: APPEND adds 42 bytes at the end and returns the new length, 67](/static/diagrams/lessons/01-data-structures/string-encodings/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -199,11 +209,13 @@ APPEND ds:tagline:603 ". Free your mind and the rest will follow."
 
 </details>
 
+Reports `raw`, although 67 bytes would still fit an `embstr`. A string that was modified with `APPEND` or `SETRANGE` stays `raw`; only a fresh `SET` of short text makes it `embstr` again.
+
 ```bash
 OBJECT ENCODING ds:tagline:603
 ```
 
-![What OBJECT does: Past 44 bytes the value gets its own buffer: raw](/static/diagrams/lessons/01-data-structures/string-encodings/step-06.svg)
+![What OBJECT does: OBJECT ENCODING now reports raw: a modified string keeps its own buffer](/static/diagrams/lessons/01-data-structures/string-encodings/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -219,11 +231,13 @@ OBJECT ENCODING ds:tagline:603
 
 </details>
 
+Returns 67, the 25 original bytes plus the 42 appended ones. `STRLEN` counts bytes, not characters, which matters for text that is not plain ASCII.
+
 ```bash
 STRLEN ds:tagline:603
 ```
 
-![What STRLEN does: STRLEN returns the length in bytes](/static/diagrams/lessons/01-data-structures/string-encodings/step-07.svg)
+![What STRLEN does: STRLEN returns the length in bytes, not characters: 25 + 42 = 67](/static/diagrams/lessons/01-data-structures/string-encodings/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -241,11 +255,13 @@ STRLEN ds:tagline:603
 
 4. Read and overwrite a byte range. Offsets start at 0 and the end offset is included:
 
+Reads bytes 0 to 13. Both offsets are included, so the reply is 14 bytes long: `Welcome to the`. Reading changes neither the value nor the encoding.
+
 ```bash
 GETRANGE ds:tagline:603 0 13
 ```
 
-![What GETRANGE does: GETRANGE reads bytes 0 to 13](/static/diagrams/lessons/01-data-structures/string-encodings/step-08.svg)
+![What GETRANGE does: GETRANGE reads bytes 0 to 13; both offsets are included](/static/diagrams/lessons/01-data-structures/string-encodings/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -261,11 +277,13 @@ GETRANGE ds:tagline:603 0 13
 
 </details>
 
+Overwrites 4 bytes starting at offset 15, where `Real` sits, with `real`. The reply is the length of the whole string, 67, not `OK`. A string shorter than the offset is padded with zero bytes. On a short `embstr`, `SETRANGE` also turns the value into `raw`.
+
 ```bash
 SETRANGE ds:tagline:603 15 "real"
 ```
 
-![What SETRANGE does: SETRANGE overwrites 4 bytes from offset 15; the length stays 67](/static/diagrams/lessons/01-data-structures/string-encodings/step-09.svg)
+![What SETRANGE does: SETRANGE overwrites 4 bytes from offset 15 in place; the length stays 67](/static/diagrams/lessons/01-data-structures/string-encodings/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -281,11 +299,13 @@ SETRANGE ds:tagline:603 15 "real"
 
 </details>
 
+Reads the first 25 bytes again: only the four overwritten bytes differ from the original tagline.
+
 ```bash
 GETRANGE ds:tagline:603 0 24
 ```
 
-![What GETRANGE does: Only the four bytes changed](/static/diagrams/lessons/01-data-structures/string-encodings/step-10.svg)
+![What GETRANGE does: Only those four bytes changed: Real is now real](/static/diagrams/lessons/01-data-structures/string-encodings/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -315,11 +335,13 @@ Valkey Admin drops each backslash, so `\x89` arrives as the three characters `x8
 
 `valkey-cli` turns `\x89`, `\r` and `\n` inside double quotes into single bytes:
 
+Stores the 8-byte signature of a PNG file: the bytes 0x89, `PNG`, carriage return, line feed, 0x1a and line feed. Strings are binary-safe, so bytes that are not text, even a zero byte, are valid values.
+
 ```bash
 SET ds:poster:603:magic "\x89PNG\r\n\x1a\n"
 ```
 
-![What SET does: any bytes are allowed, 8 bytes, most of them not printable](/static/diagrams/lessons/01-data-structures/string-encodings/step-11.svg)
+![What SET does: Any bytes are allowed: 8 bytes, most of them not printable](/static/diagrams/lessons/01-data-structures/string-encodings/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -331,11 +353,13 @@ OK
 
 </details>
 
+Returns 8, the number of bytes in the signature. A reply of 12 means the backslashes were not turned into bytes, as happens in Valkey Admin.
+
 ```bash
 STRLEN ds:poster:603:magic
 ```
 
-![What STRLEN does: the value is 8 bytes long](/static/diagrams/lessons/01-data-structures/string-encodings/step-12.svg)
+![What STRLEN does: STRLEN counts 8 bytes; 12 would mean the backslashes were not interpreted](/static/diagrams/lessons/01-data-structures/string-encodings/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -353,11 +377,13 @@ STRLEN ds:poster:603:magic
 
 6. Compare two taglines with `LCS` (longest common subsequence), for example to find near-duplicate titles:
 
+Stores a second tagline to compare with the first one. It is a separate key and does not change the first.
+
 ```bash
 SET ds:tagline:604 "Welcome to the Desert of the Real"
 ```
 
-![What SET does: A second tagline](/static/diagrams/lessons/01-data-structures/string-encodings/step-13.svg)
+![What SET does: A second tagline to compare](/static/diagrams/lessons/01-data-structures/string-encodings/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -373,11 +399,13 @@ OK
 
 </details>
 
+Compares the two values on the server and returns the longest sequence of bytes that both contain in the same order. The bytes do not have to be next to each other, and only the result travels to the client.
+
 ```bash
 LCS ds:tagline:603 ds:tagline:604
 ```
 
-![What LCS does: LCS returns the longest sequence of bytes both strings contain in order, not necessarily next to each other](/static/diagrams/lessons/01-data-structures/string-encodings/step-14.svg)
+![What LCS does: LCS returns the longest sequence of bytes both strings share, in order](/static/diagrams/lessons/01-data-structures/string-encodings/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -393,11 +421,13 @@ LCS ds:tagline:603 ds:tagline:604
 
 </details>
 
+With `LEN`, the server returns only the length of that common sequence, not the sequence itself, which is cheaper for long values.
+
 ```bash
 LCS ds:tagline:603 ds:tagline:604 LEN
 ```
 
-![What LCS does: LEN returns only its length](/static/diagrams/lessons/01-data-structures/string-encodings/step-15.svg)
+![What LCS does: LEN returns only the length of that sequence: 26](/static/diagrams/lessons/01-data-structures/string-encodings/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -435,7 +465,7 @@ GETRANGE ds:tagline:603 15 18
 
 ## Why it works
 
-`LCS` compares the bytes on the server, so only the result travels. `SET` always replaces the whole value; `APPEND` and `SETRANGE` change only the bytes they name, so a growing log line or a fixed-width record does not need a read and a full rewrite. A whole number is stored inside the value pointer (`int`); up to 44 bytes, the header and the text share one allocation (`embstr`); longer or modified text gets its own buffer (`raw`). Values are bytes, so an image goes in with one `SET` from any client library; keep values to kilobytes, because a large value blocks the server while it is copied.
+`LCS` compares the bytes on the server, so only the result travels. `SET` always replaces the whole value; `APPEND` and `SETRANGE` change only the bytes they name, so a growing log line or a fixed-width record does not need a read and a full rewrite. A whole number is stored inside the value pointer (`int`); up to 112 bytes (fewer with a longer key name), the key and the text share one allocation (`embstr`); longer or modified text gets its own buffer (`raw`). Values are bytes, so an image goes in with one `SET` from any client library; keep values to kilobytes, because a large value blocks the server while it is copied.
 
 ## Next
 

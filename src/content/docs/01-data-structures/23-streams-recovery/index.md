@@ -62,22 +62,28 @@ sequenceDiagram
     participant w2 as worker-2
     Note left of w1: t = 0 s
     w2->>w2: crashes with 2 pending
+    Note over valkey: pending: w2 101000, 102000
     Note left of w1: t = 2 s
     w1->>valkey: XPENDING ds:events:views resume - + 10
     valkey-->>w1: idle 2306 ms · 1 delivery
     Note left of w1: t = 2 s
     w1->>valkey: XCLAIM … worker-1 1000 1800000101000-0
     valkey-->>w1: the entry
+    Note over valkey: pending: w1 101000 · w2 102000
     Note left of w1: t = 2 s
     w1->>valkey: XAUTOCLAIM … worker-1 1000 0-0 COUNT 10
     valkey-->>w1: the entry
-    Note over valkey: both pending for worker-1, 2 deliveries
+    Note over valkey: pending: w1 101000, 102000 · 2 deliveries
+    Note left of w1: t = 3 s
+    w1->>valkey: XAUTOCLAIM … worker-1 1000 0-0 COUNT 10
+    valkey-->>w1: (empty)
     Note left of w1: t = 3 s
     w1->>valkey: XADD ds:events:views:dead 1800000101000-0 …
     valkey-->>w1: "1800000101000-0"
     Note left of w1: t = 3 s
     w1->>valkey: XACK … 1800000101000-0
     valkey-->>w1: (integer) 1
+    Note over valkey: pending: w1 102000
 ```
 
 </details>
@@ -124,11 +130,13 @@ Paste one command at a time at the prompt.
 
 2. worker-2 has crashed with two entries pending. Look at their idle time and delivery count (wait a few seconds after the last lesson):
 
+worker-2 stopped without calling `XACK`, so its two entries stay in the pending list and their idle time keeps growing. The delivery count is still 1. The idle value you see depends on how long you waited.
+
 ```bash
 XPENDING ds:events:views resume - + 10
 ```
 
-![What XPENDING does: Both entries idle for seconds (yours is larger), delivered once](/static/diagrams/lessons/01-data-structures/streams-recovery/step-01.svg)
+![What XPENDING does: Idle time counts up from the last delivery; worker-2 is silent, so both wait](/static/diagrams/lessons/01-data-structures/streams-recovery/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -153,11 +161,13 @@ XPENDING ds:events:views resume - + 10
 
 3. Give the entries to worker-1. `1000` is the minimum idle time in milliseconds, so an entry a live worker is still processing is not taken:
 
+`XCLAIM` moves the named entry to worker-1 only if it has been idle for at least 1000 ms, so an entry that a live worker is processing is left alone. A claim resets the idle time and raises the delivery count to 2, and the reply returns the entry so worker-1 can process it. No data is copied; only the owner changes.
+
 ```bash
 XCLAIM ds:events:views resume worker-1 1000 1800000101000-0
 ```
 
-![What XCLAIM does: XCLAIM moves one named entry to worker-1 and returns it](/static/diagrams/lessons/01-data-structures/streams-recovery/step-02.svg)
+![What XCLAIM does: XCLAIM gives 101000 to worker-1 (idle over 1000 ms): idle resets, deliveries become 2](/static/diagrams/lessons/01-data-structures/streams-recovery/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -176,11 +186,13 @@ XCLAIM ds:events:views resume worker-1 1000 1800000101000-0
 
 </details>
 
+`XAUTOCLAIM` scans the pending list from `0-0` and claims every entry idle for 1000 ms or more. The entry from the previous step was just claimed, so its idle time is near 0 and it is skipped, and only the second entry moves. The reply holds the cursor to continue from (`0-0` means the scan finished), the claimed entries, and the IDs that no longer exist in the stream.
+
 ```bash
 XAUTOCLAIM ds:events:views resume worker-1 1000 0-0 COUNT 10
 ```
 
-![What XAUTOCLAIM does: XAUTOCLAIM scans the pending list from 0-0 and claims every idle entry: the recovery loop in one command](/static/diagrams/lessons/01-data-structures/streams-recovery/step-03.svg)
+![What XAUTOCLAIM does: XAUTOCLAIM moves what is still idle: only 102000, since 101000 was just reset](/static/diagrams/lessons/01-data-structures/streams-recovery/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -201,11 +213,13 @@ XAUTOCLAIM ds:events:views resume worker-1 1000 0-0 COUNT 10
 
 </details>
 
+Both entries now belong to worker-1 and have been delivered twice. Their idle times are small because each claim reset them.
+
 ```bash
 XPENDING ds:events:views resume - + 10
 ```
 
-![What XPENDING does: Both now belong to worker-1, delivered twice](/static/diagrams/lessons/01-data-structures/streams-recovery/step-04.svg)
+![What XPENDING does: Both belong to worker-1 and were delivered twice; idle counts again from the claim](/static/diagrams/lessons/01-data-structures/streams-recovery/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -230,11 +244,13 @@ XPENDING ds:events:views resume - + 10
 
 4. Entry 1800000101000-0 keeps failing. Move it to a dead-letter stream for a person to inspect, then acknowledge it so it stops coming back:
 
+Valkey has no built-in dead-letter queue, so the application copies the entry to an ordinary stream. Reusing the original ID lets a person trace it, and the `reason` field says why it is there. Decide the limit from the delivery count, which is 2 here.
+
 ```bash
 XADD ds:events:views:dead 1800000101000-0 user 7 movie 27205 action play reason "failed twice"
 ```
 
-![What XADD does: Keep the same ID in the dead-letter stream so it can be traced](/static/diagrams/lessons/01-data-structures/streams-recovery/step-05.svg)
+![What XADD does: Poison message: copy it to the dead-letter stream with the same ID and a reason](/static/diagrams/lessons/01-data-structures/streams-recovery/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -250,11 +266,13 @@ XADD ds:events:views:dead 1800000101000-0 user 7 movie 27205 action play reason 
 
 </details>
 
+Acknowledging removes the entry's pending record, so `XAUTOCLAIM` will not hand it out again. The entry stays in `ds:events:views` for other groups. The reply is 1.
+
 ```bash
 XACK ds:events:views resume 1800000101000-0
 ```
 
-![What XACK does: Acknowledged: no longer pending](/static/diagrams/lessons/01-data-structures/streams-recovery/step-06.svg)
+![What XACK does: XACK ends the pending record, so no claim returns this entry again](/static/diagrams/lessons/01-data-structures/streams-recovery/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -272,11 +290,13 @@ XACK ds:events:views resume 1800000101000-0
 
 5. worker-1 processes the rest: the claimed entry and the one never delivered:
 
+`>` returns only entries never delivered to the group, so the two claimed entries are not repeated and the fourth entry arrives, with a delivery count of 1. To see the entries a consumer already holds, read with `0` instead of `>`.
+
 ```bash
 XREADGROUP GROUP resume worker-1 COUNT 10 STREAMS ds:events:views >
 ```
 
-![What XREADGROUP does: > returns only never-delivered entries: the fourth one](/static/diagrams/lessons/01-data-structures/streams-recovery/step-07.svg)
+![What XREADGROUP does: > skips the claimed entries and returns only the never-delivered fourth](/static/diagrams/lessons/01-data-structures/streams-recovery/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -296,11 +316,13 @@ XREADGROUP GROUP resume worker-1 COUNT 10 STREAMS ds:events:views >
 
 </details>
 
+`XACK` takes several IDs, and the reply is how many pending records it removed. The pending list is now empty.
+
 ```bash
 XACK ds:events:views resume 1800000102000-0 1800000103000-0
 ```
 
-![What XACK does: Both acknowledged: the pending list is empty](/static/diagrams/lessons/01-data-structures/streams-recovery/step-08.svg)
+![What XACK does: Both IDs acknowledged in one call: the pending list is empty](/static/diagrams/lessons/01-data-structures/streams-recovery/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -318,11 +340,13 @@ XACK ds:events:views resume 1800000102000-0 1800000103000-0
 
 6. Replay: move the group back to the start, for example after fixing a bug, and remove what you no longer need:
 
+`SETID` sets the group's last-delivered ID back to `0`, so the next `>` read starts at the first entry. `ENTRIESREAD 0` tells the group it has read nothing, which keeps `lag` correct. Pending records are not touched, and none are left here.
+
 ```bash
 XGROUP SETID ds:events:views resume 0 ENTRIESREAD 0
 ```
 
-![What XGROUP does: SETID moves the group's position; the next > read starts from the first entry again](/static/diagrams/lessons/01-data-structures/streams-recovery/step-09.svg)
+![What XGROUP does: SETID 0 moves the group back: the next > starts at the first entry, lag 4](/static/diagrams/lessons/01-data-structures/streams-recovery/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -338,11 +362,13 @@ OK
 
 </details>
 
+The first entry is delivered again, as a replay. Its earlier record was acknowledged and deleted, so the delivery count starts again at 1.
+
 ```bash
 XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
 ```
 
-![What XREADGROUP does: The first entry is delivered again](/static/diagrams/lessons/01-data-structures/streams-recovery/step-10.svg)
+![What XREADGROUP does: The first entry is delivered again; its old record was acked, so deliveries restart at 1](/static/diagrams/lessons/01-data-structures/streams-recovery/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -359,11 +385,13 @@ XREADGROUP GROUP resume worker-1 COUNT 1 STREAMS ds:events:views >
 
 </details>
 
+The reply is the number of pending entries the consumer had, and 0 means the claims emptied it. Deleting a consumer also deletes its pending records, so claim its entries first or they are lost to the group.
+
 ```bash
 XGROUP DELCONSUMER ds:events:views resume worker-2
 ```
 
-![What XGROUP does: Remove the crashed consumer; 0 is the number of pending entries it still had](/static/diagrams/lessons/01-data-structures/streams-recovery/step-11.svg)
+![What XGROUP does: worker-2 is removed; its pending count was 0 because its entries were claimed](/static/diagrams/lessons/01-data-structures/streams-recovery/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -379,11 +407,13 @@ XGROUP DELCONSUMER ds:events:views resume worker-2
 
 </details>
 
+This deletes the group and all its pending lists, and the stream and its entries stay. The reply is 1 when the group existed.
+
 ```bash
 XGROUP DESTROY ds:events:views billing
 ```
 
-![What XGROUP does: Delete the billing group and its pending list; the stream itself stays](/static/diagrams/lessons/01-data-structures/streams-recovery/step-12.svg)
+![What XGROUP does: DESTROY drops the billing group and its pending list; the stream stays](/static/diagrams/lessons/01-data-structures/streams-recovery/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

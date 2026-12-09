@@ -118,6 +118,8 @@ Paste one command at a time at the prompt.
 
 2. A library needs several lines, so you load it from a file. In a code-server terminal (not in `valkey-cli`), write the file:
 
+Writes the library to a file in your home directory. This is plain Lua text and does not touch Valkey yet. The first line, `#!lua name=ds`, names the engine and the library. It defines `ds_start_stream`, the check-and-start logic from [lesson 27](../27-lua-scripts/), and `ds_streams_left`, which only reads and is registered with the `no-writes` flag.
+
 ```bash
 cat > ~/workshop/ds_functions.lua <<'LUA'
 #!lua name=ds
@@ -151,6 +153,8 @@ LUA
 
 3. Load the library into Valkey. `-x` sends the file as the last argument; Valkey Admin cannot send a multi-line value, so this step runs in the terminal for everyone:
 
+Sends the file as the last argument of `FUNCTION LOAD`. Valkey compiles the library, stores it and replies with its name, `ds`. `REPLACE` overwrites a library of the same name, so the step can be repeated after an edit; without it, loading an existing name fails. After this the file is no longer needed for calls.
+
 ```bash
 docker exec -i valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli -x FUNCTION LOAD REPLACE' < ~/workshop/ds_functions.lua
 ```
@@ -165,11 +169,13 @@ docker exec -i valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valke
 
 4. Open a console on the Workshop connection (Valkey Admin's Send Command, or the CLI command from lesson 1) and list the library:
 
+Lists the stored library with its engine and function names. Look for `no-writes` on `ds_streams_left`: that flag is what allows `FCALL_RO` to run it. The reply here is shortened with `…`.
+
 ```bash
 FUNCTION LIST LIBRARYNAME ds
 ```
 
-![What FUNCTION does: Two functions; ds_streams_left carries the no-writes flag](/static/diagrams/lessons/01-data-structures/functions/step-02.svg)
+![What FUNCTION does: Two functions; only ds_streams_left carries no-writes, so only it can run with FCALL_RO](/static/diagrams/lessons/01-data-structures/functions/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -196,11 +202,13 @@ FUNCTION LIST LIBRARYNAME ds
 
 5. Call the functions by name:
 
+Resets the counter to two streams, as in [lesson 27](../27-lua-scripts/).
+
 ```bash
 SET ds:account:42:streams-left 2
 ```
 
-![What SET does: Two streams allowed](/static/diagrams/lessons/01-data-structures/functions/step-03.svg)
+![What SET does: Two streams allowed: the counter the functions use](/static/diagrams/lessons/01-data-structures/functions/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -216,11 +224,13 @@ OK
 
 </details>
 
+Empties the devices set. The reply is `1` if the set held a device from the earlier lesson.
+
 ```bash
 DEL ds:account:42:devices
 ```
 
-![What DEL does: No device streaming (0 if the set did not exist)](/static/diagrams/lessons/01-data-structures/functions/step-04.svg)
+![What DEL does: DEL empties the devices set; 1 means it held a device from last time](/static/diagrams/lessons/01-data-structures/functions/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -236,11 +246,13 @@ DEL ds:account:42:devices
 
 </details>
 
+Runs the stored function by name, so no code travels with the call. The `2` counts the key names that follow, as in `EVAL`, and `tv` is the argument. Two streams are left, so the TV starts and the counter drops to 1.
+
 ```bash
 FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices tv
 ```
 
-![What FCALL does: FCALL runs the stored function by name](/static/diagrams/lessons/01-data-structures/functions/step-05.svg)
+![What FCALL does: FCALL runs ds_start_stream by name: tv starts, 1 stream left](/static/diagrams/lessons/01-data-structures/functions/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -256,11 +268,13 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices tv
 
 </details>
 
+Calls the read-only function. It returns the counter, 1, and cannot write. Because it carries `no-writes`, a replica may run it too.
+
 ```bash
 FCALL_RO ds_streams_left 1 ds:account:42:streams-left
 ```
 
-![What FCALL_RO does: FCALL_RO runs a no-writes function; replicas accept it too](/static/diagrams/lessons/01-data-structures/functions/step-06.svg)
+![What FCALL_RO does: FCALL_RO runs the no-writes function: it reads the counter, 1](/static/diagrams/lessons/01-data-structures/functions/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -276,11 +290,13 @@ FCALL_RO ds_streams_left 1 ds:account:42:streams-left
 
 </details>
 
+Tries the read-only call on the function that writes. Valkey refuses before running anything, because `ds_start_stream` was registered without `no-writes`. Nothing changed: the counter is still 1.
+
 ```bash
 FCALL_RO ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phone
 ```
 
-![What FCALL_RO does: FCALL_RO refuses a function that may write](/static/diagrams/lessons/01-data-structures/functions/step-07.svg)
+![What FCALL_RO does: FCALL_RO refuses ds_start_stream: it may write, so nothing runs](/static/diagrams/lessons/01-data-structures/functions/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -296,11 +312,13 @@ FCALL_RO ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phon
 
 </details>
 
+The same call with `FCALL`, which allows writes. One stream is left, so the phone starts and the counter reaches 0.
+
 ```bash
 FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phone
 ```
 
-![What FCALL does: With FCALL the phone starts: 0 left](/static/diagrams/lessons/01-data-structures/functions/step-08.svg)
+![What FCALL does: FCALL lets ds_start_stream write: the phone starts and the counter reaches 0](/static/diagrams/lessons/01-data-structures/functions/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -316,11 +334,13 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices phone
 
 </details>
 
+No stream is left, so the function returns `0` and writes nothing, as the script did in [lesson 27](../27-lua-scripts/).
+
 ```bash
 FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices laptop
 ```
 
-![What FCALL does: No stream left: refused](/static/diagrams/lessons/01-data-structures/functions/step-09.svg)
+![What FCALL does: No stream left: the function returns 0 and writes nothing](/static/diagrams/lessons/01-data-structures/functions/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -338,11 +358,13 @@ FCALL ds_start_stream 2 ds:account:42:streams-left ds:account:42:devices laptop
 
 6. Delete the library:
 
+Removes the library and both of its functions from Valkey. The file stays on disk, so `FUNCTION LOAD` can bring them back.
+
 ```bash
 FUNCTION DELETE ds
 ```
 
-![What FUNCTION does: The library and both functions are gone](/static/diagrams/lessons/01-data-structures/functions/step-10.svg)
+![What FUNCTION does: FUNCTION DELETE removes the library and both functions](/static/diagrams/lessons/01-data-structures/functions/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

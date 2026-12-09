@@ -75,12 +75,31 @@ sequenceDiagram
     Note left of app: t = 20 s
     app->>valkey: TTL ds:movie:603:title
     valkey-->>app: (integer) 100
-    Note left of app: t = 120 s
+    Note left of app: t = 30 s
+    app->>valkey: PERSIST ds:movie:603:title
+    valkey-->>app: (integer) 1
+    Note over valkey: no expiry
+    Note left of app: t = 31 s
+    app->>valkey: TTL ds:movie:603:title
+    valkey-->>app: (integer) -1
+    Note left of app: t = 40 s
+    app->>valkey: EXPIRE ds:movie:603:title 60
+    valkey-->>app: (integer) 1
+    Note over valkey: expires at t = 100 s
+    Note left of app: t = 50 s
+    app->>valkey: SET ds:movie:603:title "The Matrix (1999)"
+    valkey-->>app: OK
+    Note over valkey: no expiry
+    Note left of app: t = 60 s
+    app->>valkey: EXPIRE ds:movie:603:title 10
+    valkey-->>app: (integer) 1
+    Note over valkey: expires at t = 70 s
+    Note left of app: t = 70 s
     valkey->>valkey: TTL reaches 0: key deleted
-    Note left of app: t = 121 s
+    Note left of app: t = 71 s
     app->>valkey: GET ds:movie:603:title
     valkey-->>app: (nil)
-    Note left of app: t = 121 s
+    Note left of app: t = 71 s
     app->>valkey: TTL ds:movie:603:title
     valkey-->>app: (integer) -2
 ```
@@ -129,11 +148,13 @@ Paste one command at a time at the prompt.
 
 2. Store a movie title, read it back and check its type. Every key in this module starts with `ds:` so the last lesson can delete them all. If the **Workshop** connection is missing, add it as in [Connect to Valkey](../../00-getting-started/4-connect-to-valkey/).
 
+Creates the movie title as a string key. A plain `SET` gives it no expiry, so it stays until something deletes it. Short text like this is stored as `embstr`, in one allocation together with the key name.
+
 ```bash
 SET ds:movie:603:title "The Matrix"
 ```
 
-![What SET does: SET creates the key with a string value and no expiry](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-01.svg)
+![What SET does: SET creates the key with no expiry; short text is stored as embstr](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -149,11 +170,13 @@ OK
 
 </details>
 
+Reads the title back. A read does not change the value or the TTL. A missing key would return `(nil)`, which is different from an empty string.
+
 ```bash
 GET ds:movie:603:title
 ```
 
-![What GET does: GET returns the value](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-02.svg)
+![What GET does: GET only reads the value; it does not touch the TTL](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -169,11 +192,13 @@ GET ds:movie:603:title
 
 </details>
 
+Asks which data structure the key holds. Later lessons store hashes, lists and sets under the same naming scheme, and `TYPE` tells them apart. A missing key reports `none`.
+
 ```bash
 TYPE ds:movie:603:title
 ```
 
-![What TYPE does: TYPE names the data structure stored under the key](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-03.svg)
+![What TYPE does: TYPE reports the structure under the key; a missing key would report none](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -189,11 +214,13 @@ string
 
 </details>
 
+Counts how many of the named keys exist, so one existing title and one missing title give 1, not a list of names. A key named twice is counted twice.
+
 ```bash
 EXISTS ds:movie:603:title ds:movie:999:title
 ```
 
-![What EXISTS does: EXISTS counts how many of the named keys exist: 1 of 2](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-04.svg)
+![What EXISTS does: EXISTS counts the keys that exist: 1 of the 2 names given](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -211,11 +238,13 @@ EXISTS ds:movie:603:title ds:movie:999:title
 
 3. Give the key a lifetime of 120 seconds and read it:
 
+Gives the title a lifetime of 120 seconds. Valkey stores an expiry time next to the key and removes the key once that time has passed. The reply 1 means the TTL was set; a missing key would return 0. The diagram counts the TTL down in real time.
+
 ```bash
 EXPIRE ds:movie:603:title 120
 ```
 
-![What EXPIRE does: EXPIRE stores an expiry time next to the key](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-05.svg)
+![What EXPIRE does: EXPIRE stores an expiry time next to the key; the bar counts down live](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -231,11 +260,13 @@ EXPIRE ds:movie:603:title 120
 
 </details>
 
+Returns the whole seconds left, so the number is at most 120 and falls as time passes. Two special replies matter later: -1 means the key has no expiry and -2 means there is no such key.
+
 ```bash
 TTL ds:movie:603:title
 ```
 
-![What TTL does: TTL returns the seconds left](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-06.svg)
+![What TTL does: TTL returns the whole seconds left; the countdown keeps running](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -253,11 +284,13 @@ TTL ds:movie:603:title
 
 4. Overwrite the value twice: once keeping the TTL, once without:
 
+Replaces the title with a longer one and keeps the countdown running. Without `KEEPTTL`, `SET` discards the expiry, as the step after next shows.
+
 ```bash
 SET ds:movie:603:title "The Matrix (1999)" KEEPTTL
 ```
 
-![What SET does: SET … KEEPTTL replaces the value and keeps the expiry](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-07.svg)
+![What SET does: KEEPTTL replaces the value and leaves the countdown running](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -273,11 +306,13 @@ OK
 
 </details>
 
+Reads the TTL again to confirm the countdown did not restart. It continues from where it was, a little under 120 if you were slow, and does not go back to 120.
+
 ```bash
 TTL ds:movie:603:title
 ```
 
-![What TTL does: The TTL is still counting down](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-08.svg)
+![What TTL does: The TTL did not restart: KEEPTTL kept it](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-08.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -293,11 +328,13 @@ TTL ds:movie:603:title
 
 </details>
 
+A plain `SET` replaces the value and also clears the TTL. The reply is `OK` either way, so a cached value rewritten like this silently becomes permanent. `PERSIST` removes a TTL on purpose without touching the value; the time-order diagram above shows both.
+
 ```bash
 SET ds:movie:603:title "The Matrix"
 ```
 
-![What SET does: A plain SET replaces the value and clears the TTL](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-09.svg)
+![What SET does: A plain SET replaces the value and clears the TTL: the key is now permanent](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-09.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -313,11 +350,13 @@ OK
 
 </details>
 
+The -1 is the proof that the previous `SET` cleared the TTL: the key exists and never expires.
+
 ```bash
 TTL ds:movie:603:title
 ```
 
-![What TTL does: -1 means the key exists and never expires](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-10.svg)
+![What TTL does: TTL -1: the key exists and never expires](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-10.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -335,11 +374,13 @@ TTL ds:movie:603:title
 
 5. Set a value and its lifetime in one command, then read the time left in milliseconds:
 
+Writes the value and a 5-second TTL in one atomic command. With `SET` followed by `EXPIRE`, a client that crashed in between would leave a banner that never expires. The diagram holds on this step so you can watch the key expire.
+
 ```bash
 SET ds:promo:banner "Weekend sale" EX 5
 ```
 
-![What SET does: SET … EX writes the value and the TTL in one step](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-11.svg)
+![What SET does: SET EX writes value and TTL in one step; watch the key expire after 5 s](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-11.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -355,11 +396,13 @@ OK
 
 </details>
 
+Same as `TTL`, but in milliseconds, so the reply is a little under 5000 because time has passed since the `SET`. If more than 5 seconds have passed, the key is already gone and the reply is -2.
+
 ```bash
 PTTL ds:promo:banner
 ```
 
-![What PTTL does: PTTL returns milliseconds; yours is a little under 5000](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-12.svg)
+![What PTTL does: PTTL is TTL in milliseconds; a few ms of the 5000 have already passed](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-12.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -377,11 +420,13 @@ PTTL ds:promo:banner
 
 6. Delete both keys and check the TTL of a key that no longer exists:
 
+Deletes the title and returns 1, the number of keys removed. On Valkey 9.2 `lazyfree-lazy-user-del` is `yes`, so `DEL` frees a large value in the background just like `UNLINK`; the reply comes back at once either way.
+
 ```bash
 DEL ds:movie:603:title
 ```
 
-![What DEL does: DEL removes the key and frees its value before replying](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-13.svg)
+![What DEL does: DEL removes the key and returns how many keys it removed](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-13.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -397,11 +442,13 @@ DEL ds:movie:603:title
 
 </details>
 
+Deletes the banner and returns 1 if it still existed. If more than 5 seconds have passed since the `SET ... EX 5` in step 5, the banner has already expired and the reply is 0.
+
 ```bash
 UNLINK ds:promo:banner
 ```
 
-![What UNLINK does: UNLINK removes the key now and frees large values in the background](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-14.svg)
+![What UNLINK does: UNLINK removes the key at once and frees large values in the background](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-14.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -417,11 +464,13 @@ UNLINK ds:promo:banner
 
 </details>
 
+The title key was deleted two commands ago. A key that expired or was never created gives the same -2, so `TTL` cannot tell you why a key is missing.
+
 ```bash
 TTL ds:movie:603:title
 ```
 
-![What TTL does: -2 means there is no such key](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-15.svg)
+![What TTL does: TTL -2: no such key, whether deleted, expired or never created](/static/diagrams/lessons/01-data-structures/keys-and-ttl/step-15.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 

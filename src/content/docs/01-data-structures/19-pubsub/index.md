@@ -62,6 +62,11 @@ sequenceDiagram
     pub->>valkey: PUBLISH ds:events:price "…12.99"
     valkey-->>pub: (integer) 1
     valkey->>s2: pmessage
+    s1->>s1: Ctrl+C: connection closes
+    pub->>valkey: PUBLISH ds:events:new-release "…again"
+    valkey-->>pub: (integer) 1
+    valkey->>s2: pmessage
+    s1->>valkey: SUBSCRIBE ds:events:new-release
 ```
 
 </details>
@@ -110,11 +115,13 @@ Paste one command at a time at the prompt.
 
 2. Publish before anyone listens. The reply is the number of receivers:
 
+`PUBLISH` sends a message to a channel. A channel needs no setup; it exists only while someone is subscribed. Nobody is, so the message is dropped and the reply `0` is the number of receivers. Valkey keeps no copy, so a subscriber that connects a moment later never sees "603 is back".
+
 ```bash
 PUBLISH ds:events:new-release "603 is back"
 ```
 
-![What PUBLISH does: No subscriber: the message is dropped](/static/diagrams/lessons/01-data-structures/pubsub/step-01.svg)
+![What PUBLISH does: No connection is subscribed, so the message is dropped and the reply is 0](/static/diagrams/lessons/01-data-structures/pubsub/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -132,6 +139,8 @@ PUBLISH ds:events:new-release "603 is back"
 
 3. In code-server, open two new terminal tabs. Start one subscriber in each; both stay waiting for messages. A subscriber holds its connection open, which Valkey Admin's Send Command does not do, so subscribers always run in a terminal.
 
+Terminal 2 subscribes to exactly this channel name. The connection enters subscriber mode and prints every message until you press `Ctrl+C`. The reply is the subscription confirmation, and the last number is how many channels this connection now has.
+
 ```bash
 docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli SUBSCRIBE ds:events:new-release'
 ```
@@ -145,6 +154,8 @@ docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valk
 ```
 
 </details>
+
+Terminal 3 subscribes to the pattern `ds:events:*`, which matches every channel that starts with that prefix, including channels nobody has used yet. Its messages arrive as `pmessage` and carry both the pattern and the real channel name.
 
 ```bash
 docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valkey-cli PSUBSCRIBE "ds:events:*"'
@@ -162,11 +173,13 @@ docker exec -it valkey-bundle sh -c 'VALKEYCLI_AUTH="$VALKEY_PASSWORD" exec valk
 
 4. Back in your first console, look at the subscriptions and publish twice:
 
+`PUBSUB NUMSUB` counts the connections subscribed directly to the channel, so terminal 2 gives 1. Terminal 3 is not counted, because it subscribed through a pattern; `PUBSUB NUMPAT` counts pattern subscriptions for the whole server.
+
 ```bash
 PUBSUB NUMSUB ds:events:new-release
 ```
 
-![What PUBSUB does: PUBSUB NUMSUB counts direct subscribers; patterns are counted separately](/static/diagrams/lessons/01-data-structures/pubsub/step-03.svg)
+![What PUBSUB does: NUMSUB counts direct channel subscribers only: 1; patterns are counted apart](/static/diagrams/lessons/01-data-structures/pubsub/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -183,11 +196,13 @@ PUBSUB NUMSUB ds:events:new-release
 
 </details>
 
+The reply is 2: terminal 2 receives it through the channel and terminal 3 through the pattern, each as its own copy. The count is the number of connections the message was written to. It says nothing about whether they processed it.
+
 ```bash
 PUBLISH ds:events:new-release "157336 Interstellar is now in 4K"
 ```
 
-![What PUBLISH does: Both subscribers receive a copy: the channel and the matching pattern](/static/diagrams/lessons/01-data-structures/pubsub/step-04.svg)
+![What PUBLISH does: Both subscribers get a copy, as message and as pmessage: reply 2](/static/diagrams/lessons/01-data-structures/pubsub/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -203,11 +218,13 @@ PUBLISH ds:events:new-release "157336 Interstellar is now in 4K"
 
 </details>
 
+This is a different channel, so terminal 2 is not subscribed to it and stays silent. Only the pattern in terminal 3 matches, which is why the reply is 1. Nothing is queued for terminal 2, so it will never see this message.
+
 ```bash
 PUBLISH ds:events:price "premium plan 12.99"
 ```
 
-![What PUBLISH does: Only the pattern ds:events:* matches this channel](/static/diagrams/lessons/01-data-structures/pubsub/step-05.svg)
+![What PUBLISH does: Only the pattern ds:events:* matches the price channel: reply 1](/static/diagrams/lessons/01-data-structures/pubsub/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -227,11 +244,13 @@ Stop both subscribers with `Ctrl+C`.
 
 5. Sharded Pub/Sub keeps a channel on the shard that owns its name, so a cluster does not copy every message to every node. It works the same on one server:
 
+`SPUBLISH` sends to a shard channel. The part in braces is the hash tag, and the channel lives only on the shard that owns that slot, so a cluster does not copy it to every node. No one has run `SSUBSCRIBE`, so the reply is 0 and the message is lost.
+
 ```bash
 SPUBLISH ds:events:{movie:603} "subtitles added"
 ```
 
-![What SPUBLISH does: SPUBLISH to a shard channel; no shard subscriber yet](/static/diagrams/lessons/01-data-structures/pubsub/step-06.svg)
+![What SPUBLISH does: SPUBLISH on a shard channel: nobody is subscribed, so the reply is 0](/static/diagrams/lessons/01-data-structures/pubsub/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -247,11 +266,13 @@ SPUBLISH ds:events:{movie:603} "subtitles added"
 
 </details>
 
+`PUBSUB SHARDCHANNELS` lists the shard channels that have at least one subscriber and match the pattern. Channels exist only while subscribed, so the list is empty and your published message is not in it.
+
 ```bash
 PUBSUB SHARDCHANNELS ds:*
 ```
 
-![What PUBSUB does: PUBSUB SHARDCHANNELS lists shard channels with subscribers: none](/static/diagrams/lessons/01-data-structures/pubsub/step-07.svg)
+![What PUBSUB does: SHARDCHANNELS lists shard channels that have subscribers: none](/static/diagrams/lessons/01-data-structures/pubsub/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
