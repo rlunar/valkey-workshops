@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "import": "node scripts/import-workshop.mjs",
+    "sync": "node scripts/import-workshop.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

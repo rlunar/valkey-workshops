@@ -13,7 +13,7 @@ Needs Node 22+ and pnpm (`corepack pnpm …` works without installing it).
 
 ```sh
 pnpm install
-pnpm import            # convert the guide and copy its media into public/static/
+pnpm sync            # convert the guide and copy its media into public/static/
 pnpm dev               # http://localhost:4321
 ```
 

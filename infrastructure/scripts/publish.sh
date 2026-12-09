@@ -3,7 +3,7 @@
 # that anonymous requests succeed (the guide is public).
 #
 #   infrastructure/scripts/publish.sh site    dist/ except static/  (GitHub Actions runs this)
-#   infrastructure/scripts/publish.sh media   public/static/ -> static/  (needs `pnpm import` first)
+#   infrastructure/scripts/publish.sh media   public/static/ -> static/  (needs `pnpm sync` first)
 #   infrastructure/scripts/publish.sh all     both
 #
 # Credentials come from the environment (AWS_PROFILE, or the OIDC role in CI).
@@ -45,7 +45,7 @@ publish_site() {
 
 publish_media() {
   local media="$ROOT/public/static"
-  [[ -d "$media/diagrams" ]] || die "no public/static/; run pnpm import first (it needs the Workshop Studio checkout)"
+  [[ -d "$media/diagrams" ]] || die "no public/static/; run pnpm sync first (it needs the Workshop Studio checkout)"
   say "Uploading the media ($(du -sh "$media" | cut -f1)); unchanged files are skipped"
   aws s3 sync "$media/" "s3://$BUCKET/static/" --delete --only-show-errors \
     --cache-control "public, max-age=86400"

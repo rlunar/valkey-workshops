@@ -33,7 +33,7 @@ public. Adapted from the valkey.io mockup (`valkey-sandbox/valkey.io/infrastruct
 | The site (`dist/`, everything except `static/`) | GitHub Actions (`.github/workflows/site.yml`) | after each push to `main` |
 | The media (`public/static/` → `static/`, about 430 MB) | you, `scripts/publish.sh media` | when the Workshop Studio diagrams or recordings change |
 
-The media comes from the Workshop Studio checkout (`pnpm import`), which GitHub
+The media comes from the Workshop Studio checkout (`pnpm sync`), which GitHub
 cannot reach, so CI never deletes or replaces it.
 
 ## First deploy (once)
@@ -53,7 +53,7 @@ a second one: `npx cdk deploy -c github_oidc_provider_arn=arn:aws:iam::<account>
 Then publish everything once from the repository root:
 
 ```sh
-pnpm import && pnpm build
+pnpm sync && pnpm build
 infrastructure/scripts/publish.sh all
 ```
 
