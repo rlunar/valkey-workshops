@@ -1,0 +1,144 @@
+/* Colour layer: the Valkey palette used as tints and accents, not as large flat
+   fields. Base surfaces move off pure black/white (BestWhite and a denim-indigo),
+   one brand gradient carries the hero, and each level gets its own colour.
+   Gradients: valkey-sandbox/valkey.io/public/brand/valkey-gradients.css. */
+
+:root {
+  --vk-blue: #6983ff;     /* ValkeyBlueAura */
+  --vk-indigo: #30176e;   /* ValkeyPurpleIndigo */
+  --vk-lavender: #bcb5e7; /* ValkeySummerLavender */
+  --vk-candy: #e0a2af;    /* ValkeyCandy */
+  --vk-burgundy: #642637; /* ValkeyPalaceBurgundy */
+  --vk-ice: #d3dde7;      /* ValkeyMistyIce */
+
+  --vk-accent-line: linear-gradient(90deg, var(--vk-blue), var(--vk-lavender) 55%, var(--vk-candy));
+  --vk-hero: linear-gradient(135deg, #fffdfa 0%, #e6e9fb 45%, #c9d2ff 100%);
+  --vk-hero-glow: radial-gradient(circle at 85% 25%, rgb(105 131 255 / 32%), transparent 40%);
+  --vk-page-glow: radial-gradient(ellipse 70% 45% at 100% 0%, rgb(188 181 231 / 28%), transparent 70%);
+  --vk-tint: rgb(105 131 255 / 7%);
+  --vk-tint-2: rgb(188 181 231 / 22%);
+  --vk-code-ink: #30176e;
+
+  /* Level colours: 100 lavender, 200 blue, 300 indigo, 400 candy. */
+  --vk-l100: #8b80d9; --vk-l200: #4f6bf0; --vk-l300: #30176e; --vk-l400: #a8475e;
+
+  /* Light page: warm BestWhite instead of #fff, ink text. */
+  --sl-color-black: #fffdfa;
+  --sl-color-gray-7: #f4f3fb;
+  --sl-color-gray-6: #e9e7f6;
+  --sl-color-bg-nav: rgb(255 253 250 / 92%);
+  --sl-color-bg-sidebar: #f6f5fc;
+  --sl-color-hairline: #e3e0f2;
+  --sl-color-hairline-light: #ece9f7;
+  --card: #ffffff;
+  --line: #e3e0f2;
+  --paper-2: #f1eefc;
+}
+
+:root[data-theme='dark'] {
+  --vk-hero: linear-gradient(135deg, #1a2026 0%, #30176e 58%, #6983ff 100%); /* Midnight Aura */
+  --vk-hero-glow: radial-gradient(circle at 85% 25%, rgb(224 162 175 / 22%), transparent 38%);
+  --vk-page-glow: radial-gradient(ellipse 70% 45% at 100% 0%, rgb(105 131 255 / 16%), transparent 70%);
+  --vk-tint: rgb(105 131 255 / 10%);
+  --vk-tint-2: rgb(188 181 231 / 12%);
+  --vk-code-ink: #d6d1f5;
+  --vk-l100: #bcb5e7; --vk-l200: #8ea2ff; --vk-l300: #a99cf0; --vk-l400: #e0a2af;
+
+  /* Dark page: BlackDenim leaning indigo instead of near-black. */
+  --sl-color-black: #171b26;
+  --sl-color-gray-7: #1b1f2e;
+  --sl-color-gray-6: #20253a;
+  --sl-color-bg-nav: rgb(23 27 38 / 92%);
+  --sl-color-bg-sidebar: #151826;
+  --sl-color-hairline: #2b2f4a;
+  --sl-color-hairline-light: #34395a;
+  --card: #1d2131;
+  --line: #2f3452;
+  --paper-2: #232848;
+}
+
+/* Page: a soft brand glow in the top corner. */
+body { background-image: var(--vk-page-glow); background-attachment: fixed; background-repeat: no-repeat; }
+
+/* Header: a thin gradient rule under it. */
+header.header { border-bottom: 0; box-shadow: none; }
+header.header::after { content: ''; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--vk-accent-line); opacity: 0.85; }
+.site-title { color: var(--accent-ink); }
+
+/* Sidebar: tinted pane, coloured group labels, a filled current page. */
+.sidebar-pane { border-inline-end: 1px solid var(--sl-color-hairline); }
+.sidebar-content .group-label .large { color: var(--accent-ink); }
+.sidebar-content a[aria-current='page'] {
+  color: #fff !important;
+  background: linear-gradient(90deg, var(--vk-indigo), var(--vk-blue));
+  border-radius: 8px;
+}
+:root[data-theme='dark'] .sidebar-content a[aria-current='page'] { background: linear-gradient(90deg, #3d2690, var(--vk-blue)); }
+.sidebar-content a:not([aria-current='page']):hover { background: var(--vk-tint); border-radius: 8px; }
+
+/* Splash hero: one brand gradient panel with the mockup's faint grid. */
+.hero {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 3rem clamp(1.25rem, 4vw, 3.5rem);
+  border-radius: 22px;
+  background: var(--vk-hero-glow), var(--vk-hero);
+  border: 1px solid var(--sl-color-hairline);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(105 131 255 / 14%) 1px, transparent 1px), linear-gradient(90deg, rgb(105 131 255 / 14%) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, #000, transparent 70%);
+  pointer-events: none;
+}
+.hero > * { position: relative; }
+.hero h1 { color: var(--vk-indigo); }
+:root[data-theme='dark'] .hero h1 { color: #fff; }
+:root[data-theme='dark'] .hero .tagline { color: #dfe4ff; }
+.hero .sl-link-button.primary { background: var(--vk-indigo); color: #fff; border-color: var(--vk-indigo); }
+:root[data-theme='dark'] .hero .sl-link-button.primary { background: #fff; color: var(--vk-indigo); border-color: #fff; }
+.hero .sl-link-button.minimal { color: var(--vk-indigo); }
+:root[data-theme='dark'] .hero .sl-link-button.minimal { color: #fff; }
+
+/* Headings: indigo (lavender in dark) with a short gradient bar under h2. */
+.sl-markdown-content h2 { color: var(--accent-ink); }
+.sl-markdown-content .sl-heading-wrapper.level-h2::after { content: ''; display: block; width: 3rem; height: 3px; margin-top: 0.35rem; border-radius: 3px; background: var(--vk-accent-line); }
+.sl-markdown-content h3 { color: var(--accent-ink); }
+
+/* Inline code: lavender tint, indigo ink. */
+.sl-markdown-content :not(pre) > code { background: var(--vk-tint-2); color: var(--vk-code-ink); border: 0; border-radius: 5px; }
+
+/* Asides in brand colours. */
+.starlight-aside--note { --sl-color-asides-text-accent: var(--vk-blue); --sl-color-asides-border: var(--vk-blue); background: var(--vk-tint); }
+.starlight-aside--tip { --sl-color-asides-text-accent: var(--vk-l100); --sl-color-asides-border: var(--vk-lavender); background: var(--vk-tint-2); }
+.starlight-aside--caution { --sl-color-asides-text-accent: var(--vk-l400); --sl-color-asides-border: var(--vk-candy); background: rgb(224 162 175 / 14%); }
+.starlight-aside--danger { --sl-color-asides-text-accent: var(--vk-l400); --sl-color-asides-border: var(--vk-burgundy); background: rgb(100 38 55 / 12%); }
+
+/* Lesson widgets: tinted tab bar and expanders. */
+.sl-markdown-content .vk-tablist { background: var(--vk-tint-2); }
+.sl-markdown-content details.vk-expand { background: var(--vk-tint); border-color: var(--sl-color-hairline); }
+.sl-markdown-content details.vk-expand[open] { background: var(--card); }
+.sl-markdown-content details.vk-expand > summary::marker { color: var(--vk-blue); }
+
+/* Module cards: level-coloured stripe and chip. */
+.vk-module { border-top: 3px solid var(--vk-level, var(--vk-blue)); }
+.vk-module:hover { border-color: var(--vk-level, var(--vk-blue)); box-shadow: 0 10px 30px rgb(105 131 255 / 18%); }
+.vk-module[data-level^='1'] { --vk-level: var(--vk-l100); }
+.vk-module[data-level^='2'] { --vk-level: var(--vk-l200); }
+.vk-module[data-level^='3'] { --vk-level: var(--vk-l300); }
+.vk-module[data-level^='4'] { --vk-level: var(--vk-l400); }
+.vk-chip {
+  display: inline-block;
+  padding: 1px 9px;
+  margin-inline-end: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  color: var(--vk-level, var(--vk-blue));
+  background: color-mix(in srgb, var(--vk-level, var(--vk-blue)) 14%, transparent);
+}

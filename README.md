@@ -17,6 +17,8 @@ pnpm import            # convert the guide and copy its media into public/static
 pnpm dev               # http://localhost:4321
 ```
 
+If a page loads unstyled code blocks after a style change, run `pnpm clean` first: Expressive Code can keep a stale stylesheet in its cache.
+
 Build and check:
 
 ```sh
@@ -49,7 +51,9 @@ The source path defaults to the sibling checkout
 `--src <path>` to use another one.
 
 Hand-written: the home page (`src/content/docs/index.mdx`), the module cards
-(`src/components/ModuleGrid.astro`) and the styles in `src/styles/`.
+(`src/components/ModuleGrid.astro`) and the styles in `src/styles/`
+(`tokens.css` from the valkey.io mockup, `color.css` for the brand tints,
+gradients and level colours).
 
 ## Not done yet
 

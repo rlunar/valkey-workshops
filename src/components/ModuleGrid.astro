@@ -21,12 +21,13 @@ const modules = data.modules.filter((m) => m.lessons.length);
 ---
 <div class="vk-modules not-content">
   {modules.map((m) => (
-    <a class="vk-module" href={`/${m.slug}/`}>
+    <a class="vk-module" href={`/${m.slug}/`} data-level={levels[m.slug] || ''}>
       {m.hero && <img src={m.hero} alt="" loading="lazy" decoding="async" />}
       <div class="vk-module-body">
         <strong>{m.title}</strong>
         <p class="vk-module-meta">
-          {m.lessons.length} lessons{m.minutes ? ` · about ${m.minutes} minutes` : ''}{levels[m.slug] ? ` · level ${levels[m.slug]}` : ''}
+          {levels[m.slug] && <span class="vk-chip">Level {levels[m.slug]}</span>}
+          {m.lessons.length} lessons{m.minutes ? ` · about ${m.minutes} minutes` : ''}
         </p>
         {m.summary && <p class="vk-module-summary">{m.summary}</p>}
       </div>

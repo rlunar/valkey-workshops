@@ -32,7 +32,7 @@ export default defineConfig({
       logo: { light: './src/assets/valkey-horizontal-color.svg', dark: './src/assets/valkey-horizontal-color-light.svg', alt: 'Valkey' },
       favicon: '/favicon-32x32.png',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rlunar/valkey-workshops' }],
-      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css', './src/styles/color.css'],
       head: [
         { tag: 'script', attrs: { src: '/vk-tabs.js', defer: true } },
         { tag: 'script', attrs: { src: '/vk-embed.js', defer: true } },
@@ -43,7 +43,20 @@ export default defineConfig({
         themes: ['github-dark-default', 'github-light'],
         plugins: [pluginLineNumbers()],
         defaultProps: { showLineNumbers: false },
-        styleOverrides: { codeFontFamily: "'Cascadia Code', ui-monospace, Menlo, Consolas, monospace", borderRadius: '10px' },
+        // Code surfaces in the brand: indigo-tinted denim in dark, lavender-white in light.
+        styleOverrides: {
+          codeFontFamily: "'Cascadia Code', ui-monospace, Menlo, Consolas, monospace",
+          borderRadius: '10px',
+          borderColor: ({ theme }) => (theme.type === 'dark' ? '#2f3452' : '#e3e0f2'),
+          codeBackground: ({ theme }) => (theme.type === 'dark' ? '#141829' : '#f8f7fd'),
+          frames: {
+            editorTabBarBackground: ({ theme }) => (theme.type === 'dark' ? '#1d2140' : '#eeebfa'),
+            terminalTitlebarBackground: ({ theme }) => (theme.type === 'dark' ? '#1d2140' : '#eeebfa'),
+            terminalBackground: ({ theme }) => (theme.type === 'dark' ? '#141829' : '#f8f7fd'),
+            terminalTitlebarBorderBottomColor: ({ theme }) => (theme.type === 'dark' ? '#2f3452' : '#e3e0f2'),
+            frameBoxShadowCssValue: 'none',
+          },
+        },
       },
       pagefind: true,
       sidebar,

@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "clean": "rm -rf dist .astro node_modules/.astro"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
