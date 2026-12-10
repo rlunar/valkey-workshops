@@ -22,13 +22,13 @@ Not every change goes through the application that owns the cache: an operations
 
 ```mermaid
 flowchart TD
-    s1["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'A…"]
-    s2["UPDATE flight SET departure = '2026-04-01 12:19:00' WHERE flight_id = 115;<br/>→ Query OK"]
-    s3["SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115;<br/>→ 1 row"]
-    s4["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'A…"]
+    s1["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'PG0…"]
+    s2["UPDATE flights SET scheduled_departure = '2024-12-25 16:35:00+00' WHERE flight_id = 115;<br/>→ UPDATE 1"]
+    s3["SELECT flight_id, route_no, scheduled_departure, scheduled_arrival FROM flights WHERE flight_id = 115;<br/>→ 1 row"]
+    s4["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'PG0…"]
     s5["UNLINK baseline:attendee:flight:115<br/>→ (integer) 1"]
     s6["GET baseline:attendee:flight:115<br/>→ (nil)"]
-    s7["UPDATE flight SET departure = '2026-04-01 11:19:00' WHERE flight_id = 115;<br/>→ Query OK"]
+    s7["UPDATE flights SET scheduled_departure = '2024-12-25 15:35:00+00' WHERE flight_id = 115;<br/>→ UPDATE 1"]
     s8["EVAL 'local c, n = '0', 0 repeat local r = server.call('SCAN', c, 'MATCH', 'baseline:attendee:*', 'COUNT', 1000) c = r[1] for _, k in ipairs(r[2]) do server.call('UNLINK', k) n = n + 1 end until c == '0' return n' 0<br/>→ (integer) 0"]
     s1 --> s2
     s2 --> s3
@@ -50,13 +50,13 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant ops as Operations (SQL)
-    participant db as MariaDB
+    participant db as PostgreSQL
     participant valkey as valkey-cache
     participant app as App
-    ops->>db: UPDATE flight SET departure = '… 12:19:00' WHERE flight_id = 115
+    ops->>db: UPDATE flights SET scheduled_departure = '… 16:35+00' WHERE flight_id = 115
     db-->>ops: 1 row
     app->>valkey: GET …:flight:115
-    valkey-->>app: departure 11:19
+    valkey-->>app: departure 15:35
     ops->>valkey: UNLINK …:flight:115
     valkey-->>ops: (integer) 1
     app->>valkey: GET …:flight:115
@@ -98,11 +98,11 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional, Dict
 from sqlalchemy import text
 
-from core import get_db_engine, get_cache_client, quote_identifier
+from core import get_db_engine, get_cache_client
 
 class WriteThroughCache:
     """Write-through cache implementation for flight data."""
@@ -119,24 +119,25 @@ class WriteThroughCache:
         return f"{entity_type}:{entity_id}"
 
     def _flight_query(self) -> str:
-        """Build the shared flight query with portable reserved identifiers."""
-        from_column = quote_identifier(self.db_engine, "from")
-        to_column = quote_identifier(self.db_engine, "to")
-        return f"""
+        """One flight with its route, airports and airplane.
+
+        A route is valid for a period (routes.validity), so the join picks the
+        route version that was in force at the flight's scheduled departure.
+        """
+        return """
             SELECT
                 f.flight_id,
-                f.flightno,
-                f.departure,
-                f.arrival,
-                f.airline_id,
-                f.airplane_id,
-                dep.iata as from_airport,
-                arr.iata as to_airport,
-                al.airlinename
-            FROM flight f
-            JOIN airport dep ON f.{from_column} = dep.airport_id
-            JOIN airport arr ON f.{to_column} = arr.airport_id
-            JOIN airline al ON f.airline_id = al.airline_id
+                f.route_no AS flightno,
+                f.status,
+                f.scheduled_departure AS departure,
+                f.scheduled_arrival AS arrival,
+                r.departure_airport AS from_airport,
+                r.arrival_airport AS to_airport,
+                a.model AS airplane
+            FROM flights f
+            JOIN routes r ON r.route_no = f.route_no
+                         AND r.validity @> f.scheduled_departure
+            JOIN airplanes a ON a.airplane_code = r.airplane_code
             WHERE f.flight_id = :flight_id
         """
     
@@ -212,7 +213,7 @@ class WriteThroughCache:
         This ensures data consistency by:
         1. Writing to the database first (source of truth)
         2. Updating the cache immediately
-        3. Logging the change in flight_log
+        3. Logging the change in flight_changes
         
         Args:
             flight_id: Flight ID to update
@@ -234,16 +235,14 @@ class WriteThroughCache:
         
         try:
             with self.db_engine.begin() as conn:
-                # Get current flight data for logging
-                from_column = quote_identifier(self.db_engine, "from")
-                to_column = quote_identifier(self.db_engine, "to")
-                user_column = quote_identifier(self.db_engine, "user")
-                select_query_str = f"""
-                    SELECT flight_id, flightno,
-                           {from_column} AS from_id, {to_column} AS to_id,
-                           departure, arrival, airline_id, airplane_id
-                    FROM flight
+                # Lock the row and read the current times for the audit trail
+                select_query_str = """
+                    SELECT flight_id,
+                           scheduled_departure AS departure,
+                           scheduled_arrival AS arrival
+                    FROM flights
                     WHERE flight_id = :flight_id
+                    FOR UPDATE
                 """
                 queries_executed.append(select_query_str.strip())
                 
@@ -258,9 +257,9 @@ class WriteThroughCache:
                 
                 # Update flight in database
                 update_query_str = """
-                    UPDATE flight
-                    SET departure = :new_departure,
-                        arrival = :new_arrival
+                    UPDATE flights
+                    SET scheduled_departure = :new_departure,
+                        scheduled_arrival = :new_arrival
                     WHERE flight_id = :flight_id
                 """
                 queries_executed.append(update_query_str.strip())
@@ -272,27 +271,17 @@ class WriteThroughCache:
                     "new_arrival": new_arrival
                 })
                 
-                # Log the change
-                log_query_str = f"""
-                    INSERT INTO flight_log (
-                        log_date, {user_column}, flight_id,
-                        flightno_old, flightno_new,
-                        from_old, from_new,
-                        to_old, to_new,
+                # Log the change in the same transaction
+                log_query_str = """
+                    INSERT INTO flight_changes (
+                        changed_by, flight_id,
                         departure_old, departure_new,
                         arrival_old, arrival_new,
-                        airplane_id_old, airplane_id_new,
-                        airline_id_old, airline_id_new,
                         comment
                     ) VALUES (
-                        :log_date, :user, :flight_id,
-                        :flightno, :flightno,
-                        :from_id, :from_id,
-                        :to_id, :to_id,
+                        :user, :flight_id,
                         :departure_old, :departure_new,
                         :arrival_old, :arrival_new,
-                        :airplane_id, :airplane_id,
-                        :airline_id, :airline_id,
                         :comment
                     )
                 """
@@ -300,18 +289,12 @@ class WriteThroughCache:
                 
                 log_query = text(log_query_str)
                 conn.execute(log_query, {
-                    "log_date": datetime.now(timezone.utc),
                     "user": user,
                     "flight_id": flight_id,
-                    "flightno": old_dict["flightno"],
-                    "from_id": old_dict["from_id"],
-                    "to_id": old_dict["to_id"],
                     "departure_old": old_dict["departure"],
                     "departure_new": new_departure,
                     "arrival_old": old_dict["arrival"],
                     "arrival_new": new_arrival,
-                    "airplane_id": old_dict["airplane_id"],
-                    "airline_id": old_dict["airline_id"],
                     "comment": comment or "Flight time updated"
                 })
 
@@ -541,12 +524,12 @@ This is the cache server, `valkey-cache` on `127.0.0.1:6379`, not the Valkey Bun
 GET baseline:attendee:flight:115
 ```
 
-![What GET does: The cached flight: departure 11:19](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-01.svg)
+![What GET does: The cached flight: departure 15:35](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-01.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-"{\"flight_id\": 115, \"flightno\": \"AM5136\", \"departure\": \"2026-04-01T11:19:00\", \"arrival\": \"2026-04-01T15:03:00\", \"airline_id\": 3, \"airplane_id\": 5314, \"from_airport\": \"YPC\", \"to_airport\": \"XGR\", \"airlinename\": \"American Samoa Airli\"}"
+"{\"flight_id\": 115, \"flightno\": \"PG0231\", \"status\": \"Arrived\", \"departure\": \"2024-12-25T15:35:00+00:00\", \"arrival\": \"2024-12-25T17:30:00+00:00\", \"from_airport\": \"CKG\", \"to_airport\": \"SZX\", \"airplane\": \"Boeing 737 MAX 7\"}"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/invalidation-and-consistency/01.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
@@ -557,64 +540,67 @@ GET baseline:attendee:flight:115
 
 </details>
 
-3. Change the departure in MariaDB directly, as an operations script would:
+3. Change the departure in PostgreSQL directly, as an operations script would:
 
 <div class="vk-tabs">
 
 <div class="vk-tab" data-id="browser" data-label="Browser">
 
-Open Adminer (`/proxy/8084/` after your `.cloudfront.net` address) and sign in as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/): server `127.0.0.1`, user `flughafen_user`, database `flughafendb_large`, and the password from `~/workshop/.db_password`. Choose **SQL command** and run each statement with **Execute**.
+Open pgAdmin (`/absproxy/8083/` after your `.cloudfront.net` address) and connect to **Airline (airtravel_2y)** as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/). Select **airtravel_2y**, choose **Tools** → **Query Tool**, and run each statement with **F5**.
 
 </div>
 
 <div class="vk-tab" data-id="cli" data-label="CLI">
 
 ```bash
-mycli -h 127.0.0.1 -P 3306 -u flughafen_user -p "$(cat ~/workshop/.db_password)" -D flughafendb_large
+env PGPASSWORD="$(cat ~/workshop/.db_password)" pgcli -h 127.0.0.1 -p 5432 -U workshop -d airtravel_2y
 ```
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-flughafendb_large>
+workshop@127:airtravel_2y>
 ```
 
 </details>
 
-Paste one statement at a time. mycli also prints the number of rows and the time.
+Paste one statement at a time. pgcli prints the time after each result. pgcli asks for confirmation before an `UPDATE`; answer `y`.
 
 </div>
 
 </div>
 
 ```sql
-UPDATE flight SET departure = '2026-04-01 12:19:00' WHERE flight_id = 115;
+UPDATE flights SET scheduled_departure = '2024-12-25 16:35:00+00' WHERE flight_id = 115;
 ```
 
-![What the SQL does: The database now says 12:19](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-02.svg)
+![What the SQL does: The database now says 16:35](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-02.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-(no rows)
+UPDATE 1
+Time: 0.004s
 ```
 
 </details>
 
 ```sql
-SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115;
+SELECT flight_id, route_no, scheduled_departure, scheduled_arrival FROM flights WHERE flight_id = 115;
 ```
 
-![What the SQL does: MariaDB has the new departure](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-03.svg)
+![What the SQL does: PostgreSQL has the new departure](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-+-----------+----------+---------------------+---------------------+
-| flight_id | flightno | departure           | arrival             |
-+-----------+----------+---------------------+---------------------+
-|       115 | AM5136   | 2026-04-01 12:19:00 | 2026-04-01 15:03:00 |
-+-----------+----------+---------------------+---------------------+
++-----------+----------+------------------------+------------------------+
+| flight_id | route_no | scheduled_departure    | scheduled_arrival      |
+|-----------+----------+------------------------+------------------------|
+| 115       | PG0231   | 2024-12-25 16:35:00+00 | 2024-12-25 17:30:00+00 |
++-----------+----------+------------------------+------------------------+
+SELECT 1
+Time: 0.002s
 ```
 
 </details>
@@ -625,12 +611,12 @@ SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115
 GET baseline:attendee:flight:115
 ```
 
-![What GET does: Still 11:19: the cache is stale](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-04.svg)
+![What GET does: Still 15:35: the cache is stale](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-"{\"flight_id\": 115, \"flightno\": \"AM5136\", \"departure\": \"2026-04-01T11:19:00\", \"arrival\": \"2026-04-01T15:03:00\", \"airline_id\": 3, \"airplane_id\": 5314, \"from_airport\": \"YPC\", \"to_airport\": \"XGR\", \"airlinename\": \"American Samoa Airli\"}"
+"{\"flight_id\": 115, \"flightno\": \"PG0231\", \"status\": \"Arrived\", \"departure\": \"2024-12-25T15:35:00+00:00\", \"arrival\": \"2024-12-25T17:30:00+00:00\", \"from_airport\": \"CKG\", \"to_airport\": \"SZX\", \"airplane\": \"Boeing 737 MAX 7\"}"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/invalidation-and-consistency/02.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
@@ -667,7 +653,7 @@ UNLINK baseline:attendee:flight:115
 GET baseline:attendee:flight:115
 ```
 
-![What GET does: A miss: the application will read MariaDB and cache the new row](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-06.svg)
+![What GET does: A miss: the application will read PostgreSQL and cache the new row](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-06.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -686,15 +672,16 @@ GET baseline:attendee:flight:115
 6. Restore the original departure, so that the other lessons keep working:
 
 ```sql
-UPDATE flight SET departure = '2026-04-01 11:19:00' WHERE flight_id = 115;
+UPDATE flights SET scheduled_departure = '2024-12-25 15:35:00+00' WHERE flight_id = 115;
 ```
 
-![What the SQL does: Back to 11:19](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-07.svg)
+![What the SQL does: Back to 15:35](/static/diagrams/lessons/05-caching/invalidation-and-consistency/step-07.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-(no rows)
+UPDATE 1
+Time: 0.003s
 ```
 
 </details>

@@ -22,9 +22,9 @@ When a flight is delayed, every status page must show the new time at once. Writ
 
 ```mermaid
 flowchart TD
-    s1["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'A…"]
+    s1["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'PG0…"]
     s2["TTL baseline:attendee:flight:115<br/>→ (integer) 3599"]
-    s3["SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115;<br/>→ 1 row"]
+    s3["SELECT flight_id, route_no, scheduled_departure, scheduled_arrival FROM flights WHERE flight_id = 115;<br/>→ 1 row"]
     s1 --> s2
     s2 --> s3
 ```
@@ -38,7 +38,7 @@ flowchart TD
 | Step | Code |
 | --- | --- |
 | 1 | `with self.db_engine.begin() as conn:` opens a transaction |
-| 2 | `SELECT` the current row, `UPDATE flight SET departure = …, arrival = …`, `INSERT INTO flight_log …` |
+| 2 | `SELECT … FOR UPDATE` locks the current row, `UPDATE flights SET scheduled_departure = …, scheduled_arrival = …`, `INSERT INTO flight_changes …` records the old and new times |
 | 3 | after the commit, `SET baseline:attendee:flight:<id>` with the new row |
 
 The database is written first: it is the source of truth, and a failed update must not leave a new value in the cache. `samples/demo_write_through_cache.py` reads flight 115 twice (a miss, then a hit), delays it by two hours with write-through, reads it again, and restores the original times.
@@ -72,11 +72,11 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional, Dict
 from sqlalchemy import text
 
-from core import get_db_engine, get_cache_client, quote_identifier
+from core import get_db_engine, get_cache_client
 
 class WriteThroughCache:
     """Write-through cache implementation for flight data."""
@@ -93,24 +93,25 @@ class WriteThroughCache:
         return f"{entity_type}:{entity_id}"
 
     def _flight_query(self) -> str:
-        """Build the shared flight query with portable reserved identifiers."""
-        from_column = quote_identifier(self.db_engine, "from")
-        to_column = quote_identifier(self.db_engine, "to")
-        return f"""
+        """One flight with its route, airports and airplane.
+
+        A route is valid for a period (routes.validity), so the join picks the
+        route version that was in force at the flight's scheduled departure.
+        """
+        return """
             SELECT
                 f.flight_id,
-                f.flightno,
-                f.departure,
-                f.arrival,
-                f.airline_id,
-                f.airplane_id,
-                dep.iata as from_airport,
-                arr.iata as to_airport,
-                al.airlinename
-            FROM flight f
-            JOIN airport dep ON f.{from_column} = dep.airport_id
-            JOIN airport arr ON f.{to_column} = arr.airport_id
-            JOIN airline al ON f.airline_id = al.airline_id
+                f.route_no AS flightno,
+                f.status,
+                f.scheduled_departure AS departure,
+                f.scheduled_arrival AS arrival,
+                r.departure_airport AS from_airport,
+                r.arrival_airport AS to_airport,
+                a.model AS airplane
+            FROM flights f
+            JOIN routes r ON r.route_no = f.route_no
+                         AND r.validity @> f.scheduled_departure
+            JOIN airplanes a ON a.airplane_code = r.airplane_code
             WHERE f.flight_id = :flight_id
         """
     
@@ -186,7 +187,7 @@ class WriteThroughCache:
         This ensures data consistency by:
         1. Writing to the database first (source of truth)
         2. Updating the cache immediately
-        3. Logging the change in flight_log
+        3. Logging the change in flight_changes
         
         Args:
             flight_id: Flight ID to update
@@ -208,16 +209,14 @@ class WriteThroughCache:
         
         try:
             with self.db_engine.begin() as conn:
-                # Get current flight data for logging
-                from_column = quote_identifier(self.db_engine, "from")
-                to_column = quote_identifier(self.db_engine, "to")
-                user_column = quote_identifier(self.db_engine, "user")
-                select_query_str = f"""
-                    SELECT flight_id, flightno,
-                           {from_column} AS from_id, {to_column} AS to_id,
-                           departure, arrival, airline_id, airplane_id
-                    FROM flight
+                # Lock the row and read the current times for the audit trail
+                select_query_str = """
+                    SELECT flight_id,
+                           scheduled_departure AS departure,
+                           scheduled_arrival AS arrival
+                    FROM flights
                     WHERE flight_id = :flight_id
+                    FOR UPDATE
                 """
                 queries_executed.append(select_query_str.strip())
                 
@@ -232,9 +231,9 @@ class WriteThroughCache:
                 
                 # Update flight in database
                 update_query_str = """
-                    UPDATE flight
-                    SET departure = :new_departure,
-                        arrival = :new_arrival
+                    UPDATE flights
+                    SET scheduled_departure = :new_departure,
+                        scheduled_arrival = :new_arrival
                     WHERE flight_id = :flight_id
                 """
                 queries_executed.append(update_query_str.strip())
@@ -246,27 +245,17 @@ class WriteThroughCache:
                     "new_arrival": new_arrival
                 })
                 
-                # Log the change
-                log_query_str = f"""
-                    INSERT INTO flight_log (
-                        log_date, {user_column}, flight_id,
-                        flightno_old, flightno_new,
-                        from_old, from_new,
-                        to_old, to_new,
+                # Log the change in the same transaction
+                log_query_str = """
+                    INSERT INTO flight_changes (
+                        changed_by, flight_id,
                         departure_old, departure_new,
                         arrival_old, arrival_new,
-                        airplane_id_old, airplane_id_new,
-                        airline_id_old, airline_id_new,
                         comment
                     ) VALUES (
-                        :log_date, :user, :flight_id,
-                        :flightno, :flightno,
-                        :from_id, :from_id,
-                        :to_id, :to_id,
+                        :user, :flight_id,
                         :departure_old, :departure_new,
                         :arrival_old, :arrival_new,
-                        :airplane_id, :airplane_id,
-                        :airline_id, :airline_id,
                         :comment
                     )
                 """
@@ -274,18 +263,12 @@ class WriteThroughCache:
                 
                 log_query = text(log_query_str)
                 conn.execute(log_query, {
-                    "log_date": datetime.now(timezone.utc),
                     "user": user,
                     "flight_id": flight_id,
-                    "flightno": old_dict["flightno"],
-                    "from_id": old_dict["from_id"],
-                    "to_id": old_dict["to_id"],
                     "departure_old": old_dict["departure"],
                     "departure_new": new_departure,
                     "arrival_old": old_dict["arrival"],
                     "arrival_new": new_arrival,
-                    "airplane_id": old_dict["airplane_id"],
-                    "airline_id": old_dict["airline_id"],
                     "comment": comment or "Flight time updated"
                 })
 
@@ -467,21 +450,21 @@ uv run python samples/demo_write_through_cache.py --flush
 …
 ║ STEP 1: Initial Read - Cache-Aside Pattern                                                                                                         ║
 …
-Source: CACHE_MISS | Latency: 5.145 ms
+Source: CACHE_MISS | Latency: 21.428 ms
 …
-   Departure     2026-04-01T11:19:00
+   Departure     2024-12-25T15:35:00+00:00
 …
 ║ STEP 2: Second Read - Cache Hit Expected                                                                                                           ║
 …
-Source: CACHE_HIT | Latency: 0.264 ms
+Source: CACHE_HIT | Latency: 0.410 ms
 …
-│ Source          │  Latency │ Speedup │
+│ Source          │   Latency │ Speedup │
 …
-   Departure     2026-04-01T11:19:00
+   Departure     2024-12-25T15:35:00+00:00
 …
 ║ STEP 3: Update Flight Times - Write-Through Pattern                                                                                                ║
 …
-│ Departure │ 2026-04-01 11:19:00 │ 2026-04-01 13:19:00 │
+│ Departure │ 2024-12-25 15:35:00+00:00 │ 2024-12-25 17:35:00+00:00 │
 …
 ║ STEP 4: Verify Data Consistency                                                                                                                    ║
 …
@@ -489,16 +472,16 @@ Source: CACHE_HIT | Latency: 0.264 ms
 …
 ║ STEP 5: Read Updated Flight Data                                                                                                                   ║
 …
-Source: CACHE_HIT | Latency: 0.278 ms
+Source: CACHE_HIT | Latency: 0.412 ms
 …
-   Departure     2026-04-01T13:19:00
+   Departure     2024-12-25T17:35:00+00:00
 …
 ║ STEP 6: Restore Original Flight Times                                                                                                              ║
 …
 ✓ Original times restored successfully
-Source: CACHE_HIT | Latency: 0.114 ms
+Source: CACHE_HIT | Latency: 0.163 ms
 …
-   Departure     2026-04-01T11:19:00
+   Departure     2024-12-25T15:35:00+00:00
 …
   Consistency         May have stale data    Always consistent
 …
@@ -555,7 +538,7 @@ GET baseline:attendee:flight:115
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-"{\"flight_id\": 115, \"flightno\": \"AM5136\", \"departure\": \"2026-04-01T11:19:00\", \"arrival\": \"2026-04-01T15:03:00\", \"airline_id\": 3, \"airplane_id\": 5314, \"from_airport\": \"YPC\", \"to_airport\": \"XGR\", \"airlinename\": \"American Samoa Airli\"}"
+"{\"flight_id\": 115, \"flightno\": \"PG0231\", \"status\": \"Arrived\", \"departure\": \"2024-12-25T15:35:00+00:00\", \"arrival\": \"2024-12-25T17:30:00+00:00\", \"from_airport\": \"CKG\", \"to_airport\": \"SZX\", \"airplane\": \"Boeing 737 MAX 7\"}"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/write-through/01.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
@@ -590,44 +573,46 @@ TTL baseline:attendee:flight:115
 
 <div class="vk-tab" data-id="browser" data-label="Browser">
 
-Open Adminer (`/proxy/8084/` after your `.cloudfront.net` address) and sign in as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/): server `127.0.0.1`, user `flughafen_user`, database `flughafendb_large`, and the password from `~/workshop/.db_password`. Choose **SQL command** and run each statement with **Execute**.
+Open pgAdmin (`/absproxy/8083/` after your `.cloudfront.net` address) and connect to **Airline (airtravel_2y)** as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/). Select **airtravel_2y**, choose **Tools** → **Query Tool**, and run each statement with **F5**.
 
 </div>
 
 <div class="vk-tab" data-id="cli" data-label="CLI">
 
 ```bash
-mycli -h 127.0.0.1 -P 3306 -u flughafen_user -p "$(cat ~/workshop/.db_password)" -D flughafendb_large
+env PGPASSWORD="$(cat ~/workshop/.db_password)" pgcli -h 127.0.0.1 -p 5432 -U workshop -d airtravel_2y
 ```
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-flughafendb_large>
+workshop@127:airtravel_2y>
 ```
 
 </details>
 
-Paste one statement at a time. mycli also prints the number of rows and the time.
+Paste one statement at a time. pgcli prints the time after each result.
 
 </div>
 
 </div>
 
 ```sql
-SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115;
+SELECT flight_id, route_no, scheduled_departure, scheduled_arrival FROM flights WHERE flight_id = 115;
 ```
 
-![What the SQL does: MariaDB has the same departure](/static/diagrams/lessons/05-caching/write-through/step-03.svg)
+![What the SQL does: PostgreSQL has the same departure](/static/diagrams/lessons/05-caching/write-through/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-+-----------+----------+---------------------+---------------------+
-| flight_id | flightno | departure           | arrival             |
-+-----------+----------+---------------------+---------------------+
-|       115 | AM5136   | 2026-04-01 11:19:00 | 2026-04-01 15:03:00 |
-+-----------+----------+---------------------+---------------------+
++-----------+----------+------------------------+------------------------+
+| flight_id | route_no | scheduled_departure    | scheduled_arrival      |
+|-----------+----------+------------------------+------------------------|
+| 115       | PG0231   | 2024-12-25 15:35:00+00 | 2024-12-25 17:30:00+00 |
++-----------+----------+------------------------+------------------------+
+SELECT 1
+Time: 0.002s
 ```
 
 </details>

@@ -6,18 +6,30 @@ sidebar:
 
 ![Module 05: Caching. Cache-aside for an airline app, and the best practices](/static/img/heroes/05-caching.svg)
 
-An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 1 hours) you put Valkey in front of the airline's MariaDB database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.
+An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 75 minutes) you put Valkey in front of the airline's PostgreSQL database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.
 
-**Level:** 200 · **Before you start:** [Getting started](../00-getting-started/), lessons 4 and 6 (Valkey Admin and MariaDB) · **Servers:** `valkey-cache` (Valkey 9.2, `127.0.0.1:6379`, a cache-only server), MariaDB with FlughafenDB (`127.0.0.1:3306`)
+**Level:** 200 · **Before you start:** [Getting started](../00-getting-started/), lessons 4 and 6 (Valkey Admin and PostgreSQL) · **Servers:** `valkey-cache` (Valkey 9.2, `127.0.0.1:6379`, a cache-only server), PostgreSQL 19 with the airline database `airtravel_2y` (`127.0.0.1:5432`)
 
 ## Architecture
 
-<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture" title="Flight status pages and operations go through the airline app to valkey-cache and MariaDB; a worker applies queued writes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture">Open the animated diagram on its own page</a></figcaption></figure>
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture" title="Flight status pages and operations go through the airline app to valkey-cache and PostgreSQL; a worker applies queued writes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
 ```mermaid
-@@MERMAID:architecture@@
+flowchart LR
+    pages(["Flight status pages<br/>read-heavy"])
+    ops(["Operations<br/>delays, changes"])
+    app["Airline app<br/>baseline-cache"]
+    cache[("valkey-cache<br/>127.0.0.1:6379")]
+    worker["Worker<br/>write-behind queue"]
+    db[("PostgreSQL<br/>airtravel_2y")]
+    pages --> app
+    ops --> app
+    app -->|"GET / SET"| cache
+    app -->|"on a miss"| db
+    cache -->|"queue"| worker
+    worker -->|"UPDATE"| db
 ```
 
 </details>
@@ -26,7 +38,7 @@ An airline's flight-status pages run the same SQL all day: one flight, its manif
 
 | Lesson | You can | Time |
 | --- | --- | --- |
-| [1. The airline app and its slow queries](1-the-airline-app-and-its-slow-queries/) | Run the airline app against MariaDB, see which of its queries are slow, and connect Valkey Admin to the cache server | 8 min |
+| [1. The airline app and its slow queries](1-the-airline-app-and-its-slow-queries/) | Run the airline app against PostgreSQL, see which of its queries are slow, and connect Valkey Admin to the cache server | 8 min |
 | [2. Cache-aside](2-cache-aside/) | Cache SQL results with cache-aside: read Valkey first, fall back to the database on a miss, and store the answer with a TTL | 8 min |
 | [3. Prove the hit rate](3-prove-the-hit-rate/) | Measure a cache's hit rate from Valkey's own counters, and see one deleted key turn into one miss | 6 min |
 | [4. Write-through](4-write-through/) | Keep a cached record consistent with the database by writing both in the same operation | 7 min |

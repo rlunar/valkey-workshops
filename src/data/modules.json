@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "WorkshopStudio/valkey-workshops",
-    "commit": "d912bbb"
+    "commit": "b7071cb"
   },
   "modules": [
     {
@@ -301,7 +301,7 @@
         }
       ],
       "hero": "/static/img/heroes/05-caching.svg",
-      "summary": "An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 1 hours) you put Valkey in front of the airline's MariaDB database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.",
+      "summary": "An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 75 minutes) you put Valkey in front of the airline's PostgreSQL database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.",
       "minutes": 75
     },
     {

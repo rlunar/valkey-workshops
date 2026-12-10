@@ -25,7 +25,7 @@ flowchart TD
     s1["CONFIG RESETSTAT<br/>→ OK"]
     s2["uv run python samples/demo_cache_aside.py"]
     s3["INFO stats<br/>→ # Stats"]
-    s4["UNLINK baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131<br/>→ (integer) 1"]
+    s4["UNLINK baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747<br/>→ (integer) 1"]
     s5["uv run python samples/demo_cache_aside.py"]
     s1 --> s2
     s2 --> s3
@@ -109,8 +109,8 @@ Valkey Admin treats `CONFIG RESETSTAT` as a dangerous command: type `CONFIG RESE
 """
 Cache-Aside / Lazy Loading Pattern Implementation
 
-Supports multiple database engines (MySQL, MariaDB, PostgreSQL) and
-cache engines (Redis, Valkey, Memcached) via environment variables.
+Reads the PostgreSQL airline database (DB_* settings) and caches the
+results in Valkey (VALKEY_* settings).
 """
 
 import os
@@ -223,13 +223,9 @@ if __name__ == "__main__":
     
     # Example query
     query = """
-        SELECT 
-            airline_id,
-            iata,
-            airlinename,
-            base_airport
-        FROM airline
-        WHERE airline_id = 1
+        SELECT airport_code, airport_name, city, country, timezone
+        FROM airports
+        WHERE airport_code = 'JFK'
     """
     
     print("=" * 60)
@@ -278,59 +274,61 @@ if __name__ == "__main__":
 uv run python samples/demo_cache_aside.py
 ```
 
-![What the program returns: Cached answers hit; empty results still miss](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-02.svg)
+![What the program returns: Cached answers hit; the empty result still misses](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-02.svg)
 
 <details class="vk-expand"><summary>Expected output</summary>
 
 ```text
 …
-🔍 Query 12: Get passenger with details by ID
+🔍 Query 1: A booking and its tickets by reference
 …
-   Source: CACHE_HIT    | Latency:   10.23 ms
+   Source: CACHE_HIT    | Latency:   13.71 ms
+…
+   Source: CACHE_HIT    | Latency:    0.23 ms
+…
+🔍 Query 2: An airport by its code
+…
+   Source: CACHE_HIT    | Latency:    0.21 ms
+…
+   Source: CACHE_HIT    | Latency:    0.20 ms
+…
+🔍 Query 3: Destinations from JFK by number of flights
+…
+   Source: CACHE_HIT    | Latency:    0.38 ms
+…
+   Source: CACHE_HIT    | Latency:    0.20 ms
+…
+🔍 Query 4: Fare classes on route PG0231
 …
    Source: CACHE_HIT    | Latency:    0.16 ms
 …
-🔍 Query 14: Get airport with geographic details by IATA
+   Source: CACHE_HIT    | Latency:    0.16 ms
 …
-   Source: CACHE_HIT    | Latency:    0.12 ms
+🔍 Query 5: Upcoming flights of a passenger who has none
 …
-   Source: CACHE_HIT    | Latency:    0.17 ms
+   Source: CACHE_MISS   | Latency: 1316.22 ms
 …
-🔍 Query 6b: All distinct flights from JFK
+   Source: CACHE_MISS   | Latency: 1294.36 ms
 …
-   Source: CACHE_HIT    | Latency:    0.24 ms
+🔍 Query 6: Passenger manifest of flight 115
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_HIT    | Latency:    0.44 ms
 …
-🔍 Query 10: Find passengers by country
+   Source: CACHE_HIT    | Latency:    0.23 ms
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+🔍 Query 7: Passengers departing on the current day
 …
-   Source: CACHE_HIT    | Latency:    0.11 ms
+   Source: CACHE_HIT    | Latency:    0.21 ms
 …
-🔍 Query 3: Upcoming flights for passenger with full details
+   Source: CACHE_HIT    | Latency:    0.15 ms
 …
-   Source: CACHE_MISS   | Latency:    5.08 ms
+🔍 Testing cache invalidation
 …
-   Source: CACHE_MISS   | Latency:    0.62 ms
+   Source: CACHE_HIT    | Latency:    0.40 ms
 …
-🔍 Query 4: Flight manifest for flight 115
+   Source: CACHE_HIT    | Latency:    0.22 ms
 …
-   Source: CACHE_HIT    | Latency:    0.17 ms
-…
-   Source: CACHE_HIT    | Latency:    0.13 ms
-…
-🔍 Query 10: Recent bookings with full geographic details
-…
-   Source: CACHE_MISS   | Latency:    0.64 ms
-…
-   Source: CACHE_MISS   | Latency:    0.49 ms
-…
-   Source: CACHE_HIT    | Latency:    0.25 ms
-…
-   Source: CACHE_HIT    | Latency:    0.12 ms
-…
-   Source: CACHE_MISS   | Latency:    0.72 ms
+   Source: CACHE_MISS   | Latency:    1.49 ms
 …
 ```
 
@@ -340,14 +338,14 @@ uv run python samples/demo_cache_aside.py
 INFO stats
 ```
 
-![What INFO does: 15 hits and 8 misses: the empty results miss on every run](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-03.svg)
+![What INFO does: 17 hits and 6 misses: the empty result misses on every run](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-03.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
 …
-keyspace_hits:15
-keyspace_misses:8
+keyspace_hits:17
+keyspace_misses:6
 …
 ```
 
@@ -359,15 +357,15 @@ keyspace_misses:8
 
 </details>
 
-Even with every non-empty answer cached, the hit rate is 15 / 23, about 65%: the queries with an empty result are never cached. Caching the empty answer too, with a short TTL, is called negative caching; it protects the database from requests for data that does not exist.
+Even with every non-empty answer cached, the hit rate is 17 / 23, about 74%. Query 5's result is empty, so it is never cached, and each of its 2 misses scans the 21 million tickets again: more than a second each. The invalidation and comparison steps of the demo delete their own keys first, so they add 4 more misses. Caching the empty answer too, with a short TTL, is called negative caching; it protects the database from requests for data that does not exist.
 
 4. Delete one cached answer, as an expiry or an eviction would:
 
 ```bash
-UNLINK baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131
+UNLINK baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747
 ```
 
-![What UNLINK does: Query 12's answer is gone](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-04.svg)
+![What UNLINK does: Query 1's answer is gone](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
@@ -387,59 +385,61 @@ UNLINK baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d9
 uv run python samples/demo_cache_aside.py
 ```
 
-![What the program returns: Query 12 misses once: its answer was deleted](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-05.svg)
+![What the program returns: Query 1 misses once: its answer was deleted](/static/diagrams/lessons/05-caching/prove-the-hit-rate/step-05.svg)
 
 <details class="vk-expand"><summary>Expected output</summary>
 
 ```text
 …
-🔍 Query 12: Get passenger with details by ID
+🔍 Query 1: A booking and its tickets by reference
 …
-   Source: CACHE_MISS   | Latency:    4.67 ms
+   Source: CACHE_MISS   | Latency:   17.99 ms
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_HIT    | Latency:    0.21 ms
 …
-🔍 Query 14: Get airport with geographic details by IATA
+🔍 Query 2: An airport by its code
 …
-   Source: CACHE_HIT    | Latency:    0.12 ms
+   Source: CACHE_HIT    | Latency:    0.16 ms
 …
-   Source: CACHE_HIT    | Latency:    0.10 ms
+   Source: CACHE_HIT    | Latency:    0.15 ms
 …
-🔍 Query 6b: All distinct flights from JFK
+🔍 Query 3: Destinations from JFK by number of flights
 …
-   Source: CACHE_HIT    | Latency:    0.23 ms
+   Source: CACHE_HIT    | Latency:    0.47 ms
 …
-   Source: CACHE_HIT    | Latency:    0.12 ms
+   Source: CACHE_HIT    | Latency:    0.27 ms
 …
-🔍 Query 10: Find passengers by country
+🔍 Query 4: Fare classes on route PG0231
 …
-   Source: CACHE_HIT    | Latency:    0.12 ms
+   Source: CACHE_HIT    | Latency:    0.18 ms
 …
-   Source: CACHE_HIT    | Latency:    0.10 ms
+   Source: CACHE_HIT    | Latency:    0.20 ms
 …
-🔍 Query 3: Upcoming flights for passenger with full details
+🔍 Query 5: Upcoming flights of a passenger who has none
 …
-   Source: CACHE_MISS   | Latency:    1.00 ms
+   Source: CACHE_MISS   | Latency: 1269.80 ms
 …
-   Source: CACHE_MISS   | Latency:    0.53 ms
+   Source: CACHE_MISS   | Latency: 1267.10 ms
 …
-🔍 Query 4: Flight manifest for flight 115
+🔍 Query 6: Passenger manifest of flight 115
 …
-   Source: CACHE_HIT    | Latency:    0.14 ms
+   Source: CACHE_HIT    | Latency:    0.44 ms
 …
-   Source: CACHE_HIT    | Latency:    0.12 ms
+   Source: CACHE_HIT    | Latency:    0.21 ms
 …
-🔍 Query 10: Recent bookings with full geographic details
+🔍 Query 7: Passengers departing on the current day
 …
-   Source: CACHE_MISS   | Latency:    0.54 ms
+   Source: CACHE_HIT    | Latency:    0.21 ms
 …
-   Source: CACHE_MISS   | Latency:    0.44 ms
+   Source: CACHE_HIT    | Latency:    0.15 ms
 …
-   Source: CACHE_HIT    | Latency:    0.22 ms
+🔍 Testing cache invalidation
 …
-   Source: CACHE_HIT    | Latency:    0.11 ms
+   Source: CACHE_HIT    | Latency:    0.39 ms
 …
-   Source: CACHE_MISS   | Latency:    0.65 ms
+   Source: CACHE_HIT    | Latency:    0.18 ms
+…
+   Source: CACHE_MISS   | Latency:    1.35 ms
 …
 ```
 
@@ -447,7 +447,7 @@ uv run python samples/demo_cache_aside.py
 
 ## Check
 
-Since the reset, two runs: 14 more hits and 9 more misses, one more miss than the first run because of the deleted answer:
+Since the reset, two runs: 16 more hits and 7 more misses, one more miss than the first run because of the deleted answer:
 
 ```bash
 INFO stats
@@ -457,8 +457,8 @@ INFO stats
 
 ```text
 …
-keyspace_hits:29
-keyspace_misses:17
+keyspace_hits:33
+keyspace_misses:13
 …
 ```
 

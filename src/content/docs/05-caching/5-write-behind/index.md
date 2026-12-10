@@ -16,7 +16,7 @@ A flight-operations screen updates hundreds of flights a minute. Write-behind (w
 
 ## Diagram
 
-<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind" title="Write-behind: SET the cache and RPUSH a task in one round trip; a worker moves the task to a processing list, updates MariaDB and removes it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind" title="Write-behind: SET the cache and RPUSH a task in one round trip; a worker moves the task to a processing list, updates PostgreSQL and removes it" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/write-behind">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -24,7 +24,7 @@ A flight-operations screen updates hundreds of flights a minute. Write-behind (w
 flowchart TD
     s1["LLEN baseline:attendee:flight_updates_queue<br/>→ (integer) 0"]
     s2["LLEN baseline:attendee:flight_updates_processing<br/>→ (integer) 0"]
-    s3["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'A…"]
+    s3["GET baseline:attendee:flight:115<br/>→ '{'flight_id': 115, 'flightno': 'PG0…"]
     s1 --> s2
     s2 --> s3
 ```
@@ -42,7 +42,7 @@ sequenceDiagram
     participant app as App
     participant valkey as valkey-cache
     participant worker as Worker
-    participant db as MariaDB
+    participant db as PostgreSQL
     Note left of app: a few ms
     app->>valkey: SET …:flight:115 <new row> + RPUSH …:flight_updates_queue <task>
     valkey-->>app: OK, 1
@@ -51,7 +51,7 @@ sequenceDiagram
     Note over app,db: later: the worker
     worker->>valkey: LMOVE queue → processing
     valkey-->>worker: <task>
-    worker->>db: UPDATE flight SET departure = …
+    worker->>db: UPDATE flights + INSERT INTO flight_changes
     db-->>worker: 1 row
     worker->>valkey: LREM processing <task>
     valkey-->>worker: 1
@@ -103,7 +103,7 @@ from sqlalchemy.engine import Engine
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from core import get_cache_client, get_db_engine, quote_identifier
+from core import get_cache_client, get_db_engine
 from glide_sync import Batch, ExpirySet, ExpiryType, ListDirection
 
 class WriteBehindCache:
@@ -142,29 +142,22 @@ class WriteBehindCache:
         """Generate a cache key for an entity."""
         return f"{entity_type}:{entity_id}"
 
-    def _quote_identifier(self, identifier: str) -> str:
-        """Quote a SQL identifier for the configured database dialect."""
-        return quote_identifier(self.db_engine, identifier)
-
     def _flight_query(self) -> str:
-        """Build the shared flight query with portable reserved identifiers."""
-        from_column = self._quote_identifier("from")
-        to_column = self._quote_identifier("to")
-        return f"""
+        """One flight with the route version in force at its departure."""
+        return """
             SELECT
                 f.flight_id,
-                f.flightno,
-                f.departure,
-                f.arrival,
-                f.airline_id,
-                f.airplane_id,
-                dep.iata AS from_airport,
-                arr.iata AS to_airport,
-                al.airlinename
-            FROM flight f
-            JOIN airport dep ON f.{from_column} = dep.airport_id
-            JOIN airport arr ON f.{to_column} = arr.airport_id
-            JOIN airline al ON f.airline_id = al.airline_id
+                f.route_no AS flightno,
+                f.status,
+                f.scheduled_departure AS departure,
+                f.scheduled_arrival AS arrival,
+                r.departure_airport AS from_airport,
+                r.arrival_airport AS to_airport,
+                a.model AS airplane
+            FROM flights f
+            JOIN routes r ON r.route_no = f.route_no
+                         AND r.validity @> f.scheduled_departure
+            JOIN airplanes a ON a.airplane_code = r.airplane_code
             WHERE f.flight_id = :flight_id
         """
 
@@ -295,42 +288,30 @@ class WriteBehindCache:
         user = task["user"]
         comment = task["comment"]
 
-        from_column = self._quote_identifier("from")
-        to_column = self._quote_identifier("to")
-        user_column = self._quote_identifier("user")
-        select_query_str = f"""
-            SELECT flight_id, flightno,
-                   {from_column} AS from_id, {to_column} AS to_id,
-                   departure, arrival, airline_id, airplane_id
-            FROM flight
+        select_query_str = """
+            SELECT flight_id,
+                   scheduled_departure AS departure,
+                   scheduled_arrival AS arrival
+            FROM flights
             WHERE flight_id = :flight_id
+            FOR UPDATE
         """
         update_query_str = """
-            UPDATE flight
-            SET departure = :new_departure,
-                arrival = :new_arrival
+            UPDATE flights
+            SET scheduled_departure = :new_departure,
+                scheduled_arrival = :new_arrival
             WHERE flight_id = :flight_id
         """
-        log_query_str = f"""
-            INSERT INTO flight_log (
-                log_date, {user_column}, flight_id,
-                flightno_old, flightno_new,
-                from_old, from_new,
-                to_old, to_new,
+        log_query_str = """
+            INSERT INTO flight_changes (
+                changed_by, flight_id,
                 departure_old, departure_new,
                 arrival_old, arrival_new,
-                airplane_id_old, airplane_id_new,
-                airline_id_old, airline_id_new,
                 comment
             ) VALUES (
-                :log_date, :user, :flight_id,
-                :flightno, :flightno,
-                :from_id, :from_id,
-                :to_id, :to_id,
+                :user, :flight_id,
                 :departure_old, :departure_new,
                 :arrival_old, :arrival_new,
-                :airplane_id, :airplane_id,
-                :airline_id, :airline_id,
                 :comment
             )
         """
@@ -364,18 +345,12 @@ class WriteBehindCache:
             conn.execute(
                 text(log_query_str),
                 {
-                    "log_date": datetime.now(timezone.utc),
                     "user": user,
                     "flight_id": flight_id,
-                    "flightno": old_dict["flightno"],
-                    "from_id": old_dict["from_id"],
-                    "to_id": old_dict["to_id"],
                     "departure_old": old_dict["departure"],
                     "departure_new": new_departure,
                     "arrival_old": old_dict["arrival"],
                     "arrival_new": new_arrival,
-                    "airplane_id": old_dict["airplane_id"],
-                    "airline_id": old_dict["airline_id"],
                     "comment": comment,
                 },
             )
@@ -517,7 +492,7 @@ uv run python samples/demo_write_behind_cache.py --flush
 …
 ║ STEP 3: Update Flight Times - Write-Behind Pattern (Fast!)                                                                                         ║
 …
-✓ Write-behind update completed in 5.715 ms
+✓ Write-behind update completed in 7.386 ms
 …
 Queue Status: 1 pending update(s)
 …
@@ -527,7 +502,7 @@ Queue Status: 1 pending update(s)
 …
 ⚠ Data INCONSISTENCY detected (expected in write-behind)
 …
-│ departure │ 2026-04-01T11:19:00 │ 2026-04-01T13:19:00 │ ✗     │
+│ departure │ 2024-12-25T15:35:00+00:00 │ 2024-12-25T17:35:00+00:00 │ ✗     │
 …
 ║ STEP 5: Process Queue - Background Worker Simulation                                                                                               ║
 …
@@ -541,7 +516,7 @@ Queue Status: 0 pending update(s)
 …
 ✓ Data is now CONSISTENT between database and cache
 …
-│ departure │ 2026-04-01T13:19:00 │ 2026-04-01T13:19:00 │ ✓     │
+│ departure │ 2024-12-25T17:35:00+00:00 │ 2024-12-25T17:35:00+00:00 │ ✓     │
 …
 ║ STEP 7: Read Updated Flight Data                                                                                                                   ║
 …
@@ -642,7 +617,7 @@ GET baseline:attendee:flight:115
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-"{\"flight_id\": 115, \"flightno\": \"AM5136\", \"departure\": \"2026-04-01T11:19:00\", \"arrival\": \"2026-04-01T15:03:00\", \"airline_id\": 3, \"airplane_id\": 5314, \"from_airport\": \"YPC\", \"to_airport\": \"XGR\", \"airlinename\": \"American Samoa Airli\"}"
+"{\"flight_id\": 115, \"flightno\": \"PG0231\", \"status\": \"Arrived\", \"departure\": \"2024-12-25T15:35:00+00:00\", \"arrival\": \"2024-12-25T17:30:00+00:00\", \"from_airport\": \"CKG\", \"to_airport\": \"SZX\", \"airplane\": \"Boeing 737 MAX 7\"}"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/write-behind/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
