@@ -91,7 +91,7 @@ ls ~/workshop/.*env ~/workshop/.db_password
 
 </details>
 
-`.valkey.env` holds the Valkey password, `.db_password` the MariaDB password, and `.tools.env` the pgAdmin and Portainer logins. Only your user can read them.
+`.valkey.env` holds the Valkey password, `.db_password` the PostgreSQL password of the `workshop` user, and `.tools.env` the pgAdmin and Portainer logins. Only your user can read them.
 
 ## Next
 

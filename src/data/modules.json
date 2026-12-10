@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "WorkshopStudio/valkey-workshops",
-    "commit": "0e89471"
+    "commit": "d912bbb"
   },
   "modules": [
     {
@@ -40,8 +40,8 @@
           "minutes": 8
         },
         {
-          "slug": "6-query-mariadb",
-          "title": "6. Query MariaDB",
+          "slug": "6-query-postgresql",
+          "title": "6. Query PostgreSQL",
           "weight": 160,
           "minutes": 7
         }
