@@ -1,0 +1,82 @@
+/* Fluid page layout: the lesson column takes all the width between the two
+   panes, and either pane can be collapsed (src/components/Header.astro).
+   Unlayered, so these rules win over Starlight's @layer starlight.core. */
+
+:root {
+  /* "On this page" column. Starlight sizes it from --sl-content-width, which
+     leaves a wide empty band on large screens; a fixed width does not. */
+  --vk-toc-width: 15rem;
+  /* Widest the lesson column grows. `none` = all the space there is. */
+  --vk-content-max: none;
+  /* Left and right margin of every page, relative to its column. */
+  --vk-page-margin: 6%;
+}
+
+/* --- Header: title, search, icons in one row, toggles at both ends --------- */
+
+.vk-header { display: flex; align-items: center; gap: 0.5rem; height: 100%; }
+.vk-header-main { flex: 1; min-width: 0; height: 100%; }
+/* Starlight lays its header out on a grid aligned to the old fixed content
+   column; with a fluid column a plain row lines up better. */
+@media (min-width: 50rem) {
+  .vk-header-main > .header { display: flex; }
+  .vk-header-main > .header > :nth-child(2) { flex: 1; justify-content: center; }
+}
+
+.vk-pane-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--sl-color-gray-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.vk-pane-toggle:hover { color: var(--sl-color-white); border-color: var(--sl-color-hairline); }
+.vk-pane-toggle:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 1px; }
+.vk-pane-toggle[aria-expanded='false'] { color: var(--sl-color-accent); }
+
+/* Each toggle shows only where its pane exists: the sidebar from 50rem (below
+   that Starlight's menu button handles it), the table of contents from 72rem. */
+@media (min-width: 50rem) {
+  :root[data-has-sidebar] .vk-pane-toggle[data-pane='nav'] { display: inline-flex; }
+}
+@media (min-width: 72rem) {
+  :root[data-has-toc] .vk-pane-toggle[data-pane='toc'] { display: inline-flex; }
+}
+
+/* --- Lessons sidebar (left) ---------------------------------------------- */
+
+@media (min-width: 50rem) {
+  :root[data-has-sidebar][data-vk-nav='closed'] { --sl-content-inline-start: 0rem; }
+  :root[data-vk-nav='closed'] .sidebar-pane { display: none; }
+}
+
+/* --- Lesson column and "On this page" (right) ---------------------------- */
+
+.content-panel .sl-container { max-width: var(--vk-content-max); margin-inline: auto; }
+
+@media (min-width: 72rem) {
+  .right-sidebar-container { width: var(--vk-toc-width); flex: none; }
+  :root[data-has-toc] .main-pane { width: calc(100% - var(--vk-toc-width)); }
+  /* .right-sidebar is position: fixed, so its 100% would be the viewport. */
+  .right-sidebar { width: var(--vk-toc-width); }
+  .right-sidebar-panel .sl-container { width: auto; max-width: none; }
+
+  :root[data-vk-toc='closed'] .right-sidebar-container { display: none; }
+  :root[data-vk-toc='closed'] .main-pane { width: 100%; }
+}
+
+/* Side margins grow with the column: a share of the width the content panel
+   has (it changes when a pane collapses), never less than Starlight's padding.
+   On a phone that is the usual 1rem; on a 2560px screen about 120px. */
+.content-panel { padding-inline: max(var(--sl-content-pad-x), var(--vk-page-margin)); }
+
+@media print {
+  .vk-pane-toggle { display: none !important; }
+}

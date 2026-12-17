@@ -2,7 +2,9 @@
 
 .sl-markdown-content :is(h1, h2, h3), h1#_top { font-family: var(--heading); letter-spacing: -0.01em; }
 .sl-markdown-content a:not([class]) { color: var(--link); }
-.sl-markdown-content img { max-width: 100%; height: auto; border-radius: 10px; }
+/* Every lesson image, recording and diagram sits centered on its own line.
+   (Lesson images are all screenshots or diagrams; none is an inline icon.) */
+.sl-markdown-content :is(img, video.vk-video) { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 10px; }
 /* Diagram posters are fixed light cards (workshop tenet 15); keep them readable on dark pages. */
 :root[data-theme='dark'] .sl-markdown-content img[src$='.svg'] { background: #fffdfa; }
 
@@ -66,8 +68,12 @@
 .sl-markdown-content .vk-tablist button:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
 
 /* Home page module cards */
-.vk-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-@media (max-width: 720px) { .vk-modules { grid-template-columns: minmax(0, 1fr); } }
+/* Columns follow the width the grid actually has (it changes when the side
+   panes collapse), not the window: 3 when there is room, 2 on tablets, 1 on phones. */
+.vk-modules-wrap { container-type: inline-size; margin-top: 1.5rem; }
+.vk-modules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@container (min-width: 34rem) { .vk-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 64rem) { .vk-modules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .vk-module {
   display: flex;
   flex-direction: column;
@@ -93,10 +99,10 @@
 /* Embedded animated diagram (kit page in an iframe; public/vk-embed.js sizes it) */
 .sl-markdown-content figure.vk-diagram { margin-block: 1rem; }
 .sl-markdown-content figure.vk-diagram iframe { display: block; width: 100%; height: 420px; border: 0; border-radius: var(--radius); background: transparent; }
-.sl-markdown-content figure.vk-diagram figcaption { margin-top: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+.sl-markdown-content figure.vk-diagram figcaption { margin-top: 0.35rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
 
 /* Recordings (MP4) */
-.sl-markdown-content video.vk-video { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #1a2026; }
+.sl-markdown-content video.vk-video { border: 1px solid var(--line); background: #1a2026; }
 
 /* Full screen (public/vk-embed.js) */
 .sl-markdown-content figure.vk-diagram { position: relative; }
