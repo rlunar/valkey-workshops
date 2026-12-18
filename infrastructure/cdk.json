@@ -2,6 +2,7 @@
   "app": "npx tsx bin/app.ts",
   "context": {
     "github_repo": "rlunar/valkey-workshops",
-    "github_environment": "production"
+    "github_environment": "production",
+    "github_subject_prefix": "repo:rlunar@2453805/valkey-workshops@1489135371"
   }
 }

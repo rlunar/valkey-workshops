@@ -40,6 +40,12 @@ export interface SiteStackProps extends StackProps {
   githubRepo?: string;
   /** GitHub environment the deploy job runs in; the role trusts only that environment. */
   githubEnvironment?: string;
+  /**
+   * The repository's OIDC subject prefix when it uses GitHub's immutable subjects,
+   * `repo:<owner>@<owner id>/<name>@<repo id>` (GET /repos/{owner}/{repo}/actions/oidc/customization/sub).
+   * Undefined: the classic `repo:<owner>/<name>` subject.
+   */
+  githubSubjectPrefix?: string;
   /** ARN of an existing GitHub OIDC provider in the account (one per account). */
   githubOidcProviderArn?: string;
   /** Send X-Robots-Tag: noindex, nofollow (the site is a preview). */
@@ -143,6 +149,17 @@ export class SiteStack extends Stack {
       const environment = props.githubEnvironment ?? 'production';
       if (!/^[A-Za-z0-9_.-]+$/.test(environment)) throw new Error(`githubEnvironment must be a plain name, got ${environment}`);
 
+      // With immutable subjects GitHub sends repo:<owner>@<id>/<name>@<id>:environment:<env>.
+      // The IDs survive a rename and cannot be reused by a new repository with the old name.
+      let subjectPrefix = `repo:${props.githubRepo}`;
+      if (props.githubSubjectPrefix) {
+        const m = /^repo:([A-Za-z0-9_.-]+)@(\d+)\/([A-Za-z0-9_.-]+)@(\d+)$/.exec(props.githubSubjectPrefix);
+        if (!m || `${m[1]}/${m[3]}`.toLowerCase() !== props.githubRepo.toLowerCase()) {
+          throw new Error(`githubSubjectPrefix must look like repo:<owner>@<id>/<name>@<id> for ${props.githubRepo}, got ${props.githubSubjectPrefix}`);
+        }
+        subjectPrefix = props.githubSubjectPrefix;
+      }
+
       const providerArn = props.githubOidcProviderArn
         ?? new iam.OidcProviderNative(this, 'GitHubOidc', {
           url: 'https://token.actions.githubusercontent.com',
@@ -154,7 +171,7 @@ export class SiteStack extends Stack {
         assumedBy: new iam.WebIdentityPrincipal(providerArn, {
           StringEquals: {
             'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-            'token.actions.githubusercontent.com:sub': `repo:${props.githubRepo}:environment:${environment}`,
+            'token.actions.githubusercontent.com:sub': `${subjectPrefix}:environment:${environment}`,
           },
         }),
         description: `GitHub Actions deploy for ${props.githubRepo} (environment ${environment})`,

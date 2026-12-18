@@ -73,6 +73,19 @@ test('the deploy role trusts only one environment of one repository', () => {
   });
 });
 
+test('with immutable subjects the role trusts the ID-based subject', () => {
+  const prefix = 'repo:rlunar@2453805/valkey-workshops@1489135371';
+  synth({ githubRepo: 'rlunar/valkey-workshops', githubSubjectPrefix: prefix }).hasResourceProperties('AWS::IAM::Role', {
+    AssumeRolePolicyDocument: {
+      Statement: [Match.objectLike({
+        Condition: { StringEquals: Match.objectLike({ 'token.actions.githubusercontent.com:sub': `${prefix}:environment:production` }) },
+      })],
+    },
+  });
+  assert.throws(() => synth({ githubRepo: 'rlunar/valkey-workshops', githubSubjectPrefix: 'repo:someone@1/other@2' }), /githubSubjectPrefix/);
+  assert.throws(() => synth({ githubRepo: 'rlunar/valkey-workshops', githubSubjectPrefix: 'repo:rlunar/valkey-workshops' }), /githubSubjectPrefix/);
+});
+
 test('the deploy role can only publish this bucket and invalidate this distribution', () => {
   const policies = Object.values(ci.findResources('AWS::IAM::Policy'));
   const statements = policies.flatMap((p: any) => p.Properties.PolicyDocument.Statement);
