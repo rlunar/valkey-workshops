@@ -148,5 +148,5 @@ jobs:
         env:
           SITE_URL: ${{ steps.site.outputs.url }}
         run: |
-          infrastructure/scripts/publish.sh site
+          infrastructure/scripts/publish.sh --yes site
           echo "url=${SITE_URL}" >> "${GITHUB_OUTPUT}"

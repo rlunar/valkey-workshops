@@ -18,7 +18,9 @@ public. Adapted from the valkey.io mockup (`valkey-sandbox/valkey.io/infrastruct
   `noindex` meta tag in `astro.config.mjs`).
 - GitHub Actions deploys with OIDC: no AWS keys in GitHub. The role trusts only
   jobs in the `production` environment of `rlunar/valkey-workshops`
-  (`cdk.json`), lasts one hour, and can only list/write/delete objects in this
+  (`cdk.json`), by the repository's immutable OIDC subject
+  (`github_subject_prefix`: owner and repository IDs, so a renamed or recreated
+  repository with the same name gets no access), lasts one hour, and can only list/write/delete objects in this
   bucket, invalidate this distribution and read this stack's outputs.
 - The default `*.cloudfront.net` certificate accepts TLS 1.0. With a custom
   domain, add an ACM certificate and set `minimumProtocolVersion` to `TLS_V1_2_2021`.
@@ -58,7 +60,7 @@ output; `publish.sh` refuses a `dist/` built for any other URL:
 pnpm sync
 SITE_URL="$(aws cloudformation describe-stacks --stack-name ValkeyWorkshopsSite --region us-east-1 \
   --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue" --output text)" pnpm build
-infrastructure/scripts/publish.sh all
+infrastructure/scripts/publish.sh all   # shows what it will change and asks first; -y/--yes skips the question
 ```
 
 ## Turn on continuous deploy (once)
