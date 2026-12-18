@@ -1,0 +1,6 @@
+# pnpm 12 runs no dependency build scripts unless they are listed here, and
+# `pnpm install --frozen-lockfile` fails on an unlisted one (ERR_PNPM_IGNORED_BUILDS).
+# esbuild (through tsx, which runs the CDK app and tests) checks its platform
+# binary in a postinstall script.
+allowBuilds:
+  esbuild: true
