@@ -14,6 +14,44 @@ You can run a check-and-write as one Lua script on the server with `EVAL`, pass 
 
 The "one more stream?" check from the last lesson needs a read, a decision and two writes. As a script, it runs on the server in one round trip and nothing else runs in between, so there is no conflict and no retry. Rate limiters, inventory holds and idempotent updates are written the same way.
 
+<!-- flix:start -->
+**In Valkey Flix.** The same check-and-decrement as one Lua script on the server, so it needs one round trip and no retry. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-27" title="Valkey Flix after lesson 27: the app reads 9 kinds of data structure from Valkey; this lesson adds ds:account:42:streams-left to the atomic · scripts" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-27">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    atomic[["Atomic · scripts<br/>one play, one device"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+    valkey --> atomic
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts" title="The script checks streams-left, decrements it and adds the device in one step; the third device is refused" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/lua-scripts">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -14,6 +14,42 @@ You can append events to a stream with automatic or explicit IDs, read ranges by
 
 Playback events (play, pause, seek, stop) feed "continue watching", billing and analytics. A stream keeps them in order with a time-based ID, so a service can read the last hour, resume after a restart, or replay a range, and old events are trimmed instead of piling up.
 
+<!-- flix:start -->
+**In Valkey Flix.** Every play, pause and stop is appended to a stream; the sidebar counts the lesson's events, and **Play** in the app appends to `flix:events:playback`. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-20" title="Valkey Flix after lesson 20: the app reads 8 kinds of data structure from Valkey; this lesson adds ds:events:playback to the pub/sub · streams" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-20">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append" title="A playback stream of five entries ordered by ID; XRANGE reads three of them by time" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-append">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

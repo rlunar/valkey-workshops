@@ -1,0 +1,54 @@
+---
+// Starlight's header with two pane toggles: the lessons sidebar (left) and
+// "On this page" (right). The state lives on <html data-vk-nav / data-vk-toc>
+// (set before first paint by the inline script in astro.config.mjs) and in
+// localStorage, so a collapsed pane stays collapsed from page to page.
+// Layout rules: src/styles/layout.css.
+import Default from '@astrojs/starlight/components/Header.astro';
+---
+
+<div class="vk-header">
+  <button type="button" class="vk-pane-toggle" data-pane="nav" aria-controls="starlight__sidebar" aria-expanded="true" title="Hide lessons">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></svg>
+    <span class="sr-only">Lessons</span>
+  </button>
+  <div class="vk-header-main"><Default /></div>
+  <button type="button" class="vk-pane-toggle" data-pane="toc" aria-expanded="true" title="Hide “On this page”">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg>
+    <span class="sr-only">On this page</span>
+  </button>
+</div>
+
+<script>
+  const KEY = 'vk-panes';
+  const root = document.documentElement;
+  const LABELS: Record<string, string> = { nav: 'lessons', toc: '“On this page”' };
+
+  const read = (): Record<string, string> => {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+  };
+
+  const sync = () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.vk-pane-toggle')) {
+      const pane = button.dataset.pane!;
+      const open = root.dataset[`vk${pane[0].toUpperCase()}${pane.slice(1)}`] !== 'closed';
+      button.setAttribute('aria-expanded', String(open));
+      button.title = `${open ? 'Hide' : 'Show'} ${LABELS[pane]}`;
+    }
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.vk-pane-toggle')) {
+    button.addEventListener('click', () => {
+      const pane = button.dataset.pane!;
+      const attr = `data-vk-${pane}`;
+      const closed = root.getAttribute(attr) !== 'closed';
+      if (closed) root.setAttribute(attr, 'closed');
+      else root.removeAttribute(attr);
+      const state = read();
+      state[pane] = closed ? 'closed' : 'open';
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      sync();
+    });
+  }
+  sync();
+</script>

@@ -14,6 +14,42 @@ You can broadcast a message to every connected subscriber, subscribe by pattern,
 
 When a new season drops, every connected app instance should refresh its home page at once. Pub/Sub delivers one message to all subscribers in under a millisecond. It is fire-and-forget: an instance that is offline misses it, so use a stream (next lesson) when every event must arrive.
 
+<!-- flix:start -->
+**In Valkey Flix.** A new release is announced to every player that is connected now. Valkey Flix does not subscribe (Streamlit redraws the page per click), so it shows events from streams instead. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-19" title="Valkey Flix after lesson 19: the app reads 8 kinds of data structure from Valkey; this lesson adds ds:events:new-release to the pub/sub · streams" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-19">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/pubsub" title="The subscriber table: one SUBSCRIBE and one PSUBSCRIBE connection receive the release message" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/pubsub">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

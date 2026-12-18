@@ -24,8 +24,8 @@ Most application caches are cache-aside, also called lazy loading: the applicati
 flowchart TD
     s1["uv run python samples/demo_cache_aside.py --flush"]
     s2["SCAN 0 MATCH baseline:attendee:query:* COUNT 1000<br/>→ 2 items"]
-    s3["TTL baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131<br/>→ (integer) 3597"]
-    s4["GET baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131<br/>→ '[{'passenger_id': 1000, 'passportno…"]
+    s3["TTL baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747<br/>→ (integer) 3597"]
+    s4["GET baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747<br/>→ '[{'book_ref': 'WBK39Y', 'book_date…"]
     s1 --> s2
     s2 --> s3
     s3 --> s4
@@ -43,18 +43,18 @@ flowchart TD
 sequenceDiagram
     participant app as App
     participant valkey as valkey-cache
-    participant db as MariaDB
+    participant db as PostgreSQL
     Note over app,db: first read: a miss
-    app->>valkey: GET …:query:b8c4…
+    app->>valkey: GET …:query:d03c…
     valkey-->>app: (nil)
-    Note left of app: about 100 ms
-    app->>db: SELECT … WHERE p.passenger_id = 1000
-    db-->>app: 1 row
-    app->>valkey: SET …:query:b8c4… <json> EX 3600
+    Note left of app: about 20 ms
+    app->>db: SELECT … WHERE b.book_ref = 'WBK39Y'
+    db-->>app: 2 rows
+    app->>valkey: SET …:query:d03c… <json> EX 3600
     valkey-->>app: OK
     Note over app,db: second read: a hit
     Note left of app: under 1 ms
-    app->>valkey: GET …:query:b8c4…
+    app->>valkey: GET …:query:d03c…
     valkey-->>app: <json>
 ```
 
@@ -68,7 +68,7 @@ sequenceDiagram
 | --- | --- | --- |
 | key | `_generate_cache_key(query)`: `query:` + the SHA-256 of the SQL text | |
 | 1. read | `self.cache.get(cache_key)` | `GET baseline:attendee:query:<sha256>` |
-| 2. miss | `conn.execute(text(query))` on MariaDB | |
+| 2. miss | `conn.execute(text(query))` on PostgreSQL | |
 | 3. fill | `self.cache.set(cache_key, json.dumps(results), ttl)` | `SET … EX 3600` |
 
 The core lines:
@@ -92,8 +92,8 @@ self.cache.set(cache_key, json.dumps(results, default=str), ttl)   # 3. keep the
 """
 Cache-Aside / Lazy Loading Pattern Implementation
 
-Supports multiple database engines (MySQL, MariaDB, PostgreSQL) and
-cache engines (Redis, Valkey, Memcached) via environment variables.
+Reads the PostgreSQL airline database (DB_* settings) and caches the
+results in Valkey (VALKEY_* settings).
 """
 
 import os
@@ -206,13 +206,9 @@ if __name__ == "__main__":
     
     # Example query
     query = """
-        SELECT 
-            airline_id,
-            iata,
-            airlinename,
-            base_airport
-        FROM airline
-        WHERE airline_id = 1
+        SELECT airport_code, airport_name, city, country, timezone
+        FROM airports
+        WHERE airport_code = 'JFK'
     """
     
     print("=" * 60)
@@ -268,61 +264,64 @@ uv run python samples/demo_cache_aside.py --flush
 ```text
 …
 🧹 Flushing cache...
+…
 ✓ Cache flushed successfully
 …
-🔍 Query 12: Get passenger with details by ID
+🔍 Query 1: A booking and its tickets by reference
 …
-   Source: CACHE_MISS   | Latency:    4.70 ms
+   Source: CACHE_MISS   | Latency:   18.84 ms
 …
-   Source: CACHE_HIT    | Latency:    0.14 ms
+   Source: CACHE_HIT    | Latency:    0.27 ms
 …
-🔍 Query 14: Get airport with geographic details by IATA
+🔍 Query 2: An airport by its code
 …
-   Source: CACHE_MISS   | Latency:    0.64 ms
+   Source: CACHE_MISS   | Latency:    1.76 ms
 …
-   Source: CACHE_HIT    | Latency:    0.11 ms
+   Source: CACHE_HIT    | Latency:    0.15 ms
 …
-🔍 Query 6b: All distinct flights from JFK
+🔍 Query 3: Destinations from JFK by number of flights
 …
-   Source: CACHE_MISS   | Latency:    1.43 ms
+   Source: CACHE_MISS   | Latency:   13.83 ms
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_HIT    | Latency:    0.29 ms
 …
-🔍 Query 10: Find passengers by country
+🔍 Query 4: Fare classes on route PG0231
 …
-   Source: CACHE_MISS   | Latency:    0.70 ms
+   Source: CACHE_MISS   | Latency:   97.83 ms
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_HIT    | Latency:    0.23 ms
 …
-🔍 Query 3: Upcoming flights for passenger with full details
+🔍 Query 5: Upcoming flights of a passenger who has none
 …
-   Source: CACHE_MISS   | Latency:    0.99 ms
+   Source: CACHE_MISS   | Latency: 1280.10 ms
 …
-   Source: CACHE_MISS   | Latency:    0.62 ms
+   Source: CACHE_MISS   | Latency: 1274.07 ms
 …
-🔍 Query 4: Flight manifest for flight 115
+🔍 Query 6: Passenger manifest of flight 115
 …
-   Source: CACHE_MISS   | Latency:    1.36 ms
+   Source: CACHE_MISS   | Latency:    5.31 ms
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_HIT    | Latency:    0.21 ms
 …
-🔍 Query 10: Recent bookings with full geographic details
+🔍 Query 7: Passengers departing on the current day
 …
-   Source: CACHE_MISS   | Latency:    0.65 ms
+   Source: CACHE_MISS   | Latency:  356.82 ms
 …
-   Source: CACHE_MISS   | Latency:    0.51 ms
+   Source: CACHE_HIT    | Latency:    0.25 ms
 …
-   Source: CACHE_MISS   | Latency:    0.69 ms
+🔍 Testing cache invalidation
 …
-   Source: CACHE_HIT    | Latency:    0.13 ms
+   Source: CACHE_MISS   | Latency:    1.18 ms
 …
-   Source: CACHE_MISS   | Latency:    0.46 ms
+   Source: CACHE_HIT    | Latency:    0.20 ms
+…
+   Source: CACHE_MISS   | Latency:    0.85 ms
 …
 ```
 
 </details>
 
-Your latencies differ. A miss pays the SQL (a few to a few hundred milliseconds); a hit pays one `GET` (a fraction of a millisecond). `--flush` deletes only the keys under `CACHE_KEY_PREFIX` first. Two queries miss every time: their result is empty on this data, and `execute_query()` stores only non-empty results (`if results:`), so every request for them goes to MariaDB. Lesson 3 measures what that costs.
+Your latencies differ. A miss pays the SQL, from about a millisecond for a lookup by key to more than a second for a scan of the 21 million tickets; a hit pays one `GET`, a fraction of a millisecond. `--flush` deletes only the keys under `CACHE_KEY_PREFIX` first. Query 5 misses every time: the passenger has no flight after `bookings.now()`, the result is empty, and `execute_query()` stores only non-empty results (`if results:`). Every request for it scans the tickets again. Lesson 3 measures what that costs.
 
 2. Open a console on the Cache connection.
 
@@ -374,15 +373,16 @@ SCAN 0 MATCH baseline:attendee:query:* COUNT 1000
 
 ```text
 1) "0"
-2) 1) "baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131"
-   2) "baseline:attendee:query:c63dbfdc287b8e144784a19adc1c1cc7553924358df650bdd1811e70ba7941b6"
-   3) "baseline:attendee:query:cbcdf88a9c5c8af50addfd5c324537448326139d6cc68eda9727393efc1b4054"
-   4) "baseline:attendee:query:882c77fb811dedaf8e7bd9839d60ab87b855e7bf7443da9e0d76e04dfea084aa"
-   5) "baseline:attendee:query:c0b47fada8402e55fb881cdcc43f5b237edd7438f0ae919a64fff15ff6bcaa18"
-   6) "baseline:attendee:query:7784237f48e5d6f70739311883118085ef278521d784cbe725c748f04afdc263"
-   7) "baseline:attendee:query:b0ae45f0b6c3ce4b65350a6b111aeeab07cb58b093f6c6ee7d9b507d15db4937"
-   8) "baseline:attendee:query:d66fc3a0804cdcbfd8e48f401661bc768298d3938dfe9a322d56fbe17074df98"
-   9) "baseline:attendee:query:e69151fd6c597c1f33193a5c86e6cddd3cedd3a3037db07fb4f049bc045291b2"
+2) 1) "baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747"
+   2) "baseline:attendee:query:4620d7a3eccf8d809af937f552318d13a6f6e75bb4c69e48c75876aa195dc70b"
+   3) "baseline:attendee:query:71d9f5e76bcf8afa83c4de3d0ac847b9008819345f62e342524a9664d1e2c104"
+   4) "baseline:attendee:query:e6dce1b3cc7bbcd6df8e3287839e400cf4a389391d384771382c23959b09187c"
+   5) "baseline:attendee:query:6f19cfcb4a5a0ca8235e5dcfab990c1b0114c7cccbbd743c9ee50085a8e40611"
+   6) "baseline:attendee:query:9105a52ffc5d80bbaf7c0a6fd5cfb90039ce1bfeb88f75befd7205f7a7921809"
+   7) "baseline:attendee:query:f32ddf7245b997d56f1912b9bfc1735867474fb98de70f16941f0e24b255ffcc"
+   8) "baseline:attendee:query:8a52c8162f85633ce90ce32d483202e0b1c161c720a408c65c2d7f9454b32e10"
+   9) "baseline:attendee:query:dda1def633c1c570848593a1a8df561231e10507770aca47e7443ac504261132"
+   10) "baseline:attendee:query:363f036e5a9c7de4f5d3828626c2692b5988150b07e29825509e84f22cf13a6d"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/01.mp4" aria-label="Valkey Admin sending SCAN and showing the response" width="800" muted loop playsinline controls preload="none"></video>
@@ -393,10 +393,10 @@ SCAN 0 MATCH baseline:attendee:query:* COUNT 1000
 
 </details>
 
-4. Read one: query 12, passenger 1000 with details.
+4. Read one: query 1, booking `WBK39Y` and its two tickets.
 
 ```bash
-TTL baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131
+TTL baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747
 ```
 
 ![What TTL does: Each entry expires 3600 seconds after it was written](/static/diagrams/lessons/05-caching/cache-aside/step-03.svg)
@@ -418,7 +418,7 @@ TTL baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df
 Your value is a little lower: the TTL counts down.
 
 ```bash
-GET baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131
+GET baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747
 ```
 
 ![What GET does: The value is the result rows as JSON](/static/diagrams/lessons/05-caching/cache-aside/step-04.svg)
@@ -426,7 +426,7 @@ GET baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-"[{\"passenger_id\": 1000, \"passportno\": \"P104010\", \"firstname\": \"Zubin\", \"lastname\": \"Mehta\", \"birthdate\": \"1936-04-10\", \"sex\": \"m\", \"street\": \"Thal 53\", \"city\": \"Geras\", \"zip\": 3753, \"country\": \"United States\", \"emailaddress\": \"Bobbie_Smith,.II@mobistar.be\", \"telephoneno\": \"07827 88619221\"}]"
+"[{\"book_ref\": \"WBK39Y\", \"book_date\": \"2026-11-03 23:02:28.700786+00:00\", \"total_amount\": \"6000.00\", \"ticket_no\": \"0005452621879\", \"passenger_name\": \"Barry Wolf\", \"outbound\": true}, {\"book_ref\": \"WBK39Y\", \"book_date\": \"2026-11-03 23:02:28.700786+00:00\", \"total_amount\": \"6000.00\", \"ticket_no\": \"0005452621882\", \"passenger_name\": \"Barry Wolf\", \"outbound\": false}]"
 ```
 
 <video class="vk-video" src="/static/recordings/lessons/05-caching/cache-aside/03.mp4" aria-label="Valkey Admin sending GET and showing the response" width="800" muted loop playsinline controls preload="none"></video>
@@ -442,7 +442,7 @@ GET baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df
 The entry stays until its TTL ends or someone deletes it:
 
 ```bash
-EXISTS baseline:attendee:query:b8c411d453aaf3704182d6251d35aea793131b99252afe1d91df703c00469131
+EXISTS baseline:attendee:query:d03c6a441d8d670ae6dc67af616a65d58bd53954ed056d8095e154c055163747
 ```
 
 <details class="vk-expand"><summary>Expected response</summary>

@@ -14,6 +14,44 @@ You can measure how much batching saves on the same workload, and delete every k
 
 A page that makes 50 Valkey calls one after another waits for 50 network round trips, even though the server spends microseconds on each. Client libraries send commands in batches (pipelines) to pay one round trip instead; the Performance testing module measures this for your own workload.
 
+<!-- flix:start -->
+**In Valkey Flix.** Each row of the home page is read in one round trip, a pipeline of `HMGET`s; the app's **Valkey commands** panels show it. The clean-up deletes the lessons' keys and leaves the app's `flix:` catalog. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-29" title="Valkey Flix after lesson 29: the app reads 9 kinds of data structure from Valkey; this lesson adds ds:* to the atomic · scripts" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-29">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    atomic[["Atomic · scripts<br/>one play, one device"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+    valkey --> atomic
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands" title="Round trips for 500 INCR commands sent one by one and in batches of 50" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/batch-commands">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -36,6 +36,8 @@
       const style = doc.createElement('style');
       style.id = 'vk-embed-style';
       style.textContent = THEME_CSS + 'html,body{margin:0;height:auto;min-height:0;background:transparent;overflow:hidden}svg.kit{display:block;max-width:100%;height:auto;margin:0 auto}' +
+        // Centered like every other image on the page, controls included.
+        '.controls{justify-content:center}' +
         // Full screen: the diagram grows to the screen, keeping room for its controls.
         'html.vk-full body{padding:24px}html.vk-full svg.kit{width:100%;max-height:calc(100vh - 110px)}';
       doc.head.append(style);
@@ -45,14 +47,20 @@
     if (height > 0) frame.style.height = `${height}px`;
   };
 
+  const ready = (frame) => {
+    theme(frame);
+    fit(frame);
+    try {
+      new ResizeObserver(() => fit(frame)).observe(frame.contentDocument.body);
+    } catch {}
+  };
   for (const frame of document.querySelectorAll('figure.vk-diagram iframe')) {
-    frame.addEventListener('load', () => {
-      theme(frame);
-      fit(frame);
-      try {
-        new ResizeObserver(() => fit(frame)).observe(frame.contentDocument.body);
-      } catch {}
-    });
+    frame.addEventListener('load', () => ready(frame));
+    // A frame can finish loading before this script runs; then 'load' never fires again.
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.readyState === 'complete' && doc.body && doc.body.childElementCount) ready(frame);
+    } catch {}
   }
 
   // --- Full screen -----------------------------------------------------------

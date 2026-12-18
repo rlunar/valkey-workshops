@@ -35,6 +35,10 @@ say "Stack $STACK_NAME: s3://$BUCKET, distribution $DISTRIBUTION"
 publish_site() {
   local dist="$ROOT/dist"
   [[ -f "$dist/index.html" ]] || die "no dist/index.html; run pnpm build first"
+  # Canonical links, og:url and the sitemap must name this deployment's URL,
+  # which only the stack knows: build with SITE_URL set to its WebsiteUrl.
+  grep -q "<link rel=\"canonical\" href=\"$URL/\"" "$dist/index.html" \
+    || die "dist/ was built for another URL; rebuild with: SITE_URL=$URL pnpm build"
   say "Uploading the site (static/ is left as it is)"
   # Pages and data: five minutes. Hashed files in _astro/: a year.
   aws s3 sync "$dist/" "s3://$BUCKET/" --delete --only-show-errors \

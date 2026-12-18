@@ -258,4 +258,4 @@ Type `exit` when you are done in the CLI.
 
 ## Next
 
-[6. Query MariaDB](../6-query-mariadb/)
+[6. Query PostgreSQL](../6-query-postgresql/)

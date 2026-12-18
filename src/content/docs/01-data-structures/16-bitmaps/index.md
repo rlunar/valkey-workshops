@@ -14,6 +14,40 @@ You can record daily active users with one bit each, count and search bit ranges
 
 Product teams track daily and weekly active users, and retention ("active yesterday and today"). With numeric user ids, a bitmap per day stores one bit per user: 10 million users fit in 1.25 MB per day, and combining days is one command.
 
+<!-- flix:start -->
+**In Valkey Flix.** One bit per user and day records who opened the app; the sidebar shows the day's count. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-16" title="Valkey Flix after lesson 16: the app reads 7 kinds of data structure from Valkey; this lesson adds ds:active:2026-11-27 to the bitmaps · hll · geo" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-16">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/bitmaps" title="Two daily bitmaps with the user ids as bit offsets" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/bitmaps">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

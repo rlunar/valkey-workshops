@@ -14,6 +14,44 @@ You can queue several commands and run them as one unit with `MULTI` / `EXEC`, c
 
 A play has to update three places at once: the view counter, the movie's hash and the weekly top list. If another client reads between those writes, it sees a half-counted play. A transaction runs the three commands back to back, with nothing from other clients in between.
 
+<!-- flix:start -->
+**In Valkey Flix.** **Play** in the app is one `MULTI`/`EXEC`: the view counter, the recently watched list, the trending score, the unique viewers and the event stream change together. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-25" title="Valkey Flix after lesson 25: the app reads 9 kinds of data structure from Valkey; this lesson adds ds:views:movie:603 to the atomic · scripts" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-25">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    atomic[["Atomic · scripts<br/>one play, one device"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+    valkey --> atomic
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions" title="A transaction queue of three commands and their three results after EXEC" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/transactions">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "WorkshopStudio/valkey-workshops",
-    "commit": "914a3e6"
+    "commit": "b7071cb"
   },
   "modules": [
     {
@@ -40,8 +40,8 @@
           "minutes": 8
         },
         {
-          "slug": "6-query-mariadb",
-          "title": "6. Query MariaDB",
+          "slug": "6-query-postgresql",
+          "title": "6. Query PostgreSQL",
           "weight": 160,
           "minutes": 7
         }
@@ -71,7 +71,7 @@
           "slug": "3-key-naming",
           "title": "3. Key naming",
           "weight": 230,
-          "minutes": 6
+          "minutes": 8
         },
         {
           "slug": "4-strings-caching",
@@ -231,8 +231,8 @@
         }
       ],
       "hero": "/static/img/heroes/01-data-structures.svg",
-      "summary": "A streaming service needs more than a key-value lookup: cached pages, view counters, movie records, rentals that expire, inherited playback settings, \"continue watching\" rows, genres, top-10 charts, active users, unique viewers, nearby airports, live notifications, playback events, and updates that must happen together. In 29 short lessons (about 4 hours) you build each one with the Valkey data structure that fits it, in Valkey Admin or valkey-cli.",
-      "minutes": 232
+      "summary": "You build the data layer of Valkey Flix, a movie streaming service, one Valkey data structure at a time. In 29 short lessons (about 4 hours) each structure solves one problem the service really has, in Valkey Admin or valkey-cli, and a Streamlit version of the service shows the result on screen with real movies and their posters.",
+      "minutes": 234
     },
     {
       "slug": "05-caching",
@@ -301,7 +301,7 @@
         }
       ],
       "hero": "/static/img/heroes/05-caching.svg",
-      "summary": "An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 1 hours) you put Valkey in front of the airline's MariaDB database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.",
+      "summary": "An airline's flight-status pages run the same SQL all day: one flight, its manifest, a passenger's bookings. In 10 short lessons (about 75 minutes) you put Valkey in front of the airline's PostgreSQL database, measure what it saves, and work through the decisions that make a cache correct in production: how to write, how long to keep, what to do when a hot key expires, what to evict when memory is full, and how to stop serving stale data.",
       "minutes": 75
     },
     {

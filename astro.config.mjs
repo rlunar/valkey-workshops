@@ -32,8 +32,14 @@ export default defineConfig({
       logo: { light: './src/assets/valkey-horizontal-color.svg', dark: './src/assets/valkey-horizontal-color-light.svg', alt: 'Valkey' },
       favicon: '/favicon-32x32.png',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rlunar/valkey-workshops' }],
-      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css', './src/styles/color.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/workshop.css', './src/styles/color.css', './src/styles/layout.css'],
       head: [
+        // Restore collapsed panes before first paint (src/components/Header.astro).
+        {
+          tag: 'script',
+          content:
+            "try{var p=JSON.parse(localStorage.getItem('vk-panes')||'{}');['nav','toc'].forEach(function(k){if(p[k]==='closed')document.documentElement.setAttribute('data-vk-'+k,'closed')})}catch(e){}",
+        },
         { tag: 'script', attrs: { src: '/vk-tabs.js', defer: true } },
         { tag: 'script', attrs: { src: '/vk-embed.js', defer: true } },
         // Not indexed while this is a preview (same rule as the valkey.io mockup).
@@ -46,6 +52,11 @@ export default defineConfig({
         // Code surfaces in the brand: indigo-tinted denim in dark, lavender-white in light.
         styleOverrides: {
           codeFontFamily: "'Cascadia Code', ui-monospace, Menlo, Consolas, monospace",
+          // Larger than Starlight's default (0.85rem) so long lessons stay readable.
+          codeFontSize: '0.95rem',
+          codeLineHeight: '1.65',
+          codePaddingBlock: '1rem',
+          codePaddingInline: '1.25rem',
           borderRadius: '10px',
           borderColor: ({ theme }) => (theme.type === 'dark' ? '#2f3452' : '#e3e0f2'),
           codeBackground: ({ theme }) => (theme.type === 'dark' ? '#141829' : '#f8f7fd'),
@@ -58,6 +69,7 @@ export default defineConfig({
           },
         },
       },
+      components: { Header: './src/components/Header.astro' },
       pagefind: true,
       sidebar,
     }),

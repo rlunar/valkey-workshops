@@ -14,6 +14,30 @@ You can store a movie as a hash, read only the fields you need, update or add on
 
 Profiles, carts and catalog entries are objects with fields that change separately: the view count every second, the title almost never. A hash keeps them under one key, so a counter update sends a few bytes instead of the whole JSON document.
 
+<!-- flix:start -->
+**In Valkey Flix.** Each movie in the catalog is a hash: the movie page reads only the fields it shows. The fields you add to `ds:movie:603` appear in its **From your lessons** table. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-07" title="Valkey Flix after lesson 7: the app reads 2 kinds of data structure from Valkey; this lesson adds ds:movie:603 to the hashes" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-07">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hashes" title="The movie hash as a field and value table; HINCRBY adds a views field" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/hashes">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

@@ -14,6 +14,28 @@ You can store a value under a key, give it a lifetime, keep or clear that lifeti
 
 A streaming service keeps promo banners, one-time codes and cached pages for minutes or hours, not forever. Giving each key a TTL lets Valkey delete it on time, so nobody runs a cleanup job and memory stays bounded.
 
+<!-- flix:start -->
+**In Valkey Flix.** The banner on the home page is a string with a TTL: it shows its remaining seconds and disappears when the TTL reaches 0. The movie page reads the title key you create here. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-01" title="Valkey Flix after lesson 1: the app reads 1 kind of data structure from Valkey; this lesson adds ds:promo:banner to the strings" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-01">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl" title="A key with its value and TTL badge; SET clears the TTL, KEEPTTL keeps it, and DEL removes the key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/keys-and-ttl">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

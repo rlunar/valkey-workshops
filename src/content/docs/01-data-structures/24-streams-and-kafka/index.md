@@ -14,6 +14,42 @@ You can map Kafka's topics, partitions, offsets, consumer groups and retention o
 
 Teams that know Kafka ask whether a Valkey stream can replace a topic. Often it can: for event volumes that fit in memory and retention of hours or days, a stream gives the same ordered log, groups, replay and lag with one server to run. For long retention, very large volumes or the Kafka ecosystem (Connect, schema registry, stream processing), Kafka remains the better fit, and the two often work together.
 
+<!-- flix:start -->
+**In Valkey Flix.** At larger scale the event log is split into partitions; Valkey Flix uses one stream. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-24" title="Valkey Flix after lesson 24: the app reads 8 kinds of data structure from Valkey; this lesson adds ds:events:plays:{p0} to the pub/sub · streams" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-24">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    events[["Pub/Sub · Streams<br/>playback events"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+    valkey --> events
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka" title="A player service writes to four stream keys chosen by user id; one consumer group reads a key" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/streams-and-kafka">Open the animated diagram on its own page</a></figcaption></figure>

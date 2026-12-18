@@ -14,6 +14,40 @@ You can store places by longitude and latitude, measure distances, find and save
 
 Store locators, ride hailing and "flights from airports near you" all start with "what is close to this point?". Valkey answers it from memory in microseconds; the airline in the caching modules uses the same airports.
 
+<!-- flix:start -->
+**In Valkey Flix.** A streaming service picks the nearest content cache or shows nearby events. The lesson stores airports as those places; Valkey Flix does not use this structure. Run the app as on the [module page](../#valkey-flix) and its **From your lessons** panels show these keys.
+
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-18" title="Valkey Flix after lesson 18: the app reads 7 kinds of data structure from Valkey; this lesson adds ds:airports to the bitmaps · hll · geo" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/app-18">Open the animated diagram on its own page</a></figcaption></figure>
+
+<details class="vk-expand"><summary>Mermaid version</summary>
+
+```mermaid
+flowchart LR
+    viewer(["Viewer<br/>browser"])
+    app["Valkey Flix<br/>Streamlit app"]
+    valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
+    strings[["Strings<br/>titles · views · locks"]]
+    hashes[["Hashes<br/>movies · rentals"]]
+    pathhash[["Path Hash<br/>playback settings"]]
+    lists[["Lists<br/>recent · jobs"]]
+    sets[["Sets<br/>genres · watched"]]
+    zsets[["Sorted sets<br/>top 10 · titles"]]
+    counting[["Bitmaps · HLL · Geo<br/>active · unique"]]
+    viewer -->|"pages"| app
+    app -->|"GLIDE"| valkey
+    valkey --> strings
+    valkey --> hashes
+    valkey --> pathhash
+    valkey --> lists
+    valkey --> sets
+    valkey --> zsets
+    valkey --> counting
+```
+
+</details>
+
+<!-- flix:end -->
+
 ## Diagram
 
 <figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/geospatial" title="Seven airports in a geo key; GEOSEARCH returns the three within 300 km of Seattle, nearest first" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/01-data-structures/geospatial">Open the animated diagram on its own page</a> (one step per command in this lesson)</figcaption></figure>

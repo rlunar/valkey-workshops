@@ -6,17 +6,17 @@ sidebar:
 
 ## Outcome
 
-You can run the airline app against MariaDB, see which of its queries are slow, and connect Valkey Admin to the cache server.
+You can run the airline app against PostgreSQL, see which of its queries are slow, and connect Valkey Admin to the cache server.
 
 **Time:** 8 minutes
 
 ## Real-life use case
 
-An airline's flight-status pages run the same SQL thousands of times an hour: one flight, its passenger manifest, a passenger's bookings. Each page waits for joins over millions of rows. A cache keeps the answers in memory so that repeated reads skip the database.
+An airline's flight-status pages run the same SQL thousands of times an hour: one flight, its passenger manifest, a passenger's trips. The database behind them holds two years of flights: 21 million tickets and 27.6 million flight segments. Some pages find their rows through an index in a millisecond; others wait for a scan over millions of rows. A cache keeps the answers in memory so that repeated reads skip the database.
 
 ## Diagram
 
-<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries" title="The airport app sends SQL to MariaDB and keeps answers in valkey-cache; a cache miss costs a database query, a hit costs a memory read" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries">Open the animated diagram on its own page</a></figcaption></figure>
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries" title="The airline app sends SQL to PostgreSQL and keeps answers in valkey-cache; a cache miss costs a database query, a hit costs a memory read" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/05-caching/the-airline-app-and-its-slow-queries">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -25,7 +25,7 @@ flowchart LR
     user(["Flight status page"])
     app["airport_app.py<br/>Streamlit"]
     cache[("valkey-cache<br/>127.0.0.1:6379")]
-    db[("MariaDB<br/>flughafendb_large")]
+    db[("PostgreSQL<br/>airtravel_2y")]
     user --> app
     app -->|"GET / SET"| cache
     app -->|"SQL"| db
@@ -140,7 +140,7 @@ Resolved 111 packages in 0.81ms
 
 </details>
 
-`setup_env.py` creates a private `.env` file (mode `0600`) with the passwords of `valkey-cache` and MariaDB, copied from the workshop's private files. It never prints them. `CACHE_KEY_PREFIX` (`baseline:attendee:`) starts every key the programs write, and `CACHE_TTL` (3600) is their default lifetime in seconds.
+`setup_env.py` creates a private `.env` file (mode `0600`) with the passwords of `valkey-cache` and PostgreSQL, copied from the workshop's private files. It never prints them. `CACHE_KEY_PREFIX` (`baseline:attendee:`) starts every key the programs write, and `CACHE_TTL` (3600) is their default lifetime in seconds.
 
 <!-- source: workshops/baseline-cache/setup_env.py -->
 
@@ -212,38 +212,38 @@ Match VALKEY_PASSWORD, VECTOR_PASSWORD and DB_PASSWORD to the provisioned servic
 
 </details>
 
-3. Run the three kinds of query the app makes, in MariaDB directly.
+3. Run the three kinds of query the app makes, in PostgreSQL directly.
 
 <div class="vk-tabs">
 
 <div class="vk-tab" data-id="browser" data-label="Browser">
 
-Open Adminer (`/proxy/8084/` after your `.cloudfront.net` address) and sign in as in [Query MariaDB](../../00-getting-started/6-query-mariadb/): server `127.0.0.1`, user `flughafen_user`, database `flughafendb_large`, and the password from `~/workshop/.db_password`. Choose **SQL command** and run each statement with **Execute**.
+Open pgAdmin (`/absproxy/8083/` after your `.cloudfront.net` address) and connect to **Airline (airtravel_2y)** as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/). Select **airtravel_2y**, choose **Tools** → **Query Tool**, and run each statement with **F5**. The time is under the result, in **Messages**.
 
 </div>
 
 <div class="vk-tab" data-id="cli" data-label="CLI">
 
 ```bash
-mycli -h 127.0.0.1 -P 3306 -u flughafen_user -p "$(cat ~/workshop/.db_password)" -D flughafendb_large
+env PGPASSWORD="$(cat ~/workshop/.db_password)" pgcli -h 127.0.0.1 -p 5432 -U workshop -d airtravel_2y
 ```
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-flughafendb_large>
+workshop@127:airtravel_2y>
 ```
 
 </details>
 
-Paste one statement at a time. mycli also prints the number of rows and the time.
+Paste one statement at a time. pgcli prints the time after each result.
 
 </div>
 
 </div>
 
 ```sql
-SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115;
+SELECT flight_id, route_no, status, scheduled_departure, scheduled_arrival FROM flights WHERE flight_id = 115;
 ```
 
 ![What the SQL does: One flight by its primary key: an index lookup](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries-commands/step-03.svg)
@@ -251,53 +251,63 @@ SELECT flight_id, flightno, departure, arrival FROM flight WHERE flight_id = 115
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-+-----------+----------+---------------------+---------------------+
-| flight_id | flightno | departure           | arrival             |
-+-----------+----------+---------------------+---------------------+
-|       115 | AM5136   | 2026-04-01 11:19:00 | 2026-04-01 15:03:00 |
-+-----------+----------+---------------------+---------------------+
++-----------+----------+---------+------------------------+------------------------+
+| flight_id | route_no | status  | scheduled_departure    | scheduled_arrival      |
+|-----------+----------+---------+------------------------+------------------------|
+| 115       | PG0231   | Arrived | 2024-12-25 15:35:00+00 | 2024-12-25 17:30:00+00 |
++-----------+----------+---------+------------------------+------------------------+
+SELECT 1
+Time: 0.002s
 ```
 
 </details>
 
 ```sql
-SELECT COUNT(*) AS passengers FROM booking WHERE flight_id = 115;
+SELECT COUNT(*) AS passengers FROM segments WHERE flight_id = 115;
 ```
 
-![What the SQL does: The manifest size: an index range over 54 million bookings](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries-commands/step-04.svg)
+![What the SQL does: The manifest size: the flight_id index finds 160 of 27.6 million segments](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries-commands/step-04.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
 +------------+
 | passengers |
+|------------|
+| 160        |
 +------------+
-|         87 |
-+------------+
+SELECT 1
+Time: 0.001s
 ```
 
 </details>
 
+A segment is one ticket on one flight, so 160 segments means 160 passengers. Now find the tickets of one of them. `passenger_id` is the number of the passenger's travel document:
+
 ```sql
-SELECT a.name, COUNT(*) AS flights FROM flight f JOIN airport a ON a.airport_id = f.`to` WHERE f.`from` = 6076 GROUP BY a.name ORDER BY flights DESC LIMIT 3;
+SELECT ticket_no, book_ref, passenger_name FROM tickets WHERE passenger_id = 'CN 3954659102685' ORDER BY ticket_no;
 ```
 
-![What the SQL does: Destinations from JFK: a join and a GROUP BY over 462,553 flights](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries-commands/step-05.svg)
+![What the SQL does: One passenger's tickets: no index on passenger_id, so PostgreSQL scans all 21.1 million tickets](/static/diagrams/lessons/05-caching/the-airline-app-and-its-slow-queries-commands/step-05.svg)
 
 <details class="vk-expand"><summary>Expected response</summary>
 
 ```text
-+--------------+---------+
-| name         | flights |
-+--------------+---------+
-| HAMMOND MUN  |      80 |
-| FLYING CLOUD |      26 |
-+--------------+---------+
++---------------+----------+----------------+
+| ticket_no     | book_ref | passenger_name |
+|---------------+----------+----------------|
+| 0005432000301 | 1AHDEO   | Fang Dai       |
+| 0005432000307 | 1AHDEO   | Fang Dai       |
+| 0005436656817 | XTXD3T   | Fang Dai       |
+| 0005451005839 | 6UU5YG   | Fang Dai       |
++---------------+----------+----------------+
+SELECT 4
+Time: 0.454s
 ```
 
 </details>
 
-In Adminer, the time under each result shows the difference: the lookup by key takes about a millisecond, the join and aggregation tens of milliseconds. A page that runs the slow query on every view waits that long every time.
+The first two queries take about a millisecond because an index finds their rows. The third returns 4 rows but takes about half a second: `tickets` has no index on `passenger_id`, so PostgreSQL reads all 1.7 GB of the table. Prefix it with `EXPLAIN` to see `Parallel Seq Scan on tickets`. The app's **Passenger Flights** page runs this scan and then joins the tickets to their flights, routes, airports and boarding passes. A page that runs it on every view waits that long every time.
 
 4. Start the airline app. It runs the same queries and caches their answers in `valkey-cache`:
 
@@ -315,9 +325,9 @@ You can now view your Streamlit app in your browser.
 
 </details>
 
-Choose **Open in Browser** in the code-server notification; the app opens under `/proxy/8501/`. Choose **Get Flight Details** for flight 115 twice, then **Get Manifest** and **Get Passenger Flights** twice each. The first click of each reads MariaDB (red bars); the second reads Valkey (green bars).
+Choose **Open in Browser** in the code-server notification; the app opens under `/proxy/8501/`. Choose **Get Flight Details** for flight 115 twice, then **Get Manifest** and **Get Passenger Flights** twice each. The first click of each reads PostgreSQL (red bars); the second reads Valkey (green bars).
 
-<img src="/static/img/en/cache-me-if-you-can/database-query-caching/airport_app_09.png" alt="Airport app with a 222 ms passenger-flights query from the database (8 joins) next to the faster cached reads" width="800" loading="lazy" decoding="async" />
+<img src="/static/img/en/cache-me-if-you-can/database-query-caching/airport_app_postgresql_latency.png" alt="Query latency chart of the airline app: a 1,276 ms passenger-flights query from PostgreSQL (7 joins) next to cached reads under 1 ms" width="800" loading="lazy" decoding="async" />
 
 Stop the app with **Ctrl+C** in its terminal.
 

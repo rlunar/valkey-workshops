@@ -19,7 +19,7 @@ const levels: Record<string, string> = {
 };
 const modules = data.modules.filter((m) => m.lessons.length);
 ---
-<div class="vk-modules not-content">
+<div class="vk-modules-wrap not-content"><div class="vk-modules">
   {modules.map((m) => (
     <a class="vk-module" href={`/${m.slug}/`} data-level={levels[m.slug] || ''}>
       {m.hero && <img src={m.hero} alt="" loading="lazy" decoding="async" />}
@@ -33,4 +33,4 @@ const modules = data.modules.filter((m) => m.lessons.length);
       </div>
     </a>
   ))}
-</div>
+</div></div>

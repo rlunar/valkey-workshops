@@ -10,7 +10,7 @@ In six short lessons (about 40 minutes) you join the event, open the browser-bas
 
 ## Architecture
 
-<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture" title="Your browser reaches code-server through CloudFront; Docker on the instance runs Valkey Bundle, MariaDB, Ollama and the browser tools on loopback" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture">Open the animated diagram on its own page</a></figcaption></figure>
+<figure class="vk-diagram"><iframe src="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture" title="Your browser reaches code-server through CloudFront; Docker on the instance runs Valkey Bundle, PostgreSQL, Ollama and the browser tools on loopback" loading="lazy"></iframe><figcaption><a href="/static/diagrams/kit/index.html?scene=lessons/00-getting-started/architecture">Open the animated diagram on its own page</a></figcaption></figure>
 
 <details class="vk-expand"><summary>Mermaid version</summary>
 
@@ -19,17 +19,17 @@ flowchart LR
     you(["Your browser"])
     cf["CloudFront<br/>HTTPS"]
     cs["code-server<br/>password"]
-    tools["Browser tools<br/>Valkey Admin · Adminer"]
+    tools["Browser tools<br/>Valkey Admin · pgAdmin"]
     valkey[("Valkey Bundle<br/>127.0.0.1:16379")]
-    maria[("MariaDB<br/>127.0.0.1:3306")]
+    pg[("PostgreSQL<br/>127.0.0.1:5432")]
     ollama["Ollama<br/>local models"]
-    term["Terminal<br/>valkey-cli · mycli"]
+    term["Terminal<br/>valkey-cli · pgcli"]
     you -->|"HTTPS"| cf
     cf --> cs
     cs -->|"/proxy/"| tools
     cs --> term
     tools --> valkey
-    tools --> maria
+    tools --> pg
     term --> valkey
     term --> ollama
 ```
@@ -45,11 +45,11 @@ flowchart LR
 | [3. Check the services](3-check-the-services/) | List the containers in Portainer or with `docker ps`, and the Ollama models | 6 min |
 | [4. Connect to Valkey](4-connect-to-valkey/) | Write and read a key in Valkey Admin and in `valkey-cli` | 8 min |
 | [5. Tour Valkey Admin](5-tour-valkey-admin/) | Find keys, memory, and slow commands | 8 min |
-| [6. Query MariaDB](6-query-mariadb/) | Run SQL on the airline database in Adminer and in `mycli` | 7 min |
+| [6. Query PostgreSQL](6-query-postgresql/) | Run SQL on the airline database in pgAdmin and in `pgcli` | 7 min |
 
 ## Browser or CLI
 
-Every step that talks to a data store has two tabs. **Browser** uses web tools that open inside code-server: Valkey Admin, Adminer, pgAdmin, and Portainer. **CLI** uses the terminal: `valkey-cli`, `mycli`, `pgcli`, `docker`, and `kubectl`. Both reach the same servers, so you can switch at any step.
+Every step that talks to a data store has two tabs. **Browser** uses web tools that open inside code-server: Valkey Admin, Adminer, pgAdmin, and Portainer. **CLI** uses the terminal: `valkey-cli`, `pgcli`, `docker`, and `kubectl`. Both reach the same servers, so you can switch at any step.
 
 The browser tools listen only on the instance's loopback address (`127.0.0.1`). You reach them through code-server, so the code-server password protects them too.
 
@@ -57,7 +57,7 @@ The browser tools listen only on the instance's loopback address (`127.0.0.1`). 
 | --- | --- | --- |
 | Valkey Admin | `/proxy/8082/` | Valkey password in `~/workshop/.valkey.env` |
 | pgAdmin | `/absproxy/8083/` | `PGADMIN_EMAIL` and `PGADMIN_PASSWORD` in `~/workshop/.tools.env` |
-| Adminer | `/proxy/8084/` | MariaDB password in `~/workshop/.db_password` |
+| Adminer | `/proxy/8084/` | `workshop` and the database password in `~/workshop/.db_password` |
 | Portainer | `/proxy/8085/` | `admin` and `PORTAINER_PASSWORD` in `~/workshop/.tools.env` |
 
 :::note[Running on your own machine]

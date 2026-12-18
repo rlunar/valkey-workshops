@@ -78,7 +78,7 @@ Queries without the hint, and statements that are not `SELECT`, pass straight th
 
 <div class="vk-tab" data-id="browser" data-label="Browser">
 
-Open Adminer (`/proxy/8084/` after your `.cloudfront.net` address) and sign in as in [Query MariaDB](../../00-getting-started/6-query-mariadb/): server `127.0.0.1`, user `flughafen_user`, database `flughafendb_large`, and the password from `~/workshop/.db_password`. Choose **SQL command** and run the statement with **Execute**.
+Open Adminer (`/proxy/8084/` after your `.cloudfront.net` address) and sign in as in [Query PostgreSQL](../../00-getting-started/6-query-postgresql/): server `127.0.0.1`, user `flughafen_user`, database `flughafendb_large`, and the password from `~/workshop/.db_password`. Choose **SQL command** and run the statement with **Execute**.
 
 </div>
 
