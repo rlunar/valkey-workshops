@@ -50,10 +50,14 @@ npx cdk deploy                       # creates the bucket, distribution and GitH
 The account already has a GitHub OIDC provider? Pass its ARN instead of creating
 a second one: `npx cdk deploy -c github_oidc_provider_arn=arn:aws:iam::<account>:oidc-provider/token.actions.githubusercontent.com`.
 
-Then publish everything once from the repository root:
+Then publish everything once from the repository root. The site's URL
+(canonical links, `og:url`, sitemap) comes from the stack's `WebsiteUrl`
+output; `publish.sh` refuses a `dist/` built for any other URL:
 
 ```sh
-pnpm sync && pnpm build
+pnpm sync
+SITE_URL="$(aws cloudformation describe-stacks --stack-name ValkeyWorkshopsSite --region us-east-1 \
+  --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue" --output text)" pnpm build
 infrastructure/scripts/publish.sh all
 ```
 
