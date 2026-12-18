@@ -60,7 +60,7 @@ output; `publish.sh` refuses a `dist/` built for any other URL:
 pnpm sync
 SITE_URL="$(aws cloudformation describe-stacks --stack-name ValkeyWorkshopsSite --region us-east-1 \
   --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue" --output text)" pnpm build
-infrastructure/scripts/publish.sh all
+infrastructure/scripts/publish.sh all   # shows what it will change and asks first; -y/--yes skips the question
 ```
 
 ## Turn on continuous deploy (once)
